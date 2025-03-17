@@ -120,18 +120,20 @@ class UsersController extends AppController
     {
         $this->request->allowMethod(['get', 'post']);
         $result = $this->Authentication->getResult();
-        if ($result->isValid()) {
-            $this->Flash->success(__('Login successful'));
-            $redirect = $this->Authentication->getLoginRedirect();
-            if ($redirect) {
-                return $this->redirect($redirect);
-            }
+        if ($result && $result->isValid()) {
+            $target = $this->Authentication->getLoginRedirect() ?? ['controller' => 'Users', 'action' => 'dashboard'];
+            return $this->redirect($target);
         }
 
-        // Display error if user submitted and authentication failed
         if ($this->request->is('post')) {
             $this->Flash->error(__('Invalid username or password'));
         }
+    }
+
+    public function logout()
+    {
+        $this->Authentication->logout();
+        return $this->redirect(['controller' => 'Users', 'action' => 'login']);
     }
 
 
