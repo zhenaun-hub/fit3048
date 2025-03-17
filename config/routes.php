@@ -62,6 +62,10 @@ return function (RouteBuilder $routes): void {
          */
         $builder->connect('/pages/*', 'Pages::display');
 
+        // User authentication routes
+        $builder->connect('/dashboard', ['controller' => 'Users', 'action' => 'dashboard']);
+        $builder->connect('/logout', ['controller' => 'Users', 'action' => 'logout']);
+
         /*
          * Connect catchall routes for all controllers.
          *

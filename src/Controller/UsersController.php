@@ -110,6 +110,15 @@ class UsersController extends AppController
         return $this->redirect(['action' => 'index']);
     }
 
+
+    public function dashboard()
+    {
+        $user = $this->Authentication->getIdentity();
+        $this->set(compact('user'));
+    }
+
+
+
     /**
      * Login method
      *
@@ -140,7 +149,7 @@ class UsersController extends AppController
     public function beforeFilter(\Cake\Event\EventInterface $event)
     {
         parent::beforeFilter($event);
-        $this->Authentication->addUnauthenticatedActions(['login', 'logout', 'add']);
+        $this->Authentication->addUnauthenticatedActions(['login', 'logout']);
     }
 
 }
