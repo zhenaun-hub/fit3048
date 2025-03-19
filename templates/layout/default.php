@@ -37,9 +37,16 @@ $cakeDescription = 'Cockatoo Cocktail System';
 </head>
 <body>
 
-Hide Navbar whe<?php if ($this->request->getAttribute('identity')): ?>
+<?php if ($this->request->getAttribute('identity')): ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
+        <!-- Logo as Home Link -->
+        <a class="navbar-brand" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?>">
+            <?= $this->Html->image('logo.png', [
+                'alt' => 'Home',
+                'style' => 'height: 40px; width: auto;'
+            ]) ?>
+        </a>
         <!-- Mobile Menu Toggle -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
@@ -49,10 +56,10 @@ Hide Navbar whe<?php if ($this->request->getAttribute('identity')): ?>
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <!-- Home Link -->
-            <a class="navbar-brand" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?>"
-               style="font-size: 18px; padding-top: 10px; padding-bottom: 10px;">
-                Home
-            </a>
+<!--            <a class="navbar-brand" href="--><?php //= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?><!--"-->
+<!--               style="font-size: 18px; padding-top: 10px; padding-bottom: 10px;">-->
+<!--                Home-->
+<!--            </a>-->
 
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
