@@ -37,6 +37,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 </head>
 <body>
 
+Hide Navbar whe<?php if ($this->request->getAttribute('identity')): ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
         <!-- Mobile Menu Toggle -->
@@ -84,7 +85,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
         </div>
     </div>
 </nav>
-
+<?php endif; ?>
 
 <main class="main">
     <div class="container">
