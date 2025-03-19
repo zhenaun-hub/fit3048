@@ -39,7 +39,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
 <?php if ($this->request->getAttribute('identity')): ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="margin-bottom: 10px">
-    <div class="container">
+    <div class="container-fluid">
         <!-- Logo as Home Link -->
         <a class="navbar-brand" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?>">
             <?= $this->Html->image('logo.png', [
