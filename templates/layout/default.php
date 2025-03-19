@@ -14,7 +14,7 @@
  * @var \App\View\AppView $this
  */
 
-$cakeDescription = 'CakePHP: the rapid development php framework';
+$cakeDescription = 'Cockatoo Cocktail System';
 ?>
 <!DOCTYPE html>
 <html>
@@ -22,34 +22,82 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <?= $this->Html->charset() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-        <?= $cakeDescription ?>:
-        <?= $this->fetch('title') ?>
+        <?= $cakeDescription ?>
     </title>
     <?= $this->Html->meta('icon') ?>
 
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
+
+    <?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css') ?>
+    <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
 </head>
 <body>
-    <nav class="top-nav">
-        <div class="top-nav-title">
-            <a href="<?= $this->Url->build('/') ?>"><span>Cake</span>PHP</a>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <!-- Mobile Menu Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Home Link -->
+            <a class="navbar-brand" href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?>"
+               style="font-size: 18px; padding-top: 10px; padding-bottom: 10px;">
+                Home
+            </a>
+
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <?= $this->Html->link('Stock Management', '/', [
+                        'class' => 'nav-link',
+                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                    ]) ?>
+                </li>
+                <li class="nav-item">
+                    <?= $this->Html->link('Something', '/', [
+                        'class' => 'nav-link',
+                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px;margin-top: 10px'
+                    ]) ?>
+                </li>
+                <li class="nav-item">
+                    <?= $this->Html->link('Something', '/', [
+                        'class' => 'nav-link',
+                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                    ]) ?>
+                </li>
+
+                <!-- Logout Button (Aligned Right) -->
+                <li class="nav-item">
+                    <?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], [
+                        'class' => 'nav-link', 'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                    ]) ?>
+                </li>
+
+            </ul>
         </div>
-        <div class="top-nav-links">
-            <a target="_blank" rel="noopener" href="https://book.cakephp.org/5/">Documentation</a>
-            <a target="_blank" rel="noopener" href="https://api.cakephp.org/">API</a>
-        </div>
-    </nav>
-    <main class="main">
-        <div class="container">
-            <?= $this->Flash->render() ?>
-            <?= $this->fetch('content') ?>
-        </div>
-    </main>
-    <footer>
-    </footer>
+    </div>
+</nav>
+
+
+<main class="main">
+    <div class="container">
+        <?= $this->Flash->render() ?>
+        <?= $this->fetch('content') ?>
+    </div>
+</main>
+
+<footer>
+</footer>
+
+<!-- ✅ Bootstrap JS (Must be loaded after content) -->
+<?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
+
 </body>
 </html>
