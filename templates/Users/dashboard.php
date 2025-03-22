@@ -65,7 +65,7 @@
                     <div class="card">
                         <div class="card-body">
                             <h5 class="card-title">Stock Management</h5>
-                            <?= $this->Html->link('Go to Stock Management', ['controller' => 'Stocks', 'action' => 'index'], ['class' => 'btn btn-primary']) ?>
+                            <?= $this->Html->link('Go to Stock Management', ['controller' => 'Categories', 'action' => 'index'], ['class' => 'btn btn-primary']) ?>
                         </div>
                     </div>
                 </div>
