@@ -60,19 +60,19 @@ $cakeDescription = 'Cockatoo Cocktail System';
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <?= $this->Html->link('Stock Management', '/', [
+                    <?= $this->Html->link('Stock Management', [
+                        'controller' => 'Categories',
+                        'action' => 'index'
+                    ], [
                         'class' => 'nav-link',
                         'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
                     ]) ?>
                 </li>
                 <li class="nav-item">
-                    <?= $this->Html->link('Something', '/', [
-                        'class' => 'nav-link',
-                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px;margin-top: 10px'
-                    ]) ?>
-                </li>
-                <li class="nav-item">
-                    <?= $this->Html->link('Something', '/', [
+                    <?= $this->Html->link('Cocktail Management', [
+                        'controller' => 'Cocktails',
+                        'action' => 'index'
+                    ], [
                         'class' => 'nav-link',
                         'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
                     ]) ?>
@@ -89,6 +89,60 @@ $cakeDescription = 'Cockatoo Cocktail System';
         </div>
     </div>
 </nav>
+<?php endif; ?>
+
+
+<?php if ($this->request->getAttribute('identity')): ?>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar">
+        <div class="position-sticky pt-3"> <!-- Added padding-top -->
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <?= $this->Html->link('Home', ['controller' => 'Users', 'action' => 'dashboard'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
+
+                <!-- Stock Management (With Dropdown) -->
+                <li class="nav-item">
+                    <a href="#stockManagementSubmenu" class="nav-link text-white sidebar-item d-flex justify-content-between align-items-center" data-bs-toggle="collapse">
+                        Stock Management
+                        <span class="dropdown-icon">&#9660;</span> <!-- Dropdown icon -->
+                    </a>
+                    <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
+                        <li>
+                            <?= $this->Html->link('Beverages', ['controller' => 'Stocks', 'action' => 'beverages'], ['class' => 'nav-link text-white']) ?>
+                        </li>
+                        <li>
+                            <?= $this->Html->link('Ingredients', ['controller' => 'Stocks', 'action' => 'ingredients'], ['class' => 'nav-link text-white']) ?>
+                        </li>
+                        <li>
+                            <?= $this->Html->link('Glassware', ['controller' => 'Stocks', 'action' => 'glassware'], ['class' => 'nav-link text-white']) ?>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Cocktail Management -->
+                <li class="nav-item">
+                    <?= $this->Html->link('Cocktail Management', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
+
+                <!-- User Management -->
+                <li class="nav-item">
+                    <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
+
+                <!-- Logout -->
+                <li class="nav-item">
+                    <?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'nav-link text-danger sidebar-item']) ?>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sidebar Toggle Button (Bottom Left) -->
+        <button class="navbar-toggler" type="button" id="sidebarToggle">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </nav>
 <?php endif; ?>
 
 <main class="main">
