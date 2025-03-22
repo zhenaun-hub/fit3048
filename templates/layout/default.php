@@ -26,10 +26,13 @@ $cakeDescription = 'Cockatoo Cocktail System';
     </title>
     <?= $this->Html->meta('icon') ?>
 
-    <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
+<!--    --><?php //= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
 
     <?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css') ?>
     <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
+
+    <?= $this->Html->css('dashboard') ?>
+    <?= $this->Html->script('sidebar') ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
@@ -55,12 +58,6 @@ $cakeDescription = 'Cockatoo Cocktail System';
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-            <!-- Home Link -->
-<!--            <a class="navbar-brand" href="--><?php //= $this->Url->build(['controller' => 'Users', 'action' => 'dashboard']); ?><!--"-->
-<!--               style="font-size: 18px; padding-top: 10px; padding-bottom: 10px;">-->
-<!--                Home-->
-<!--            </a>-->
-
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
                     <?= $this->Html->link('Stock Management', '/', [
@@ -104,8 +101,10 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <footer>
 </footer>
 
-<!-- ✅ Bootstrap JS (Must be loaded after content) -->
+<!-- Bootstrap JS (Must be loaded after content) -->
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
+
+<?php //= $this->Html->script('sidebar') ?>
 
 </body>
 </html>

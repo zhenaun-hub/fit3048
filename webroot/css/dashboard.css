@@ -1,0 +1,155 @@
+/* Sidebar */
+#sidebar {
+    height: calc(100vh - 56px);
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 250px;
+    transition: all 0.3s ease;
+    background-color: rgba(189, 204, 236, 0.8);
+    z-index: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Sidebar Content Padding */
+#sidebar .position-sticky {
+    padding-top: 20px;
+}
+
+/* Sidebar Item Styling */
+#sidebar .nav-item {
+    margin-bottom: 5px;
+}
+
+#sidebar .nav-link {
+    font-size: 16px;
+    padding: 12px 15px;
+    color: #ffffff;
+    border: 1px solid #888888;
+    border-radius: 4px;
+    background-color: rgba(24, 92, 198, 0.8);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover Effect */
+#sidebar .nav-link:hover {
+    background-color: rgba(90, 98, 104, 0.8);
+    color: #ffffff;
+    border-color: #5a6268;
+}
+
+/* Sidebar Minimized State */
+#sidebar.minimized {
+    width: 60px;
+}
+
+#sidebar.minimized .sidebar-item {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+#sidebarToggle .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23FFFFFF' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+#sidebar.minimized .navbar-toggler {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sidebar Toggle Button (Bottom Left) */
+#sidebarToggle {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    padding: 8px;
+    color: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Main Content */
+#main-content {
+    width: calc(100% - 250px); /* adjust dynamically based on sidebar state */
+    margin-left: 250px;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* When Sidebar is Minimized */
+#sidebar.minimized + #main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+}
+
+/* Navbar should stay on top of sidebar */
+nav.navbar {
+    z-index: 10;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -250px;
+    }
+
+    #sidebar.minimized {
+        margin-left: 0;
+    }
+
+    #sidebar.minimized + #main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+
+
+/* Dropdown Styling */
+#stockManagementSubmenu {
+    padding-left: 15px;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+/* Show dropdown when expanded */
+#stockManagementSubmenu.show {
+    display: block;
+}
+
+/* Sub-Category Item */
+#stockManagementSubmenu .nav-link {
+    padding: 10px 15px;
+    color: #ffffff;
+    background-color: rgba(63, 114, 152, 0.8); /* New background color */
+    border: 1px solid #5a6268;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover Effect for Sub-Category */
+#stockManagementSubmenu .nav-link:hover {
+    background-color: rgba(92, 104, 110, 0.9); /* Darker background on hover */
+    color: #ffffff;
+    border-color: #4a4a4a;
+}
+
+/* Dropdown Icon Rotation */
+.dropdown-icon {
+    transition: transform 0.2s ease;
+}
+
+[data-bs-toggle="collapse"][aria-expanded="true"] .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.dashboard-header {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
