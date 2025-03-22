@@ -1,15 +1,47 @@
-<?php
-/**
- * @var \App\View\AppView $this
- */
-?>
-<div class="users form content">
-    <?= $this->Form->create() ?>
-    <fieldset>
-        <legend><?= __('Please enter your email and password') ?></legend>
-        <?= $this->Form->control('email') ?>
-        <?= $this->Form->control('password') ?>
-    </fieldset>
-    <?= $this->Form->button(__('Login')); ?>
-    <?= $this->Form->end() ?>
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="width: 400px; border-radius: 12px;">
+        <div class="card-body">
+            <h3 class="text-center mb-4">Login</h3>
+
+            <!-- Login Form -->
+            <?= $this->Form->create(null, ['class' => 'needs-validation']) ?>
+
+            <!-- Email/Username -->
+            <div class="mb-3">
+                <?= $this->Form->control('email', [
+                    'type' => 'email',
+                    'class' => 'form-control',
+                    'label' => 'Username:',
+                    'placeholder' => 'Enter your username',
+                    'required' => true
+                ]) ?>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <?= $this->Form->control('password', [
+                    'type' => 'password',
+                    'class' => 'form-control',
+                    'label' => 'Password:',
+                    'placeholder' => 'Enter your password',
+                    'required' => true
+                ]) ?>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+                <?= $this->Form->button(__('Login'), [
+                    'class' => 'btn btn-primary btn-block'
+                ]) ?>
+            </div>
+
+            <?= $this->Form->end() ?>
+
+            <!-- Forgot Password Link -->
+            <div class="text-center mt-3">
+                <?= $this->Html->link('Forgot Password?', ['controller' => 'Users', 'action' => 'forgotPassword'], ['class' => 'text-muted']) ?>
+            </div>
+        </div>
+    </div>
 </div>
+
