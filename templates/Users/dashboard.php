@@ -54,17 +54,9 @@
 
         <!-- Main Content -->
         <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-            <!-- Navbar (Above Sidebar) -->
-            <nav class="navbar navbar-dark bg-dark sticky-top">
-                <span class="navbar-brand">Dashboard</span>
-            </nav>
 
-            <!-- Welcome Section -->
-            <div class="mt-4">
-                <div class="alert alert-primary" role="alert">
-                    <h1 class="h3">Welcome, <?= h($user->first_name) ?>!</h1>
-                    <p class="lead">You are logged in as <strong><?= h($user->role) ?></strong>.</p>
-                </div>
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
             </div>
 
             <!-- Main Menu -->

@@ -28,7 +28,7 @@
     color: #ffffff;
     border: 1px solid #888888;
     border-radius: 4px;
-    background-color: rgba(77, 164, 241, 0.8);
+    background-color: rgba(24, 92, 198, 0.8);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -146,3 +146,10 @@ nav.navbar {
     transform: rotate(180deg);
 }
 
+.dashboard-header {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
