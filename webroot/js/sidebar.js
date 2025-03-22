@@ -8,16 +8,16 @@ document.addEventListener('DOMContentLoaded', () => {
         sidebar.classList.toggle('minimized');
 
         if (sidebar.classList.contains('minimized')) {
-            // ✅ Adjust margin when sidebar is minimized
+            // Adjust margin when sidebar is minimized
             mainContent.style.marginLeft = '60px';
-            stockManagementSubmenu.classList.remove('show'); // ✅ Close dropdown when minimized
+            stockManagementSubmenu.classList.remove('show'); // Close dropdown when minimized
         } else {
-            // ✅ Adjust margin when sidebar is expanded
+            // Adjust margin when sidebar is expanded
             mainContent.style.marginLeft = '250px';
         }
     });
 
-    // ✅ Toggle dropdown visibility
+    // Toggle dropdown visibility
     document.getElementById('stockManagementToggle').addEventListener('click', () => {
         stockManagementSubmenu.classList.toggle('show');
     });

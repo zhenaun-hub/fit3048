@@ -1,4 +1,4 @@
-/* ✅ Sidebar */
+/* Sidebar */
 #sidebar {
     height: calc(100vh - 56px);
     position: fixed;
@@ -12,12 +12,12 @@
     overflow-y: auto;
 }
 
-/* ✅ Sidebar Content Padding */
+/* Sidebar Content Padding */
 #sidebar .position-sticky {
     padding-top: 20px;
 }
 
-/* ✅ Sidebar Item Styling */
+/* Sidebar Item Styling */
 #sidebar .nav-item {
     margin-bottom: 5px;
 }
@@ -32,14 +32,14 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ✅ Hover Effect */
+/* Hover Effect */
 #sidebar .nav-link:hover {
     background-color: rgba(90, 98, 104, 0.8);
     color: #ffffff;
     border-color: #5a6268;
 }
 
-/* ✅ Sidebar Minimized State */
+/* Sidebar Minimized State */
 #sidebar.minimized {
     width: 60px;
 }
@@ -59,7 +59,7 @@
     visibility: visible;
 }
 
-/* ✅ Sidebar Toggle Button (Bottom Left) */
+/* Sidebar Toggle Button (Bottom Left) */
 #sidebarToggle {
     position: absolute;
     bottom: 10px;
@@ -72,25 +72,25 @@
     cursor: pointer;
 }
 
-/* ✅ Main Content */
+/* Main Content */
 #main-content {
     width: calc(100% - 250px); /* adjust dynamically based on sidebar state */
     margin-left: 250px;
     transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
-/* ✅ When Sidebar is Minimized */
+/* When Sidebar is Minimized */
 #sidebar.minimized + #main-content {
     margin-left: 60px;
     width: calc(100% - 60px);
 }
 
-/* ✅ Navbar should stay on top of sidebar */
+/* Navbar should stay on top of sidebar */
 nav.navbar {
     z-index: 10;
 }
 
-/* ✅ Mobile View */
+/* Mobile View */
 @media (max-width: 768px) {
     #sidebar {
         margin-left: -250px;
@@ -108,19 +108,19 @@ nav.navbar {
 
 
 
-/* ✅ Dropdown Styling */
+/* Dropdown Styling */
 #stockManagementSubmenu {
     padding-left: 15px;
     display: none;
     transition: all 0.3s ease;
 }
 
-/* ✅ Show dropdown when expanded */
+/* Show dropdown when expanded */
 #stockManagementSubmenu.show {
     display: block;
 }
 
-/* ✅ Sub-Category Item */
+/* Sub-Category Item */
 #stockManagementSubmenu .nav-link {
     padding: 10px 15px;
     color: #ffffff;
@@ -130,14 +130,14 @@ nav.navbar {
     transition: background-color 0.2s ease;
 }
 
-/* ✅ Hover Effect for Sub-Category */
+/* Hover Effect for Sub-Category */
 #stockManagementSubmenu .nav-link:hover {
     background-color: rgba(92, 104, 110, 0.9); /* Darker background on hover */
     color: #ffffff;
     border-color: #4a4a4a;
 }
 
-/* ✅ Dropdown Icon Rotation */
+/* Dropdown Icon Rotation */
 .dropdown-icon {
     transition: transform 0.2s ease;
 }
