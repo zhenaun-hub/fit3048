@@ -66,7 +66,10 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/dashboard', ['controller' => 'Users', 'action' => 'dashboard']);
         $builder->connect('/logout', ['controller' => 'Users', 'action' => 'logout']);
         $builder->connect('/categories', ['controller' => 'Categories', 'action' => 'index']);
-
+        $builder->connect('/stocks/index/{categoryId}',
+            ['controller' => 'Stocks', 'action' => 'index'],
+            ['pass' => ['categoryId'], 'categoryId' => '\d+']
+        );
 
         /*
          * Connect catchall routes for all controllers.

@@ -61,12 +61,11 @@
                     <div class="list-group-item d-flex justify-content-between align-items-center">
                         <span class="fs-5"><?= h($category->name) ?></span>
                         <div>
-                            <!-- Select Button -->
-                            <?= $this->Html->link(__('Select'), ['action' => 'view', $category->id], [
-                                'class' => 'btn btn-danger me-2',
-                                'style' => 'border: 2px solid black; font-weight: bold;'
-                            ]) ?>
-
+                            <!-- Select Button (Also Pass category_id to the Stocks index page) -->
+                            <?= $this->Html->link(__('Select'),
+                                ['controller' => 'Stocks', 'action' => 'index', $category->id],
+                                ['class' => 'btn btn-danger me-2', 'style' => 'border: 2px solid black; font-weight: bold;']
+                            ) ?>
                             <!-- Edit Button -->
                             <?= $this->Html->link(__('Edit'), ['action' => 'edit', $category->id], [
                                 'class' => 'btn btn-success',

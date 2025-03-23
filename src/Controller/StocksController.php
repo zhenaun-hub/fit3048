@@ -15,14 +15,26 @@ class StocksController extends AppController
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
-    public function index()
+    public function index($categoryId = null)
     {
+        if (!$categoryId || !is_numeric($categoryId)) {
+            throw new \Cake\Http\Exception\NotFoundException(__('Invalid Category ID'));
+        }
+
+        // Find the category based on the category_id
+        $category = $this->Stocks->Categories->get($categoryId);
+
+        // Fix the ambiguous 'name' by specifying table name
         $query = $this->Stocks->find()
-            ->contain(['Categories']);
+            ->where(['category_id' => $categoryId])
+            ->contain(['Categories'])
+            ->order(['Stocks.name' => 'ASC']);
+
         $stocks = $this->paginate($query);
 
-        $this->set(compact('stocks'));
+        $this->set(compact('stocks', 'category'));
     }
+
 
     /**
      * View method
