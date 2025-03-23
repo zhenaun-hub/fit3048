@@ -4,29 +4,51 @@
  * @var \App\Model\Entity\Category $category
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $category->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $category->id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Categories'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="categories form content">
+
+<div class="container mt-5 create-category-form">
+    <div class="d-flex justify-content-center">
+        <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
+            <h2 class="text-center mb-4 fw-bold">Edit Category</h2>
+
             <?= $this->Form->create($category) ?>
-            <fieldset>
-                <legend><?= __('Edit Category') ?></legend>
-                <?php
-                    echo $this->Form->control('name');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
+            <div class="mb-3">
+                <?= $this->Form->control('name', [
+                    'type' => 'text',
+                    'class' => 'form-control',
+                    'label' => [
+                        'text' => 'Category Name',
+                        'class' => 'fw-bold'
+                    ],
+                    'placeholder' => 'Enter category name...',
+                    'required' => true
+                ]) ?>
+            </div>
+
+            <div class="d-flex justify-content-center gap-2">
+                <?= $this->Form->button('Confirm', [
+                    'class' => 'btn btn-primary px-4',
+                    'style' => 'border: 2px solid black; font-weight: bold;'
+                ]) ?>
+                <?= $this->Html->link('Cancel', ['action' => 'index'], [
+                    'class' => 'btn btn-light px-4',
+                    'style' => 'border: 2px solid black; font-weight: bold;'
+                ]) ?>
+            </div>
+
             <?= $this->Form->end() ?>
+
+            <!-- Delete Button -->
+            <div class="text-center mt-4">
+                <?= $this->Form->postLink('Delete',
+                    ['action' => 'delete', $category->id],
+                    [
+                        'confirm' => 'Are you sure you want to delete this category?',
+                        'class' => 'btn btn-danger mt-2',
+                        'style' => 'border: 2px solid black; font-weight: bold;'
+                    ])
+                ?>
+            </div>
         </div>
     </div>
 </div>
+

@@ -80,6 +80,56 @@
     background-color: #f1f1f1;
 }
 
+/* ✅ Only target the Create Category form */
+.create-category-form .card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ✅ Style for form input in Create Category only */
+.create-category-form .form-control {
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+/* ✅ Confirm Button */
+.create-category-form .btn-primary {
+    background-color: #6ca6cd;
+    border-color: #6ca6cd;
+    color: white;
+    font-weight: bold;
+}
+
+.create-category-form .btn-primary:hover {
+    background-color: #5a9bd4;
+}
+
+/* ✅ Cancel Button */
+.create-category-form .btn-light {
+    background-color: white;
+    color: black;
+    font-weight: bold;
+}
+
+.create-category-form .btn-light:hover {
+    background-color: #f1f1f1;
+}
+
+.create-category-form .btn-danger {
+    background-color: #ff5c5c;
+    color: #000;
+    border: 2px solid #000;
+    font-weight: bold;
+}
+
+.create-category-form .btn-danger:hover {
+    background-color: #ff0000;
+}
+
+
+
+
 /* Mobile View */
 @media (max-width: 768px) {
     #main-content {
@@ -96,7 +146,14 @@
         margin-top: 5px;
         width: 100%;
     }
+
+    .create-category-form .btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
 }
+
 
 
 
