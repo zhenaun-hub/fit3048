@@ -36,7 +36,12 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
     <!-- ✅ Load Categories CSS only on Categories pages -->
     <?php if ($this->request->getParam('controller') === 'Categories'): ?>
-        <?= $this->Html->css('categories') ?>
+        <?= $this->Html->script('autoSubmit') ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                setupAutoSubmit('searchName', 'filterForm');
+            });
+        </script>
     <?php endif; ?>
 
     <?= $this->fetch('meta') ?>
