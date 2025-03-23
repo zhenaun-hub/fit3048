@@ -1,0 +1,102 @@
+/* Main Content Styling */
+#main-content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+#sidebar.minimized + #main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+}
+
+/* Search Bar Styling */
+.input-group-text {
+    border-right: 0;
+}
+
+.form-control {
+    border-left: 0;
+}
+
+/* List Group Styling */
+.list-group-item {
+    border: 1px solid #000;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f1f1f1;
+}
+
+/* Button Styling */
+.btn-danger, .btn-success, .btn-warning, .btn-light {
+    padding: 8px 20px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-danger {
+    background-color: #ff5c5c;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.btn-danger:hover {
+    background-color: #ff0000;
+}
+
+.btn-success {
+    background-color: #90ee90;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.btn-success:hover {
+    background-color: #32cd32;
+}
+
+.btn-warning {
+    background-color: #ffcc00;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffdb4d;
+}
+
+.btn-light {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.btn-light:hover {
+    background-color: #f1f1f1;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    #main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .list-group-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn {
+        margin-top: 5px;
+        width: 100%;
+    }
+}
+
+
+

@@ -15,13 +15,34 @@ class CategoriesController extends AppController
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
+//    public function index()
+//    {
+//        $query = $this->Categories->find();
+//        $categories = $this->paginate($query);
+//
+//        $this->set(compact('categories'));
+//    }
     public function index()
     {
+        // Get search input from query parameters
+        $search = $this->request->getQuery('search');
+
         $query = $this->Categories->find();
+
+        // ✅ Filter categories by partial match using LIKE
+        if ($search) {
+            $query->where([
+                'LOWER(name) LIKE' => '%' . strtolower($search) . '%'
+            ]);
+        }
+
+        // ✅ Use pagination
         $categories = $this->paginate($query);
 
+        // ✅ Send data to view
         $this->set(compact('categories'));
     }
+
 
     /**
      * View method
@@ -47,7 +68,7 @@ class CategoriesController extends AppController
         if ($this->request->is('post')) {
             $category = $this->Categories->patchEntity($category, $this->request->getData());
             if ($this->Categories->save($category)) {
-                $this->Flash->success(__('The category has been saved.'));
+                $this->Flash->success(__('The category is added'));
 
                 return $this->redirect(['action' => 'index']);
             }
@@ -97,4 +118,6 @@ class CategoriesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+
 }
