@@ -1,0 +1,44 @@
+/* Main Content */
+#main-content {
+    width: calc(100% - 250px); /* Adjust dynamically based on sidebar state */
+    margin-left: 250px;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* When Sidebar is Minimized */
+#sidebar.minimized + #main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+}
+
+/* Table Styling */
+.table th, .table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Hover Effect for Rows */
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Header Styling */
+h2.text-primary {
+    font-weight: 600;
+}
+
+/* Paginator Styling */
+.pagination .page-link {
+    color: #1e3c72;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #1e3c72;
+    border-color: #1e3c72;
+}
+
+.pagination .page-link:hover {
+    background-color: #2a5298;
+    color: #ffffff;
+}
+
