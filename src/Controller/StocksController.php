@@ -64,6 +64,7 @@ class StocksController extends AppController
                 break;
         }
 
+
         $stocks = $this->paginate($query);
 
         $this->set(compact('stocks', 'category'));
@@ -118,7 +119,7 @@ class StocksController extends AppController
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('The stock has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'index', $stock->category_id]);
             }
             $this->Flash->error(__('The stock could not be saved. Please, try again.'));
         }
