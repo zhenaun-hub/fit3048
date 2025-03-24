@@ -71,6 +71,16 @@ return function (RouteBuilder $routes): void {
             ['pass' => ['categoryId'], 'categoryId' => '\d+']
         );
 
+        $builder->connect('/stocks/increase/{id}',
+            ['controller' => 'Stocks', 'action' => 'increaseQuantity'],
+            ['pass' => ['id'], 'id' => '\d+']
+        );
+
+        $builder->connect('/stocks/decrease/{id}',
+            ['controller' => 'Stocks', 'action' => 'decreaseQuantity'],
+            ['pass' => ['id'], 'id' => '\d+']
+        );
+
         /*
          * Connect catchall routes for all controllers.
          *

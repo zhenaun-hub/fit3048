@@ -112,4 +112,45 @@ class StocksController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    // ✅ Increase quantity by 1
+    public function increaseQuantity($id = null)
+    {
+        $stock = $this->Stocks->get($id);
+
+        // Increase quantity by 1
+        $stock->quantity += 1;
+
+        if ($this->Stocks->save($stock)) {
+            $this->Flash->success(__('The stock quantity has been increased.'));
+        } else {
+            $this->Flash->error(__('Failed to increase the stock quantity. Please try again.'));
+        }
+
+        // ✅ Redirect to the referring page (current page)
+        return $this->redirect($this->referer());
+    }
+
+    // ✅ Decrease quantity by 1 (but cannot go below zero)
+    public function decreaseQuantity($id = null)
+    {
+        $stock = $this->Stocks->get($id);
+
+        if ($stock->quantity > 0) {
+            // Decrease quantity by 1
+            $stock->quantity -= 1;
+
+            if ($this->Stocks->save($stock)) {
+                $this->Flash->success(__('The stock quantity has been decreased.'));
+            } else {
+                $this->Flash->error(__('Failed to decrease the stock quantity. Please try again.'));
+            }
+        } else {
+            $this->Flash->error(__('Stock quantity cannot be less than 0.'));
+        }
+
+        // ✅ Redirect to the referring page (current page)
+        return $this->redirect($this->referer());
+    }
+
 }

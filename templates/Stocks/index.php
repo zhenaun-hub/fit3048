@@ -8,15 +8,15 @@
 
 <div class="container-fluid">
     <div class="row">
-        <!-- ✅ Main Content Wrapper -->
+        <!-- Main Content Wrapper -->
         <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
 
-            <!-- ✅ Title based on selected Category -->
+            <!-- Title based on selected Category -->
             <h2 class="text-center fw-bold">List of <?= h($category->name) ?></h2>
 
-            <!-- ✅ Sort and Add Button -->
+            <!-- Sort and Add Button -->
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <!-- ✅ Sort Dropdown -->
+                <!-- Sort -->
                 <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex']) ?>
                 <?= $this->Form->control('sort', [
                     'type' => 'select',
@@ -31,14 +31,14 @@
                 ]) ?>
                 <?= $this->Form->end() ?>
 
-                <!-- ✅ Add New Stock Button -->
+                <!-- Add New Stock Button -->
                 <?= $this->Html->link('Add New ' . h($category->name),
                     ['action' => 'add', $category->id],
                     ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;']
                 ) ?>
             </div>
 
-            <!-- ✅ Stock Table -->
+            <!-- Table -->
             <div class="table-responsive">
                 <table class="table table-dark table-striped">
                     <thead class="table-primary">
@@ -66,22 +66,24 @@
                             <td><?= h($stock->quantity) ?></td>
                             <td><?= h($stock->parlevel) ?></td>
                             <td>
-                                <!-- ✅ Add Button -->
+                                <!-- Add Button -->
                                 <?= $this->Html->link('Add',
-                                    ['action' => 'add', $stock->id],
-                                    ['class' => 'btn btn-danger me-1']
-                                ) ?>
-
-                                <!-- ✅ Delete Button -->
-                                <?= $this->Form->postLink('Delete',
-                                    ['action' => 'delete', $stock->id],
+                                    ['controller' => 'Stocks', 'action' => 'increaseQuantity', $stock->id],
                                     [
-                                        'class' => 'btn btn-primary me-1',
-                                        'confirm' => 'Are you sure you want to delete this stock?'
+                                        'class' => 'btn btn-danger me-1',
+                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?'
                                     ]
                                 ) ?>
-
-                                <!-- ✅ Edit Button -->
+                                <!-- Deplete Button -->
+                                <?= $this->Html->link('Deplete',
+                                    ['controller' => 'Stocks', 'action' => 'decreaseQuantity', $stock->id],
+                                    [
+                                        'class' => 'btn btn-primary',
+                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?',
+                                        'disabled' => $stock->quantity <= 0
+                                    ]
+                                ) ?>
+                                <!-- Edit Button -->
                                 <?= $this->Html->link('Edit',
                                     ['action' => 'edit', $stock->id],
                                     ['class' => 'btn btn-success']
@@ -93,7 +95,7 @@
                 </table>
             </div>
 
-            <!-- ✅ Back Button -->
+            <!-- Back Button -->
             <div class="mt-4">
                 <?= $this->Html->link('Back',
                     ['controller' => 'Categories', 'action' => 'index'],
