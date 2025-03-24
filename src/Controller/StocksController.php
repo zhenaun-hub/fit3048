@@ -92,13 +92,36 @@ class StocksController extends AppController
     {
         $stock = $this->Stocks->newEmptyEntity();
         if ($this->request->is('post')) {
-            $stock = $this->Stocks->patchEntity($stock, $this->request->getData());
+            $data = $this->request->getData();
+
+            // 1) Convert user’s 'quantity_bottles' => total ml
+            if (
+                isset($data['quantity_bottles']) &&
+                isset($data['size']) &&
+                (float)$data['size'] > 0
+            ) {
+                $bottles = (float)$data['quantity_bottles'];
+                $size = (float)$data['size']; // ml per bottle
+                $data['quantity'] = (int)round($bottles * $size);
+            }
+
+            // 2) cost_per_ml = cost / size
+            if (
+                isset($data['cost']) &&
+                isset($data['size']) &&
+                (float)$data['size'] > 0
+            ) {
+                $data['cost_per_ml'] = (float)$data['cost'] / (float)$data['size'];
+            }
+
+            // Patch & save
+            $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {
-                $this->Flash->success(__('The stock has been saved.'));
+                $this->Flash->success(__('Stock has been saved.'));
 
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
-            $this->Flash->error(__('The stock could not be saved. Please, try again.'));
+            $this->Flash->error(__('The stock could not be saved. Please try again.'));
         }
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
         $this->set(compact('stock', 'categories'));
@@ -111,18 +134,61 @@ class StocksController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit(?string $id = null)
+    public function edit($id = null)
     {
-        $stock = $this->Stocks->get($id, contain: []);
+        // 1) Fetch the record from DB
+        $stock = $this->Stocks->get($id);
+
+        // 2) If form is submitted...
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $stock = $this->Stocks->patchEntity($stock, $this->request->getData());
+            $data = $this->request->getData();
+
+            // Convert 'quantity_bottles' -> total ml
+            if (
+                isset($data['quantity_bottles']) &&
+                isset($data['size']) &&
+                (float)$data['size'] > 0
+            ) {
+                $bottles = (float)$data['quantity_bottles'];
+                $size = (float)$data['size'];
+                $data['quantity'] = (int)round($bottles * $size);
+            }
+
+            // Convert cost -> cost_per_ml
+            if (
+                isset($data['cost']) &&
+                isset($data['size']) &&
+                (float)$data['size'] > 0
+            ) {
+                $data['cost_per_ml'] = (float)$data['cost'] / (float)$data['size'];
+            }
+
+            // Patch & save
+            $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {
-                $this->Flash->success(__('The stock has been saved.'));
+                $this->Flash->success(__('The stock has been updated.'));
 
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
-            $this->Flash->error(__('The stock could not be saved. Please, try again.'));
+            $this->Flash->error(__('Could not update stock. Please try again.'));
+        } else {
+            // 3) On GET: pre-fill form fields so user sees the current values
+            // quantity_bottles = quantity / size
+            if (!empty($stock->size) && (float)$stock->size > 0) {
+                $stock->quantity_bottles = $stock->quantity / $stock->size;
+            } else {
+                $stock->quantity_bottles = 0;
+            }
+
+            // cost = cost_per_ml * size
+            if (!empty($stock->cost_per_ml) && (float)$stock->size > 0) {
+                $stock->cost = $stock->cost_per_ml * $stock->size;
+            } else {
+                $stock->cost = 0;
+            }
         }
+
+        // 4) Provide categories for a dropdown, if needed
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
         $this->set(compact('stock', 'categories'));
     }
@@ -144,7 +210,7 @@ class StocksController extends AppController
             $this->Flash->error(__('The stock could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect(['action' => 'index', $stock->category_id]);
     }
 
     // ✅ Increase quantity by 1

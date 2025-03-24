@@ -21,16 +21,33 @@
         <div class="stocks form content">
             <?= $this->Form->create($stock) ?>
             <fieldset>
-                <legend><?= __('Edit Stock') ?></legend>
+                <legend><?= __('Add Stock') ?></legend>
                 <?php
-                    echo $this->Form->control('category_id', ['options' => $categories]);
-                    echo $this->Form->control('name');
-                    echo $this->Form->control('selection');
-                    echo $this->Form->control('size');
-                    echo $this->Form->control('cost');
-                    echo $this->Form->control('cost_per_ml');
-                    echo $this->Form->control('quantity');
-                    echo $this->Form->control('parlevel');
+                echo $this->Form->control('category_id', ['options' => $categories]);
+                echo $this->Form->control('name');
+                echo $this->Form->control('selection');
+
+                // ml per bottle
+                echo $this->Form->control('size', [
+                    'type' => 'number',
+                    'step' => '1',
+                    'label' => 'Size (ml per bottle)',
+                ]);
+
+                // cost per bottle
+                echo $this->Form->control('cost', [
+                    'type' => 'number',
+                    'step' => '0.01',
+                    'label' => 'Cost (per bottle)',
+                ]);
+
+                // store in DB as total ml
+                echo $this->Form->control('quantity_bottles', [
+                    'type' => 'number',
+                    'step' => '1',
+                    'label' => 'Quantity (bottles)',
+                ]);
+                echo $this->Form->control('parlevel');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

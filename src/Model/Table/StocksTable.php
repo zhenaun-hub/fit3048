@@ -112,11 +112,4 @@ class StocksTable extends Table
         return $rules;
     }
 
-    public function beforeSave(\Cake\Event\EventInterface $event, \App\Model\Entity\Stock $entity, \ArrayObject $options)
-    {
-        // Only calculate if cost and size are set and size > 0
-        if ($entity->cost && $entity->size && (float)$entity->size > 0) {
-            $entity->cost_per_ml = $entity->cost / $entity->size;
-        }
-    }
 }

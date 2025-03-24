@@ -35,22 +35,23 @@
                     ],
                     'empty' => 'Select',
                     'class' => 'form-select me-2',
-                    'onchange' => 'this.form.submit();'
+                    'onchange' => 'this.form.submit();',
                 ]) ?>
 
                 <?= $this->Form->end() ?>
 
                 <!-- Add New Stock Button -->
-                <?= $this->Html->link('Add New ' . h($category->name),
+                <?= $this->Html->link(
+                    'Add New ' . h($category->name),
                     ['action' => 'add', $category->id],
-                    ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;']
+                    ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;'],
                 ) ?>
             </div>
 
             <!-- Centered Flash Message -->
             <div class="container">
                 <?php $flashMessage = $this->Flash->render(); ?>
-                <?php if (!empty($flashMessage)): ?>
+                <?php if (!empty($flashMessage)) : ?>
                     <div class="d-flex justify-content-center alert alert-primary" role="alert">
                         <?= $flashMessage ?>
                     </div>
@@ -69,45 +70,62 @@
                         <th>Selection</th>
                         <th>Size</th>
                         <th>Cost</th>
-                        <th>Cost per ml</th>
+                        <th>Cost per 30ml</th>
                         <th>Quantity</th>
                         <th>Par level</th>
                         <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
-                    <?php foreach ($stocks as $stock): ?>
+                    <?php foreach ($stocks as $stock) : ?>
                         <tr>
                             <td><?= h($stock->name) ?></td>
                             <td><?= h($category->name) ?></td>
                             <td><?= h($stock->selection) ?></td>
                             <td><?= h($stock->size) ?></td>
                             <td>$<?= $this->Number->format($stock->cost) ?></td>
-                            <td>$<?= $this->Number->format($stock->cost_per_ml) ?></td>
-                            <td><?= h($stock->quantity) ?></td>
+                            <td><?php
+                                // cost per 30 ml => cost_per_ml * 30
+                                $c30 = 0;
+                            if (!empty($stock->cost_per_ml)) {
+                                $c30 = $stock->cost_per_ml * 30;
+                            }
+                                echo $this->Number->format($c30, ['places' => 2]);
+                            ?></td>
+                            <td><?php
+                                // quantity is ml, so bottles => quantity / size
+                                $bottles = 0;
+                            if (!empty($stock->size) && (float)$stock->size > 0) {
+                                $bottles = $stock->quantity / $stock->size;
+                            }
+                                echo $this->Number->format($bottles, ['places' => 2]);
+                            ?></td>
                             <td><?= h($stock->parlevel) ?></td>
                             <td>
                                 <!-- Add Button -->
-                                <?= $this->Html->link('Add',
+                                <?= $this->Html->link(
+                                    'Add',
                                     ['controller' => 'Stocks', 'action' => 'increaseQuantity', $stock->id],
                                     [
                                         'class' => 'btn btn-danger me-1',
-                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?'
-                                    ]
+                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?',
+                                    ],
                                 ) ?>
                                 <!-- Deplete Button -->
-                                <?= $this->Html->link('Deplete',
+                                <?= $this->Html->link(
+                                    'Deplete',
                                     ['controller' => 'Stocks', 'action' => 'decreaseQuantity', $stock->id],
                                     [
                                         'class' => 'btn btn-primary',
                                         'confirm' => 'Are you sure you want to decrease the stock quantity by 1?',
-                                        'disabled' => $stock->quantity <= 0
-                                    ]
+                                        'disabled' => $stock->quantity <= 0,
+                                    ],
                                 ) ?>
                                 <!-- Edit Button -->
-                                <?= $this->Html->link('Edit',
+                                <?= $this->Html->link(
+                                    'Edit',
                                     ['action' => 'edit', $stock->id],
-                                    ['class' => 'btn btn-success']
+                                    ['class' => 'btn btn-success'],
                                 ) ?>
                             </td>
                         </tr>
@@ -118,9 +136,10 @@
 
             <!-- Back Button -->
             <div class="mt-4">
-                <?= $this->Html->link('Back',
+                <?= $this->Html->link(
+                    'Back',
                     ['controller' => 'Categories', 'action' => 'index'],
-                    ['class' => 'btn btn-light', 'style' => 'border: 2px solid black; font-weight: bold;']
+                    ['class' => 'btn btn-light', 'style' => 'border: 2px solid black; font-weight: bold;'],
                 ) ?>
             </div>
         </main>
