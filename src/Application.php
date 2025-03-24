@@ -36,6 +36,14 @@ use Authentication\Identifier\IdentifierInterface;
 use Cake\Routing\Router;
 use Psr\Http\Message\ServerRequestInterface;
 use Cake\Http\Middleware\SessionCsrfProtectionMiddleware;
+use Cake\Http\Middleware\SecurityHeadersMiddleware;
+
+$securityHeaders = new SecurityHeadersMiddleware();
+$securityHeaders
+    ->setReferrerPolicy()
+    ->setXFrameOptions()
+    ->noOpen()
+    ->noSniff();
 
 /**
  * Application setup class.
@@ -52,6 +60,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
      *
      * @return void
      */
+    
     public function bootstrap(): void
     {
         // Call parent to load bootstrap from files.
@@ -98,6 +107,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
 
             // Add the AuthenticationMiddleware
             ->add(new AuthenticationMiddleware($this))
+
+            ->add(new SecurityHeadersMiddleware())
 
             // Cross Site Request Forgery (CSRF) Protection Middleware
             // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
@@ -156,4 +167,5 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
     public function services(ContainerInterface $container): void
     {
     }
+    
 }
