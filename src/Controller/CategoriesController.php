@@ -15,13 +15,6 @@ class CategoriesController extends AppController
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
-//    public function index()
-//    {
-//        $query = $this->Categories->find();
-//        $categories = $this->paginate($query);
-//
-//        $this->set(compact('categories'));
-//    }
     public function index()
     {
         // Get search input from query parameters
