@@ -105,21 +105,17 @@
                                 <!-- Add Button -->
                                 <?= $this->Html->link(
                                     'Add',
-                                    ['controller' => 'Stocks', 'action' => 'increaseQuantity', $stock->id],
-                                    [
-                                        'class' => 'btn btn-danger me-1',
-                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?',
-                                    ],
+                                    ['controller' => 'Stocks', 'action' => 'addBottles', $stock->id],
+                                    ['class' => 'btn btn-danger me-1']
                                 ) ?>
                                 <!-- Deplete Button -->
                                 <?= $this->Html->link(
                                     'Deplete',
-                                    ['controller' => 'Stocks', 'action' => 'decreaseQuantity', $stock->id],
+                                    ['controller' => 'Stocks', 'action' => 'depleteBottles', $stock->id],
                                     [
                                         'class' => 'btn btn-primary',
-                                        'confirm' => 'Are you sure you want to decrease the stock quantity by 1?',
                                         'disabled' => $stock->quantity <= 0,
-                                    ],
+                                    ]
                                 ) ?>
                                 <!-- Edit Button -->
                                 <?= $this->Html->link(

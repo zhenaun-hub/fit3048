@@ -213,44 +213,59 @@ class StocksController extends AppController
         return $this->redirect(['action' => 'index', $stock->category_id]);
     }
 
-    // ✅ Increase quantity by 1
-
-    public function increaseQuantity($id = null)
+    public function addBottles($id = null)
     {
+        // 1) Fetch the stock item
         $stock = $this->Stocks->get($id);
 
-        // Increase quantity by 1
-        $stock->quantity += 1;
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            // 2) The user submitted the form with 'bottles_to_add'
+            $bottlesToAdd = (float)$this->request->getData('bottles_to_add');
 
-        if ($this->Stocks->save($stock)) {
-            $this->Flash->success(__('The stock quantity has been increased.'));
-        } else {
-            $this->Flash->error(__('Failed to increase the stock quantity. Please try again.'));
-        }
-
-        // ✅ Redirect to the referring page (current page)
-        return $this->redirect($this->referer());
-    }
-
-    // ✅ Decrease quantity by 1 (but cannot go below zero)
-    public function decreaseQuantity($id = null)
-    {
-        $stock = $this->Stocks->get($id);
-
-        if ($stock->quantity > 0) {
-            // Decrease quantity by 1
-            $stock->quantity -= 1;
+            // Convert bottles to ml, then add to the existing quantity
+            if ($bottlesToAdd > 0 && !empty($stock->size) && (float)$stock->size > 0) {
+                $mlToAdd = $bottlesToAdd * $stock->size;
+                $stock->quantity += $mlToAdd; // update total ml
+            }
 
             if ($this->Stocks->save($stock)) {
-                $this->Flash->success(__('The stock quantity has been decreased.'));
-            } else {
-                $this->Flash->error(__('Failed to decrease the stock quantity. Please try again.'));
+                $this->Flash->success(__('Bottles have been added.'));
+
+                return $this->redirect(['action' => 'index', $stock->category_id]);
             }
-        } else {
-            $this->Flash->error(__('Stock quantity cannot be less than 0.'));
+            $this->Flash->error(__('Could not add bottles. Please try again.'));
         }
 
-        // ✅ Redirect to the referring page (current page)
-        return $this->redirect($this->referer());
+        // 3) If GET (showing the form), or validation fails, render the template
+        $this->set(compact('stock'));
     }
+
+    public function depleteBottles($id = null)
+    {
+        $stock = $this->Stocks->get($id);
+
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $bottlesToRemove = (float)$this->request->getData('bottles_to_remove');
+
+            // Convert bottles to ml, then subtract
+            if ($bottlesToRemove > 0 && !empty($stock->size) && $stock->size > 0) {
+                $mlToRemove = $bottlesToRemove * $stock->size;
+                $newQty = $stock->quantity - $mlToRemove;
+                if ($newQty < 0) {
+                    $newQty = 0; // avoid negative
+                }
+                $stock->quantity = $newQty;
+            }
+
+            if ($this->Stocks->save($stock)) {
+                $this->Flash->success(__('Bottles have been removed.'));
+
+                return $this->redirect(['action' => 'index', $stock->category_id]);
+            }
+            $this->Flash->error(__('Could not remove bottles. Please try again.'));
+        }
+
+        $this->set(compact('stock'));
+    }
+
 }
