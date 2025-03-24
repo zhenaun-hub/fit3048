@@ -12,8 +12,9 @@
         <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
 
             <!-- Title based on selected Category -->
-            <h2 class="text-center fw-bold">List of <?= h($category->name) ?></h2>
-
+            <div class="text-center my-4">
+                <h2 class="fw-bold">List of <?= h($category->name) ?></h2>
+            </div>
             <!-- Sort and Add Button -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <!-- Sort -->
@@ -44,6 +45,18 @@
                     ['action' => 'add', $category->id],
                     ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;']
                 ) ?>
+            </div>
+
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div class="d-flex justify-content-center alert alert-primary" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
             </div>
 
             <!-- Table -->
