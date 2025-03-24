@@ -27,8 +27,40 @@ class StocksController extends AppController
         // Fix the ambiguous 'name' by specifying table name
         $query = $this->Stocks->find()
             ->where(['category_id' => $categoryId])
-            ->contain(['Categories'])
-            ->order(['Stocks.name' => 'ASC']);
+            ->contain(['Categories']);
+
+        // ✅ Sorting Options
+        $sort = $this->request->getQuery('sort');
+
+        switch ($sort) {
+            case 'name_asc':
+                $query->order(['Stocks.name' => 'ASC']);
+                break;
+            case 'name_desc':
+                $query->order(['Stocks.name' => 'DESC']);
+                break;
+            case 'cost_desc':
+                $query->order(['Stocks.cost' => 'DESC']);
+                break;
+            case 'cost_asc':
+                $query->order(['Stocks.cost' => 'ASC']);
+                break;
+            case 'size_desc':
+                $query->order(['Stocks.size' => 'DESC']);
+                break;
+            case 'size_asc':
+                $query->order(['Stocks.size' => 'ASC']);
+                break;
+            case 'quantity_desc':
+                $query->order(['Stocks.quantity' => 'DESC']);
+                break;
+            case 'quantity_asc':
+                $query->order(['Stocks.quantity' => 'ASC']);
+                break;
+            default:
+                $query->order(['Stocks.name' => 'ASC']);
+                break;
+        }
 
         $stocks = $this->paginate($query);
 

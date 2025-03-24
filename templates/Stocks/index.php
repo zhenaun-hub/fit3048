@@ -17,18 +17,26 @@
             <!-- Sort and Add Button -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <!-- Sort -->
-                <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex']) ?>
-                <?= $this->Form->control('sort', [
+                <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex align-items-center']) ?>
+
+                <!-- ✅ Sort Dropdown -->
+                <?= $this->Form->control('', [
                     'type' => 'select',
                     'options' => [
-                        'name' => 'Name',
-                        'cost' => 'Cost',
-                        'stock' => 'Stock on Hand'
+                        'name_asc' => 'Sort Name (A-Z)',
+                        'name_desc' => 'Sort Name (Z-A)',
+                        'cost_desc' => 'Sort Cost (Largest first)',
+                        'cost_asc' => 'Sort Cost (Smallest first)',
+                        'size_desc' => 'Sort Size (Largest first)',
+                        'size_asc' => 'Sort Size (Smallest first)',
+                        'quantity_desc' => 'Sort Quantity (Largest first)',
+                        'quantity_asc' => 'Sort Quantity (Smallest first)',
                     ],
                     'empty' => 'Sort by',
                     'class' => 'form-select me-2',
                     'onchange' => 'this.form.submit();'
                 ]) ?>
+
                 <?= $this->Form->end() ?>
 
                 <!-- Add New Stock Button -->
