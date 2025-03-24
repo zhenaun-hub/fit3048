@@ -21,7 +21,7 @@
                 <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex align-items-center']) ?>
 
                 <!-- ✅ Sort Dropdown -->
-                <?= $this->Form->control('', [
+                <?= $this->Form->control('sort', [
                     'type' => 'select',
                     'options' => [
                         'name_asc' => 'Sort Name (A-Z)',
