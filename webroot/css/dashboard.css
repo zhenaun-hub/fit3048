@@ -42,6 +42,11 @@
 /* Sidebar Minimized State */
 #sidebar.minimized {
     width: 60px;
+    overflow: hidden;
+}
+
+#sidebar.minimized #stockManagementSubmenu {
+    display: none !important;
 }
 
 #sidebar.minimized .sidebar-item {
@@ -118,6 +123,11 @@ nav.navbar {
 /* Show dropdown when expanded */
 #stockManagementSubmenu.show {
     display: block;
+}
+
+/* Hide Dropdown if Empty */
+#stockManagementSubmenu:empty {
+    display: none;
 }
 
 /* Sub-Category Item */

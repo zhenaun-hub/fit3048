@@ -1,4 +1,14 @@
 <?php
+use Cake\ORM\TableRegistry;
+
+// ✅ Try to load categories globally
+try {
+    $categories = TableRegistry::getTableLocator()->get('Categories')->find('all')->toArray();
+} catch (\Exception $e) {
+    $categories = []; // ✅ If categories table is empty, set to empty array
+}
+?>
+<?php
 /**
  * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
  * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
@@ -119,15 +129,15 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         <span class="dropdown-icon">&#9660;</span> <!-- Dropdown icon -->
                     </a>
                     <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
-                        <li>
-                            <?= $this->Html->link('Beverages', ['controller' => 'Stocks', 'action' => 'beverages'], ['class' => 'nav-link text-white']) ?>
-                        </li>
-                        <li>
-                            <?= $this->Html->link('Ingredients', ['controller' => 'Stocks', 'action' => 'ingredients'], ['class' => 'nav-link text-white']) ?>
-                        </li>
-                        <li>
-                            <?= $this->Html->link('Glassware', ['controller' => 'Stocks', 'action' => 'glassware'], ['class' => 'nav-link text-white']) ?>
-                        </li>
+                        <?php foreach ($categories as $category): ?>
+                            <li>
+                                <?= $this->Html->link(
+                                    $category->name,
+                                    ['controller' => 'Stocks', 'action' => 'index', $category->id],
+                                    ['class' => 'nav-link text-white']
+                                ) ?>
+                            </li>
+                        <?php endforeach; ?>
                     </ul>
                 </li>
 
