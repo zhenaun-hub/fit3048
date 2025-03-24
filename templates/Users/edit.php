@@ -4,33 +4,124 @@
  * @var \App\Model\Entity\User $user
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $user->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Users'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="users form content">
-            <?= $this->Form->create($user) ?>
-            <fieldset>
-                <legend><?= __('Edit User') ?></legend>
-                <?php
-                    echo $this->Form->control('email');
-                    echo $this->Form->control('password');
-                    echo $this->Form->control('first_name');
-                    echo $this->Form->control('last_name');
-                    echo $this->Form->control('role');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
-        </div>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content Wrapper -->
+        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+            <div class="d-flex justify-content-center mt-5">
+                <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
+                    <h2 class="text-center mb-4 fw-bold">Edit User</h2>
+
+                    <!-- ✅ Form with Prefilled Data -->
+                    <?= $this->Form->create($user) ?>
+
+                    <!-- First Name -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('first_name', [
+                            'type' => 'text',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'First Name',
+                                'class' => 'fw-bold'
+                            ],
+                            'value' => $user->first_name, // ✅ Pre-fill existing data
+                            'placeholder' => 'Enter first name...',
+                            'required' => true
+                        ]) ?>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('last_name', [
+                            'type' => 'text',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'Last Name',
+                                'class' => 'fw-bold'
+                            ],
+                            'value' => $user->last_name, // ✅ Pre-fill existing data
+                            'placeholder' => 'Enter last name...',
+                            'required' => true
+                        ]) ?>
+                    </div>
+
+                    <!-- Email/ Username -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('email', [
+                            'type' => 'text',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'Email',
+                                'class' => 'fw-bold'
+                            ],
+                            'value' => $user->email, // ✅ Pre-fill existing data
+                            'placeholder' => 'Enter email...',
+                            'required' => true
+                        ]) ?>
+                    </div>
+
+                    <!-- Password (Do Not Prefill) -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('password', [
+                            'type' => 'password',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'Password',
+                                'class' => 'fw-bold'
+                            ],
+                            'placeholder' => 'Enter new password (leave blank to keep current password)...',
+                            'required' => false // ✅ Not required
+                        ]) ?>
+                    </div>
+
+                    <!-- Role -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('role', [
+                            'type' => 'select',
+                            'class' => 'form-select',
+                            'label' => [
+                                'text' => 'Role',
+                                'class' => 'fw-bold'
+                            ],
+                            'options' => [
+                                'admin' => 'Admin',
+                                'staff' => 'Staff',
+                                'super' => 'Super'
+                            ],
+                            'value' => $user->role // ✅ Pre-fill existing data
+                        ]) ?>
+                    </div>
+
+                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <div class="d-flex justify-content-center gap-2">
+                        <?= $this->Form->button('Save', [
+                            'class' => 'btn btn-primary px-4',
+                            'style' => 'border: 2px solid black; font-weight: bold;'
+                        ]) ?>
+                        <?= $this->Html->link('Cancel', ['action' => 'index'], [
+                            'class' => 'btn btn-light px-4',
+                            'style' => 'border: 2px solid black; font-weight: bold;'
+                        ]) ?>
+                    </div>
+
+                    <?= $this->Form->end() ?>
+
+                    <!-- ✅ Delete Button -->
+                    <div class="text-center mt-4">
+                        <?= $this->Form->postLink('Delete',
+                            ['action' => 'delete', $user->id],
+                            [
+                                'confirm' => 'Are you sure you want to delete this user?',
+                                'class' => 'btn btn-danger mt-2',
+                                'style' => 'border: 2px solid black; font-weight: bold;'
+                            ]
+                        ) ?>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 </div>
+

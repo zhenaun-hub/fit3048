@@ -147,9 +147,9 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 </li>
 
                 <!-- User Management -->
-                <li class="nav-item">
-                    <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
-                </li>
+<!--                <li class="nav-item">-->
+<!--                    --><?php //= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+<!--                </li>-->
 
                 <!-- Logout -->
                 <li class="nav-item">

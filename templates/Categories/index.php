@@ -77,8 +77,8 @@
             </div>
 
             <!-- Back Button -->
-            <div class="text-end mt-4">
-                <?= $this->Html->link('Back', ['controller' => 'Dashboard', 'action' => 'index'], [
+            <div class="mt-4">
+                <?= $this->Html->link('Back to Dashboard', ['controller' => 'Dashboard', 'action' => 'index'], [
                     'class' => 'btn btn-light',
                     'style' => 'border: 2px solid black; font-weight: bold;'
                 ]) ?>
