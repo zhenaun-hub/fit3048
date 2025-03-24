@@ -6,90 +6,101 @@
  */
 ?>
 
-<div class="container mt-5">
-    <!-- Title based on selected Category -->
-    <h2 class="text-center fw-bold">List of <?= h($category->name) ?></h2>
+<div class="container-fluid">
+    <div class="row">
+        <!-- ✅ Main Content Wrapper -->
+        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
 
-    <!-- Sort and Add Button -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <!-- Sort Dropdown -->
-        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex']) ?>
-        <?= $this->Form->control('sort', [
-            'type' => 'select',
-            'options' => [
-                'name' => 'Name',
-                'cost' => 'Cost',
-                'stock' => 'Stock on Hand'
-            ],
-            'empty' => 'Sort by',
-            'class' => 'form-select me-2',
-            'onchange' => 'this.form.submit();'
-        ]) ?>
-        <?= $this->Form->end() ?>
+            <!-- ✅ Title based on selected Category -->
+            <h2 class="text-center fw-bold">List of <?= h($category->name) ?></h2>
 
-        <!-- Add New Stock Button -->
-        <?= $this->Html->link('Add New ' . h($category->name),
-            ['action' => 'add', $category->id],
-            ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;']
-        ) ?>
-    </div>
+            <!-- ✅ Sort and Add Button -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <!-- ✅ Sort Dropdown -->
+                <?= $this->Form->create(null, ['type' => 'get', 'class' => 'd-flex']) ?>
+                <?= $this->Form->control('sort', [
+                    'type' => 'select',
+                    'options' => [
+                        'name' => 'Name',
+                        'cost' => 'Cost',
+                        'stock' => 'Stock on Hand'
+                    ],
+                    'empty' => 'Sort by',
+                    'class' => 'form-select me-2',
+                    'onchange' => 'this.form.submit();'
+                ]) ?>
+                <?= $this->Form->end() ?>
 
-    <!-- Stock Table -->
-    <div class="table-responsive">
-        <table class="table table-bordered">
-            <thead class="table-light">
-            <tr>
-                <th>Brand</th>
-                <th>Selections</th>
-                <th>Bottle Size (ml)</th>
-                <th>Costs (ex GST)</th>
-                <th>Price per 30ml (ex GST)</th>
-                <th>SOH (bottles)</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($stocks as $stock): ?>
-                <tr>
-                    <td><?= h($stock->name) ?></td>
-                    <td><?= h($category->name) ?></td>
-                    <td><?= h($stock->size) ?></td>
-                    <td>$<?= $this->Number->format($stock->cost) ?></td>
-                    <td>$<?= $this->Number->format($stock->cost_per_ml) ?></td>
-                    <td><?= h($stock->quantity) ?></td>
-                    <td>
-                        <!-- Add Button -->
-                        <?= $this->Html->link('Add',
-                            ['action' => 'add', $stock->id],
-                            ['class' => 'btn btn-danger me-1']
-                        ) ?>
+                <!-- ✅ Add New Stock Button -->
+                <?= $this->Html->link('Add New ' . h($category->name),
+                    ['action' => 'add', $category->id],
+                    ['class' => 'btn btn-warning', 'style' => 'border: 2px solid black; font-weight: bold;']
+                ) ?>
+            </div>
 
-                        <!-- Delete Button -->
-                        <?= $this->Form->postLink('Delete',
-                            ['action' => 'delete', $stock->id],
-                            [
-                                'class' => 'btn btn-primary me-1',
-                                'confirm' => 'Are you sure you want to delete this stock?'
-                            ]
-                        ) ?>
+            <!-- ✅ Stock Table -->
+            <div class="table-responsive">
+                <table class="table table-dark table-striped">
+                    <thead class="table-primary">
+                    <tr>
+                        <th>Name</th>
+                        <th>Categories</th>
+                        <th>Selection</th>
+                        <th>Size</th>
+                        <th>Cost</th>
+                        <th>Cost per ml</th>
+                        <th>Quantity</th>
+                        <th>Par level</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($stocks as $stock): ?>
+                        <tr>
+                            <td><?= h($stock->name) ?></td>
+                            <td><?= h($category->name) ?></td>
+                            <td><?= h($stock->selection) ?></td>
+                            <td><?= h($stock->size) ?></td>
+                            <td>$<?= $this->Number->format($stock->cost) ?></td>
+                            <td>$<?= $this->Number->format($stock->cost_per_ml) ?></td>
+                            <td><?= h($stock->quantity) ?></td>
+                            <td><?= h($stock->parlevel) ?></td>
+                            <td>
+                                <!-- ✅ Add Button -->
+                                <?= $this->Html->link('Add',
+                                    ['action' => 'add', $stock->id],
+                                    ['class' => 'btn btn-danger me-1']
+                                ) ?>
 
-                        <!-- Edit Button -->
-                        <?= $this->Html->link('Edit',
-                            ['action' => 'edit', $stock->id],
-                            ['class' => 'btn btn-success']
-                        ) ?>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+                                <!-- ✅ Delete Button -->
+                                <?= $this->Form->postLink('Delete',
+                                    ['action' => 'delete', $stock->id],
+                                    [
+                                        'class' => 'btn btn-primary me-1',
+                                        'confirm' => 'Are you sure you want to delete this stock?'
+                                    ]
+                                ) ?>
 
-    <!-- ✅ Back Button -->
-    <div class="mt-4">
-        <?= $this->Html->link('Back',
-            ['controller' => 'Categories', 'action' => 'index'],
-            ['class' => 'btn btn-light', 'style' => 'border: 2px solid black; font-weight: bold;']
-        ) ?>
+                                <!-- ✅ Edit Button -->
+                                <?= $this->Html->link('Edit',
+                                    ['action' => 'edit', $stock->id],
+                                    ['class' => 'btn btn-success']
+                                ) ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ✅ Back Button -->
+            <div class="mt-4">
+                <?= $this->Html->link('Back',
+                    ['controller' => 'Categories', 'action' => 'index'],
+                    ['class' => 'btn btn-light', 'style' => 'border: 2px solid black; font-weight: bold;']
+                ) ?>
+            </div>
+        </main>
     </div>
 </div>
+
