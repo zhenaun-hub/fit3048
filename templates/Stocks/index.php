@@ -33,7 +33,7 @@
                         'quantity_desc' => 'Sort Quantity (Largest first)',
                         'quantity_asc' => 'Sort Quantity (Smallest first)',
                     ],
-                    'empty' => 'Sort by',
+                    'empty' => 'Select',
                     'class' => 'form-select me-2',
                     'onchange' => 'this.form.submit();'
                 ]) ?>

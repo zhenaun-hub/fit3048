@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Http\Exception\NotFoundException;
+
 /**
  * Stocks Controller
  *
@@ -18,7 +20,7 @@ class StocksController extends AppController
     public function index($categoryId = null)
     {
         if (!$categoryId || !is_numeric($categoryId)) {
-            throw new \Cake\Http\Exception\NotFoundException(__('Invalid Category ID'));
+            throw new NotFoundException(__('Invalid Category ID'));
         }
 
         // Find the category based on the category_id
@@ -62,11 +64,11 @@ class StocksController extends AppController
                 break;
         }
 
+
         $stocks = $this->paginate($query);
 
         $this->set(compact('stocks', 'category'));
     }
-
 
     /**
      * View method
@@ -75,7 +77,7 @@ class StocksController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view(?string $id = null)
     {
         $stock = $this->Stocks->get($id, contain: ['Categories', 'Recipes']);
         $this->set(compact('stock'));
@@ -94,7 +96,7 @@ class StocksController extends AppController
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('The stock has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'index', $stock->category_id]);
             }
             $this->Flash->error(__('The stock could not be saved. Please, try again.'));
         }
@@ -109,7 +111,7 @@ class StocksController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit(?string $id = null)
     {
         $stock = $this->Stocks->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
@@ -117,7 +119,7 @@ class StocksController extends AppController
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('The stock has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'index', $stock->category_id]);
             }
             $this->Flash->error(__('The stock could not be saved. Please, try again.'));
         }
@@ -132,7 +134,7 @@ class StocksController extends AppController
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete(?string $id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
         $stock = $this->Stocks->get($id);
@@ -146,6 +148,7 @@ class StocksController extends AppController
     }
 
     // ✅ Increase quantity by 1
+
     public function increaseQuantity($id = null)
     {
         $stock = $this->Stocks->get($id);
@@ -184,5 +187,4 @@ class StocksController extends AppController
         // ✅ Redirect to the referring page (current page)
         return $this->redirect($this->referer());
     }
-
 }
