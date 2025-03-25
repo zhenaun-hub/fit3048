@@ -172,6 +172,7 @@ return [
     'Error' => [
         'errorLevel' => E_ALL,
         'skipLog' => [],
+        'exceptionRenderer' => \App\Controller\AppExceptionRenderer::class,
         'log' => true,
         'trace' => true,
         'ignoredDeprecationPaths' => [],
