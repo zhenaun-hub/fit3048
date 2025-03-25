@@ -42,7 +42,7 @@ CREATE TABLE `stocks` (
   `quantity` int(11),
   `parlevel` float,
   PRIMARY KEY (`id`),
-  
+
   -- Foreign key to reference categories table
   CONSTRAINT `fk_stock_category`
   FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`)
@@ -69,6 +69,10 @@ CREATE TABLE `recipes` (
   FOREIGN KEY (`cocktail_id`) REFERENCES `cocktails` (`id`)
   ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+ALTER TABLE `recipes`
+    ADD COLUMN `quantity` DOUBLE NOT NULL AFTER `cocktail_id`,
+    ADD COLUMN `note` TEXT NULL AFTER `quantity`;
 
 -- --------------------------------------------------------
 
