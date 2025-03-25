@@ -4,22 +4,68 @@
  * @var \App\Model\Entity\Stock $stock
  */
 ?>
-    <h1>Add Bottles to <?= h($stock->name) ?></h1>
 
-<?= $this->Form->create($stock) ?>
-    <p>Current quantity (ml): <?= h($stock->quantity) ?></p>
+<div class="container-fluid">
+    <div class="row">
+        <!-- ✅ Main Content Wrapper -->
+        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
 
-    <p>
-        Size (ml/bottle): <?= h($stock->size) ?>
-    </p>
+            <!-- ✅ Center the form -->
+            <div class="d-flex justify-content-center mt-5">
+                <div class="card p-4 shadow" style="width: 600px; border-radius: 8px;">
+                    <h2 class="text-center mb-4 fw-bold">Add Bottles to <?= h($stock->name) ?></h2>
 
-<?= $this->Form->control('bottles_to_add', [
-    'type' => 'number',
-    'step' => '1',
-    'label' => 'How many bottles to add?',
-    'min' => '1',
-]) ?>
+                    <!-- ✅ Form -->
+                    <?= $this->Form->create($stock) ?>
 
-<?= $this->Form->button(__('Add Bottles')) ?>
-<?= $this->Form->end() ?>
-<?php
+                    <!-- ✅ Current Quantity and Size (Same Row) -->
+                    <div class="row mb-3">
+                        <!-- ✅ Current Quantity -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Current Quantity (ml):</label>
+                            <p class="form-control-plaintext"><?= h($stock->quantity) ?></p>
+                        </div>
+
+                        <!-- ✅ Bottle Size -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Size (ml/bottle):</label>
+                            <p class="form-control-plaintext"><?= h($stock->size) ?></p>
+                        </div>
+                    </div>
+
+                    <!-- ✅ Number of Bottles to Add -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('bottles_to_add', [
+                            'type' => 'number',
+                            'step' => '1',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'How many bottles to add?',
+                                'class' => 'fw-bold'
+                            ],
+                            'min' => '1',
+                            'required' => true,
+                            'placeholder' => 'Enter number of bottles...'
+                        ]) ?>
+                    </div>
+
+                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <div class="d-flex justify-content-center gap-2">
+                        <?= $this->Form->button('Add Bottles', [
+                            'class' => 'btn btn-primary px-4',
+                            'style' => 'border: 2px solid black; font-weight: bold;'
+                        ]) ?>
+
+                        <?= $this->Html->link('Cancel', ['action' => 'index'], [
+                            'class' => 'btn btn-light px-4',
+                            'style' => 'border: 2px solid black; font-weight: bold;'
+                        ]) ?>
+                    </div>
+
+                    <?= $this->Form->end() ?>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
