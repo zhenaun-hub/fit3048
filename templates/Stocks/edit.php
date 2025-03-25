@@ -7,7 +7,7 @@
                 <div class="card p-4 shadow" style="width: 500px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Edit Stock</h2>
 
-                    <!-- ✅ Form with Modern Design -->
+                    <!-- Form with Modern Design -->
                     <?= $this->Form->create($stock) ?>
 
                     <!-- Category -->
@@ -53,7 +53,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Inline Row for Size and Quantity -->
+                    <!-- Inline Row for Size and Quantity -->
                     <div class="row mb-3">
                         <div class="col">
                             <?= $this->Form->control('size', [
@@ -113,7 +113,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Save and Cancel Buttons -->
+                    <!-- Save and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Save', [
                             'class' => 'btn btn-primary px-4',
@@ -127,7 +127,7 @@
 
                     <?= $this->Form->end() ?>
 
-                    <!-- ✅ Delete Button -->
+                    <!-- Delete Button -->
                     <div class="text-center mt-4">
                         <?= $this->Form->postLink('Delete',
                             ['action' => 'delete', $stock->id],

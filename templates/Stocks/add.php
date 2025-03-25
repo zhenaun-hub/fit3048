@@ -9,7 +9,7 @@
 
                     <?= $this->Form->create($stock) ?>
 
-                    <!-- ✅ Hidden Category ID -->
+                    <!-- Hidden Category ID -->
                     <?= $this->Form->hidden('category_id', ['value' => $categoryId]) ?>
 
                     <!-- Category -->
@@ -55,7 +55,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Inline Row for Size and Quantity -->
+                    <!-- Inline Row for Size and Quantity -->
                     <div class="row mb-3">
                         <div class="col">
                             <?= $this->Form->control('size', [
@@ -115,14 +115,14 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <!-- Confirm and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Save', [
                             'class' => 'btn btn-primary px-4',
                             'style' => 'border: 2px solid black; font-weight: bold;'
                         ]) ?>
 
-                        <!-- ✅ Fix Cancel Button -->
+                        <!-- Fix Cancel Button -->
                         <?= $this->Html->link('Cancel',
                             ['action' => 'index', $categoryId],
                             [

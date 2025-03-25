@@ -7,33 +7,33 @@
 
 <div class="container-fluid">
     <div class="row">
-        <!-- ✅ Main Content Wrapper -->
+        <!-- Main Content Wrapper -->
         <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
 
-            <!-- ✅ Center the form -->
+            <!-- Center the form -->
             <div class="d-flex justify-content-center mt-5">
                 <div class="card p-4 shadow" style="width: 600px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Add Bottles to <?= h($stock->name) ?></h2>
 
-                    <!-- ✅ Form -->
+                    <!-- Form -->
                     <?= $this->Form->create($stock) ?>
 
-                    <!-- ✅ Current Quantity and Size (Same Row) -->
+                    <!-- Current Quantity and Size (Same Row) -->
                     <div class="row mb-3">
-                        <!-- ✅ Current Quantity -->
+                        <!-- Current Quantity -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Current Quantity (ml):</label>
                             <p class="form-control-plaintext"><?= h($stock->quantity) ?></p>
                         </div>
 
-                        <!-- ✅ Bottle Size -->
+                        <!-- Bottle Size -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Size (ml/bottle):</label>
                             <p class="form-control-plaintext"><?= h($stock->size) ?></p>
                         </div>
                     </div>
 
-                    <!-- ✅ Number of Bottles to Add -->
+                    <!-- Number of Bottles to Add -->
                     <div class="mb-3">
                         <?= $this->Form->control('bottles_to_add', [
                             'type' => 'number',
@@ -49,7 +49,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <!-- Confirm and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Add Bottles', [
                             'class' => 'btn btn-primary px-4',
