@@ -56,10 +56,13 @@
                             'style' => 'border: 2px solid black; font-weight: bold;'
                         ]) ?>
 
-                        <?= $this->Html->link('Cancel', ['action' => 'index'], [
-                            'class' => 'btn btn-light px-4',
-                            'style' => 'border: 2px solid black; font-weight: bold;'
-                        ]) ?>
+                        <?= $this->Html->link('Cancel',
+                            ['action' => 'index', $stock->category_id],
+                            [
+                                'class' => 'btn btn-light px-4',
+                                'style' => 'border: 2px solid black; font-weight: bold;'
+                            ]
+                        ) ?>
                     </div>
 
                     <?= $this->Form->end() ?>

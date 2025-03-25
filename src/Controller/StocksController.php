@@ -88,13 +88,23 @@ class StocksController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
+    public function add($categoryId = null)
     {
+        // ✅ Validate category_id
+        if (!$categoryId || !is_numeric($categoryId)) {
+            throw new NotFoundException(__('Invalid Category ID'));
+        }
+
+        // ✅ Find the category based on category_id
+        $category = $this->Stocks->Categories->get($categoryId);
+
         $stock = $this->Stocks->newEmptyEntity();
+        $stock->category_id = $categoryId; // ✅ Pre-fill category_id
+
         if ($this->request->is('post')) {
             $data = $this->request->getData();
 
-            // 1) Convert user’s 'quantity_bottles' => total ml
+            // ✅ Convert user’s 'quantity_bottles' => total ml
             if (
                 isset($data['quantity_bottles']) &&
                 isset($data['size']) &&
@@ -105,7 +115,7 @@ class StocksController extends AppController
                 $data['quantity'] = (int)round($bottles * $size);
             }
 
-            // 2) cost_per_ml = cost / size
+            // ✅ cost_per_ml = cost / size
             if (
                 isset($data['cost']) &&
                 isset($data['size']) &&
@@ -114,17 +124,24 @@ class StocksController extends AppController
                 $data['cost_per_ml'] = (float)$data['cost'] / (float)$data['size'];
             }
 
-            // Patch & save
+            // ✅ Pre-fill category_id
+            $data['category_id'] = $categoryId;
+
+            // ✅ Save Stock
             $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('Stock has been saved.'));
 
+                // ✅ Redirect to index with category_id
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
             $this->Flash->error(__('The stock could not be saved. Please try again.'));
         }
+
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
-        $this->set(compact('stock', 'categories'));
+
+        // ✅ Pass category_id to view
+        $this->set(compact('stock', 'categories', 'categoryId'));
     }
 
     /**

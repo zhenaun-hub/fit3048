@@ -81,6 +81,7 @@
 #main-content {
     width: calc(100% - 250px); /* adjust dynamically based on sidebar state */
     margin-left: 250px;
+    padding-top: 70px;
     transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
@@ -92,6 +93,10 @@
 
 /* Navbar should stay on top of sidebar */
 nav.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     z-index: 10;
 }
 
