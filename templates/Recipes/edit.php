@@ -28,6 +28,11 @@
             </tbody>
         </table>
 
+        <!-- Estimated Cost Display -->
+        <div class="mt-3">
+            <strong>Estimated Cost: $<?= number_format($estimatedCost, 2) ?></strong>
+        </div>
+
         <div class="d-flex justify-content-between mt-4">
             <?= $this->Form->button('Update Ingredients', ['class' => 'btn btn-primary']) ?>
             <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
@@ -40,7 +45,7 @@
                 ['controller' => 'Cocktails', 'action' => 'delete', $cocktail->id],
                 [
                     'confirm' => 'Are you sure you want to delete this cocktail and all its ingredients?',
-                    'class' => 'btn btn-danger btn-sm mt-2'
+                    'class' => 'btn btn-danger'
                 ]
             ) ?>
         </div>

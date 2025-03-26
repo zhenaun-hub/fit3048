@@ -2,11 +2,11 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <h2 class="mb-3">Cocktail List</h2>
 
-    <div class="mb-3">
+    <div class="d-flex justify-content-end mb-3">
         <?= $this->Html->link(
             '<i class="bi bi-plus-circle"></i> Add Cocktail',
             ['action' => 'add'],
-            ['class' => 'btn btn-success', 'escape' => false]
+            ['class' => 'btn btn-warning', 'escape' => false]
         ) ?>
     </div>
 
@@ -26,15 +26,21 @@
                     <td class="d-flex gap-2">
 
                         <?= $this->Html->link(
+                            'View Recipe Info',
+                            ['controller' => 'Recipes', 'action' => 'view', $cocktail->id],
+                            ['class' => 'btn btn-info btn-sm']
+                        ) ?>
+
+                        <?= $this->Html->link(
                             'Prebatch',
                             ['controller' => 'Cocktails', 'action' => 'prebatch', $cocktail->id],
-                            ['class' => 'btn btn-warning btn-sm']
+                            ['class' => 'btn btn-primary btn-sm']
                         ) ?>
 
                         <?= $this->Html->link(
                             'Edit Recipe',
                             ['controller' => 'Recipes', 'action' => 'edit', $cocktail->id],
-                            ['class' => 'btn btn-primary btn-sm']
+                            ['class' => 'btn btn-success btn-sm']
                         ) ?>
 
 
@@ -46,6 +52,15 @@
 
 
         <?= $this->Paginator->numbers() ?>
+
+        <!-- Back Button -->
+        <div class="mt-4">
+            <?= $this->Html->link('Back to Dashboard', ['controller' => 'Dashboard', 'action' => 'index'], [
+                'class' => 'btn btn-light',
+                'style' => 'border: 2px solid black; font-weight: bold;'
+            ]) ?>
+        </div>
+
     </main>
 </div>
 

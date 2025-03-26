@@ -37,6 +37,40 @@
         </tbody>
     </table>
 
+
+        <!-- Cost display -->
+        <div class="mt-3">
+            <strong>Estimated Cost: $<span id="estimated-cost">0.00</span></strong>
+        </div>
+
+        <script>
+            function calculateCost() {
+                let rows = document.querySelectorAll('#stock-table tbody tr');
+                let totalCost = 0;
+
+                rows.forEach(row => {
+                    const checkbox = row.querySelector('input[type="checkbox"]');
+                    const qtyInput = row.querySelector('input[name*="[quantity]"]');
+                    const stockIdInput = row.querySelector('input[name*="[stock_id]"]');
+                    const stockId = stockIdInput.value;
+
+                    if (checkbox.checked) {
+                        const qty = parseFloat(qtyInput.value) || 0;
+                        const costPerML = parseFloat(<?= json_encode(array_column($stocks, 'cost_per_ml', 'id')) ?>[stockId]);
+                        totalCost += qty * costPerML;
+                    }
+                });
+
+                document.getElementById('estimated-cost').innerText = totalCost.toFixed(2);
+            }
+
+            // Trigger cost calculation
+            document.querySelectorAll('input[type="checkbox"], input[name*="[quantity]"]').forEach(input => {
+                input.addEventListener('input', calculateCost);
+            });
+        </script>
+
+
     <div class="d-flex justify-content-between mt-4">
         <?= $this->Form->button('Save Ingredients', ['class' => 'btn btn-primary']) ?>
         <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
@@ -72,6 +106,8 @@
         </script>
 
     <?= $this->Form->end() ?>
+
+
     </main>
 </div>
 

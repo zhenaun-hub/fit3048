@@ -33,10 +33,23 @@ class RecipesController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view($cocktailId)
     {
-        $recipe = $this->Recipes->get($id, contain: ['Stocks', 'Cocktails']);
-        $this->set(compact('recipe'));
+        $recipesTable = $this->fetchTable('Recipes');
+        $cocktailsTable = $this->fetchTable('Cocktails');
+
+        $cocktail = $cocktailsTable->get($cocktailId);
+        $recipes = $recipesTable->find()
+            ->where(['cocktail_id' => $cocktailId])
+            ->contain(['Stocks'])
+            ->all();
+
+        $estimatedCost = 0;
+        foreach ($recipes as $recipe) {
+            $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
+        }
+
+        $this->set(compact('cocktail', 'recipes', 'estimatedCost'));
     }
 
     /**
@@ -52,15 +65,20 @@ class RecipesController extends AppController
 
         $cocktail = $cocktailsTable->get($cocktailId);
         $stocks = $stocksTable->find('all')->toArray();
+        $estimatedCost = 0;
 
         if ($this->request->is('post')) {
             foreach ($this->request->getData('ingredients') as $ingredient) {
                 if (!isset($ingredient['selected'])) continue;
 
+                $stock = $stocksTable->get($ingredient['stock_id']);
+                $qty = (float)$ingredient['quantity'];
+                $estimatedCost += $stock->cost_per_ml * $qty;
+
                 $recipe = $recipesTable->newEmptyEntity();
                 $recipe->stock_id = $ingredient['stock_id'];
                 $recipe->cocktail_id = $cocktail->id;
-                $recipe->quantity = $ingredient['quantity'];
+                $recipe->quantity = $qty;
                 $recipe->note = $ingredient['note'] ?? null;
 
                 $recipesTable->save($recipe);
@@ -70,7 +88,7 @@ class RecipesController extends AppController
             return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
 
-        $this->set(compact('cocktail', 'stocks'));
+        $this->set(compact('cocktail', 'stocks', 'estimatedCost'));
     }
 
     /**
@@ -88,6 +106,12 @@ class RecipesController extends AppController
 
         $cocktail = $cocktailsTable->get($cocktailId, ['contain' => ['Recipes']]);
         $existingRecipes = $recipesTable->find()->where(['cocktail_id' => $cocktailId])->contain(['Stocks'])->all();
+
+        $estimatedCost = 0;
+        foreach ($existingRecipes as $recipe) {
+            $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
+        }
+
 
         if ($this->request->is(['post', 'put'])) {
             foreach ($this->request->getData('ingredients') as $item) {
@@ -115,7 +139,7 @@ class RecipesController extends AppController
             return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
 
-        $this->set(compact('cocktail', 'existingRecipes'));
+        $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost'));
     }
 
     /**
