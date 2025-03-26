@@ -54,6 +54,7 @@ class CocktailsController extends AppController
             $cocktail = $this->Cocktails->patchEntity($cocktail, [
                 'name' => $data['name'],
                 'quantity' => 0,
+                'notes' => $data['notes'] ?? null,
             ]);
 
             if ($this->Cocktails->save($cocktail)) {

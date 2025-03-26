@@ -7,7 +7,6 @@
             <tr>
                 <th>Stock Name</th>
                 <th>Quantity Required (ml)</th>
-                <th>Note</th>
                 <th>Cost per ml</th>
             </tr>
             </thead>
@@ -16,7 +15,6 @@
                 <tr>
                     <td><?= h($recipe->stock->name) ?></td>
                     <td><?= h($recipe->quantity) ?></td>
-                    <td><?= h($recipe->note) ?></td>
                     <td>$<?= number_format($recipe->quantity * $recipe->stock->cost_per_ml, 2) ?></td>
                 </tr>
             <?php endforeach; ?>
@@ -26,6 +24,13 @@
         <div class="mt-3">
             <strong>Estimated Total Cost: $<?= number_format($estimatedCost, 2) ?></strong>
         </div>
+
+        <?php if (!empty($cocktail->notes)): ?>
+            <div class="mb-3">
+                <strong>Notes:</strong>
+                <p><?= h($cocktail->notes) ?></p>
+            </div>
+        <?php endif; ?>
 
         <div class="mt-4">
             <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
