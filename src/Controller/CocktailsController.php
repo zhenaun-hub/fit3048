@@ -53,6 +53,7 @@ class CocktailsController extends AppController
             $data = $this->request->getData();
             $cocktail = $this->Cocktails->patchEntity($cocktail, [
                 'name' => $data['name'],
+                'quantity' => 0,
             ]);
 
             if ($this->Cocktails->save($cocktail)) {
@@ -103,13 +104,61 @@ class CocktailsController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $cocktail = $this->Cocktails->get($id);
-        if ($this->Cocktails->delete($cocktail)) {
-            $this->Flash->success(__('The cocktail has been deleted.'));
-        } else {
-            $this->Flash->error(__('The cocktail could not be deleted. Please, try again.'));
+
+        try {
+            $cocktail = $this->Cocktails->get($id, ['contain' => ['Recipes']]);
+
+            if ($this->Cocktails->delete($cocktail)) {
+                $this->Flash->success(__('The cocktail and its ingredients have been deleted.'));
+            } else {
+                $this->Flash->error(__('The cocktail could not be deleted. Please, try again.'));
+            }
+
+        } catch (\Exception $e) {
+            $this->Flash->error(__('Error occurred: ' . $e->getMessage()));
         }
 
         return $this->redirect(['action' => 'index']);
     }
+
+
+    public function prebatch($id = null)
+    {
+        $cocktails = $this->fetchTable('Cocktails');
+        $recipes = $this->fetchTable('Recipes');
+        $stocks = $this->fetchTable('Stocks');
+
+        $cocktail = $cocktails->get($id, ['contain' => ['Recipes']]);
+
+        if ($this->request->is('post')) {
+            $numToPrepare = (int)$this->request->getData('quantity');
+
+            foreach ($cocktail->recipes as $recipe) {
+                $stock = $stocks->get($recipe->stock_id);
+                $required = $recipe->quantity * $numToPrepare;
+
+                if ($stock->quantity < $required) {
+                    $this->Flash->error("Not enough stock for {$stock->name}");
+                    return $this->redirect(['action' => 'index']);
+                }
+            }
+
+            // Deduct stock and increase SOH
+            foreach ($cocktail->recipes as $recipe) {
+                $stock = $stocks->get($recipe->stock_id);
+                $stock->quantity -= $recipe->quantity * $numToPrepare;
+                $stocks->save($stock);
+            }
+
+            $cocktail->quantity += $numToPrepare;
+            $cocktails->save($cocktail);
+
+            $this->Flash->success("Successfully prepared {$numToPrepare} units!");
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->set(compact('cocktail'));
+    }
 }
+
+

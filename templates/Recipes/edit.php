@@ -1,38 +1,50 @@
 <div class="container mt-5">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-    <h2>Edit Ingredients for: <?= h($cocktail->name) ?></h2>
+        <h2 class="mb-4">Edit Ingredients for: <?= h($cocktail->name) ?></h2>
 
-    <?= $this->Form->create() ?>
-    <table class="table table-bordered table-striped">
-        <thead>
-        <tr>
-            <th>Stock Name</th>
-            <th>Current Quantity (ml)</th>
-            <th>New Quantity (ml)</th>
-            <th>Note</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($existingRecipes as $index => $recipe): ?>
+        <?= $this->Form->create(null) ?>
+        <table class="table table-bordered table-striped">
+            <thead>
             <tr>
-                <td><?= h($recipe->stock->name) ?></td>
-                <td><?= h($recipe->stock->quantity + $recipe->quantity) ?></td>
-                <td>
-                    <input type="hidden" name="ingredients[<?= $index ?>][id]" value="<?= $recipe->id ?>">
-                    <input type="number" name="ingredients[<?= $index ?>][quantity]" value="<?= $recipe->quantity ?>" class="form-control" min="1">
-                </td>
-                <td>
-                    <input type="text" name="ingredients[<?= $index ?>][note]" value="<?= h($recipe->note) ?>" class="form-control">
-                </td>
+                <th>Stock Name</th>
+                <th>Current Quantity Required (ml)</th>
+                <th>Note</th>
             </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            <?php foreach ($existingRecipes as $index => $recipe): ?>
+                <tr>
+                    <td><?= h($recipe->stock->name) ?></td>
+                    <td>
+                        <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $recipe->stock_id ?>">
+                        <input type="hidden" name="ingredients[<?= $index ?>][cocktail_id]" value="<?= $recipe->cocktail_id ?>">
+                        <input type="number" name="ingredients[<?= $index ?>][quantity]" value="<?= h($recipe->quantity) ?>" class="form-control" min="1" required>
+                    </td>
+                    <td>
+                        <input type="text" name="ingredients[<?= $index ?>][note]" value="<?= h($recipe->note) ?>" class="form-control">
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
 
-    <div class="d-flex justify-content-between mt-4">
-        <?= $this->Form->button('Update Ingredients', ['class' => 'btn btn-primary']) ?>
-        <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
-    </div>
-    <?= $this->Form->end() ?>
+        <div class="d-flex justify-content-between mt-4">
+            <?= $this->Form->button('Update Ingredients', ['class' => 'btn btn-primary']) ?>
+            <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+
+        <?= $this->Form->end() ?>
+
+            <!-- delete button should be outside the form -->
+            <?= $this->Form->postLink(
+                'Delete Cocktail',
+                ['controller' => 'Cocktails', 'action' => 'delete', $cocktail->id],
+                [
+                    'confirm' => 'Are you sure you want to delete this cocktail and all its ingredients?',
+                    'class' => 'btn btn-danger btn-sm mt-2'
+                ]
+            ) ?>
+        </div>
     </main>
 </div>
+
+

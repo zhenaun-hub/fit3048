@@ -92,6 +92,7 @@ return function (RouteBuilder $routes): void {
             ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
         );
 
+
         /*
          * Connect catchall routes for all controllers.
          *

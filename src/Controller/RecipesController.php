@@ -54,49 +54,20 @@ class RecipesController extends AppController
         $stocks = $stocksTable->find('all')->toArray();
 
         if ($this->request->is('post')) {
-            $data = $this->request->getData(); // ingredients: [{stock_id, quantity, note}, ...]
+            foreach ($this->request->getData('ingredients') as $ingredient) {
+                if (!isset($ingredient['selected'])) continue;
 
-            $hasError = false;
+                $recipe = $recipesTable->newEmptyEntity();
+                $recipe->stock_id = $ingredient['stock_id'];
+                $recipe->cocktail_id = $cocktail->id;
+                $recipe->quantity = $ingredient['quantity'];
+                $recipe->note = $ingredient['note'] ?? null;
 
-            foreach ($data['ingredients'] as $ingredient) {
-                $stock = $stocksTable->get($ingredient['stock_id']);
-                if ($stock->quantity < $ingredient['quantity']) {
-                    $this->Flash->error("Not enough stock for: {$stock->name}");
-                    $hasError = true;
-                }
+                $recipesTable->save($recipe);
             }
 
-            if (!$hasError) {
-                foreach ($this->request->getData('ingredients') as $ingredient) {
-                    if (!isset($ingredient['selected'])) {
-                        continue; // Skip if not checked
-                    }
-
-                    $stockId = (int)$ingredient['stock_id'];
-                    $requiredQty = (int)$ingredient['quantity'];
-
-                    $stock = $stocksTable->get($stockId);
-
-                    if ($stock->quantity < $requiredQty) {
-                        $this->Flash->error("Not enough quantity for {$stock->name}");
-                        return;
-                    }
-
-                    $recipe = $recipesTable->newEmptyEntity();
-                    $recipe->stock_id = $stockId;
-                    $recipe->cocktail_id = $cocktail->id;
-                    $recipe->quantity = $requiredQty;
-                    $recipe->note = $ingredient['note'] ?? null;
-                    $recipesTable->save($recipe);
-
-                    // Update stock quantity
-                    $stock->quantity -= $requiredQty;
-                    $stocksTable->save($stock);
-                }
-
-                $this->Flash->success('Ingredients added!');
-                return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
-            }
+            $this->Flash->success('Recipe (formula) saved!');
+            return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
 
         $this->set(compact('cocktail', 'stocks'));
@@ -120,26 +91,24 @@ class RecipesController extends AppController
 
         if ($this->request->is(['post', 'put'])) {
             foreach ($this->request->getData('ingredients') as $item) {
-                $recipe = $recipesTable->get($item['id']);
-                $stock = $stocksTable->get($recipe->stock_id);
-
-                // Optional: adjust stock quantity (restock before subtracting new quantity)
-                $stock->quantity += $recipe->quantity; // rollback previous
-                if ($stock->quantity < $item['quantity']) {
-                    $this->Flash->error("Not enough quantity for {$stock->name}");
-                    return;
+                // Use composite key to fetch recipe
+                if (empty($item['stock_id']) || empty($item['cocktail_id'])) {
+                    continue;
                 }
 
+                $recipe = $recipesTable->get([
+                    'stock_id' => $item['stock_id'],
+                    'cocktail_id' => $item['cocktail_id'],
+                ]);
+
+                // No more stock quantity rollback needed since we're not adjusting inventory in edit
                 $recipe->quantity = $item['quantity'];
                 $recipe->note = $item['note'];
 
                 if (!$recipesTable->save($recipe)) {
-                    $this->Flash->error("Failed to save ingredient for {$stock->name}");
+                    $this->Flash->error("Failed to update ingredient: " . $item['stock_id']);
                     return;
                 }
-
-                $stock->quantity -= $recipe->quantity;
-                $stocksTable->save($stock);
             }
 
             $this->Flash->success(__('Ingredients updated.'));
@@ -168,4 +137,5 @@ class RecipesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
 }

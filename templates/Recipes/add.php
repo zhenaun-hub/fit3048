@@ -41,6 +41,36 @@
         <?= $this->Form->button('Save Ingredients', ['class' => 'btn btn-primary']) ?>
         <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
     </div>
+
+        <!-- Validation Script: Prevent form submission if quantity is empty or invalid -->
+        <script>
+            document.querySelector('form').addEventListener('submit', function (e) {
+                let hasError = false;
+                const rows = document.querySelectorAll('#stock-table tbody tr');
+
+                rows.forEach(row => {
+                    const checkbox = row.querySelector('input[type="checkbox"]');
+                    const quantityInput = row.querySelector('input[name*="[quantity]"]');
+
+                    if (checkbox.checked) {
+                        const qty = quantityInput.value.trim();
+
+                        if (!qty || isNaN(qty) || Number(qty) <= 0) {
+                            row.style.backgroundColor = '#ffe6e6'; // highlight row
+                            hasError = true;
+                        } else {
+                            row.style.backgroundColor = '';
+                        }
+                    }
+                });
+
+                if (hasError) {
+                    alert("Please enter a valid quantity (number > 0) for all selected ingredients.");
+                    e.preventDefault(); // stop form submission
+                }
+            });
+        </script>
+
     <?= $this->Form->end() ?>
     </main>
 </div>

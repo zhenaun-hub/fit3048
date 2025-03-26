@@ -29,7 +29,7 @@ CREATE TABLE `cocktails` (
 );
 
 ALTER TABLE cocktails MODIFY price DECIMAL(10,2) NULL;
-ALTER TABLE cocktails MODIFY quantity INT NULL;
+ALTER TABLE cocktails MODIFY quantity INT DEFAULT 0;
 
 -- --------------------------------------------------------
 

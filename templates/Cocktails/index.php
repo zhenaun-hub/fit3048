@@ -10,34 +10,42 @@
         ) ?>
     </div>
 
-    <table class="table table-striped table-bordered">
-        <thead>
-        <tr>
-            <th>Cocktail Name</th>
-<!--            <th>Price</th>-->
-<!--            <th>Quantity</th>-->
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($cocktails as $cocktail): ?>
+        <table class="table table-striped table-bordered">
+            <thead>
             <tr>
-                <td><?= h($cocktail->name) ?></td>
-<!--                <td>$--><?php //= h($cocktail->price) ?><!--</td>-->
-<!--                <td>--><?php //= h($cocktail->quantity) ?><!--</td>-->
-                <td>
-                    <?= $this->Html->link(
-                        'Edit Recipe',
-                        ['controller' => 'Recipes', 'action' => 'edit', $cocktail->id],
-                        ['class' => 'btn btn-primary btn-sm']
-                    ) ?>
-                </td>
+                <th>Cocktail Name</th>
+                <th>SOH</th>
+                <th>Actions</th>
             </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            <?php foreach ($cocktails as $cocktail): ?>
+                <tr>
+                    <td><?= h($cocktail->name) ?></td>
+                    <td><?= h($cocktail->quantity) ?></td> <!-- SOH shown here -->
+                    <td class="d-flex gap-2">
 
-    <?= $this->Paginator->numbers() ?>
+                        <?= $this->Html->link(
+                            'Prebatch',
+                            ['controller' => 'Cocktails', 'action' => 'prebatch', $cocktail->id],
+                            ['class' => 'btn btn-warning btn-sm']
+                        ) ?>
+
+                        <?= $this->Html->link(
+                            'Edit Recipe',
+                            ['controller' => 'Recipes', 'action' => 'edit', $cocktail->id],
+                            ['class' => 'btn btn-primary btn-sm']
+                        ) ?>
+
+
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+
+
+        <?= $this->Paginator->numbers() ?>
     </main>
 </div>
 

@@ -45,6 +45,8 @@ class CocktailsTable extends Table
 
         $this->hasMany('Recipes', [
             'foreignKey' => 'cocktail_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true,
         ]);
     }
 
