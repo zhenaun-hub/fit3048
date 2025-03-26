@@ -1,44 +1,66 @@
 <div class="container-fluid g-0">
     <div class="row">
-        <!-- Main Content -->
-        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-
-            <div class="dashboard-header">
-                <h2>Dashboard</h2>
-            </div>
-
-            <!-- Main Menu -->
-            <div class="row mt-5">
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Stock Management</h5>
-                            <?= $this->Html->link('Go to Stock Management', ['controller' => 'Categories', 'action' => 'index'], ['class' => 'btn btn-primary']) ?>
-                        </div>
+        <!-- ✅ 加这个包裹层，让内容在白色区域垂直居中 -->
+        <div class="d-flex align-items-start justify-content-center min-vh-100 pt-4">
+            <main id="main-content" class="px-md-4 text-center">
+                <!-- Dashboard Header 向右对齐 -->
+                <div class="dashboard-header-container">
+                    <div class="dashboard-header-card">
+                        <h2 class="dashboard-title">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Cocktail Management</h5>
-                            <?= $this->Html->link('Go to Cocktail Management', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-primary']) ?>
-                        </div>
-                    </div>
-                </div>
+                <!-- Main Menu -->
+                <div class="row mt-5 text-center justify-content-center">
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-boxes-stacked fa-2x mb-2 icon-above"></i><br>
+                                    Stock Management
+                                </p>
 
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">User Management</h5>
-                            <?= $this->Html->link('Go to User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'btn btn-primary']) ?>
+                                <?= $this->Html->link('<i class="bi bi-box-seam me-1"></i> Go to Stock Management >',
+                                    ['controller' => 'Categories', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-martini-glass fa-2x mb-2 icon-above"></i><br>
+                                    Cocktail Management
+                                </p>
+
+                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Cocktail Management >',
+                                    ['controller' => 'Cocktails', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-user-cog fa-2x mb-2 icon-above"></i><br>
+                                    User Management
+                                </p>
+
+                                <?= $this->Html->link('<i class="bi bi-people me-1"></i> Go to User Management >',
+                                    ['controller' => 'Users', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </main>
+        </div>
     </div>
 </div>
-
-
-

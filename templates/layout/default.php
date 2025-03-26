@@ -37,6 +37,8 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <?= $this->Html->meta('icon') ?>
 
 <!--    --><?php //= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css') ?>
     <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
@@ -132,13 +134,18 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         <?php foreach ($categories as $category): ?>
                             <li>
                                 <?= $this->Html->link(
-                                    $category->name,
+                                    h($category->name),
                                     ['controller' => 'Stocks', 'action' => 'index', $category->id],
-                                    ['class' => 'nav-link text-white']
+                                    [
+                                        'class' => 'nav-link sidebar-subitem',
+                                        'escape' => true
+                                    ]
                                 ) ?>
                             </li>
                         <?php endforeach; ?>
                     </ul>
+
+
                 </li>
 
                 <!-- Cocktail Management -->
@@ -147,9 +154,9 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 </li>
 
                 <!-- User Management -->
-<!--                <li class="nav-item">-->
-<!--                    --><?php //= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
-<!--                </li>-->
+                <li class="nav-item">
+                    <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
 
                 <!-- Logout -->
                 <li class="nav-item">

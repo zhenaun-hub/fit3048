@@ -38,9 +38,9 @@
             <?= $this->Form->end() ?>
 
             <!-- Forgot Password Link -->
-            <div class="text-center mt-3">
-                <?= $this->Html->link('Forgot Password?', ['controller' => 'Users', 'action' => 'forgotPassword'], ['class' => 'text-muted']) ?>
-            </div>
+<!--            <div class="text-center mt-3">-->
+<!--                --><?php //= $this->Html->link('Forgot Password?', ['controller' => 'Users', 'action' => 'forgotPassword'], ['class' => 'text-muted']) ?>
+<!--            </div>-->
         </div>
     </div>
 </div>

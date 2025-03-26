@@ -1,3 +1,5 @@
+
+
 <?php
 /**
  * @var \App\View\AppView $this
@@ -5,7 +7,7 @@
  */
 ?>
 
-<div class="container mt-5 create-category-form">
+<div class="container mt-5 create-category-form" style="padding-top: 40px">
     <!-- Center the form -->
     <div class="d-flex justify-content-center">
         <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
