@@ -120,12 +120,10 @@ class RecipesController extends AppController
                     continue;
                 }
 
-                $recipe = $recipesTable->find()
-                    ->where([
-                        'stock_id' => $item['stock_id'],
-                        'cocktail_id' => $item['cocktail_id']
-                    ])
-                    ->firstOrFail();
+                $recipe = $recipesTable->get([
+                    'stock_id' => $item['stock_id'],
+                    'cocktail_id' => $item['cocktail_id'],
+                ]);
 
                 // No more stock quantity rollback needed since we're not adjusting inventory in edit
                 $recipe->quantity = $item['quantity'];
