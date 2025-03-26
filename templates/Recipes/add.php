@@ -14,7 +14,6 @@
             <th>Stock Name</th>
             <th>Available Quantity (ml)</th>
             <th>Quantity Needed (ml)</th>
-            <th>Note</th>
         </tr>
         </thead>
         <tbody>
@@ -29,9 +28,6 @@
                 <td>
                     <input type="number" name="ingredients[<?= $index ?>][quantity]" class="form-control" min="1">
                 </td>
-                <td>
-                    <input type="text" name="ingredients[<?= $index ?>][note]" class="form-control">
-                </td>
             </tr>
         <?php endforeach; ?>
         </tbody>
@@ -41,6 +37,16 @@
         <!-- Cost display -->
         <div class="mt-3">
             <strong>Estimated Cost: $<span id="estimated-cost">0.00</span></strong>
+        </div>
+
+        <div class="mb-3">
+            <label for="cocktail_notes" class="form-label">Cocktail Notes</label>
+            <?= $this->Form->textarea('cocktail_notes', [
+                'id' => 'cocktail_notes',
+                'rows' => 4,
+                'class' => 'form-control',
+                'placeholder' => 'Enter a description or special notes for this cocktail...'
+            ]) ?>
         </div>
 
         <script>
