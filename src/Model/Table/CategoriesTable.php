@@ -60,8 +60,24 @@ class CategoriesTable extends Table
             ->scalar('name')
             ->maxLength('name', 100)
             ->requirePresence('name', 'create')
-            ->notEmptyString('name');
+            ->notEmptyString('name', 'Category name cannot be empty')
+            ->add('name', 'validFormat', [
+                'rule' => function ($value, $context) {
+                    return trim($value) !== '';
+                },
+                'message' => 'Category name cannot be blank or whitespace only',
+            ]);
 
         return $validator;
+    }
+
+    public function buildRules(RulesChecker $rules): RulesChecker
+    {
+        $rules->add($rules->isUnique(['name']), [
+            'errorField' => 'name',
+            'message' => 'This category name is already in use.',
+        ]);
+
+        return $rules;
     }
 }
