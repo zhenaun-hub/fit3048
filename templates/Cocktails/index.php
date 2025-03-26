@@ -1,6 +1,7 @@
 <div class="container mt-4">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-    <h2 class="mb-3">Cocktail List</h2>
+    <h2 class="text-center mb-3">Cocktail List</h2>
+
 
     <div class="d-flex justify-content-end mb-3">
         <?= $this->Html->link(

@@ -20,21 +20,21 @@
                     'class' => 'form-control',
                     'label' => [
                         'text' => 'Category Name',
-                        'class' => 'fw-bold'
+                        'class' => 'fw-bold',
                     ],
                     'placeholder' => 'Enter category name...',
-                    'required' => true
+                    'required' => true,
                 ]) ?>
             </div>
 
             <div class="d-flex justify-content-center gap-2">
                 <?= $this->Form->button('Confirm', [
                     'class' => 'btn btn-primary px-4',
-                    'style' => 'border: 2px solid black; font-weight: bold;'
+                    'style' => 'border: 2px solid black; font-weight: bold;',
                 ]) ?>
                 <?= $this->Html->link('Cancel', ['action' => 'index'], [
                     'class' => 'btn btn-light px-4',
-                    'style' => 'border: 2px solid black; font-weight: bold;'
+                    'style' => 'border: 2px solid black; font-weight: bold;',
                 ]) ?>
             </div>
 
