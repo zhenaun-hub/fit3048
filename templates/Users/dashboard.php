@@ -1,9 +1,8 @@
 <div class="container-fluid g-0">
     <div class="row">
-        <!-- ✅ 加这个包裹层，让内容在白色区域垂直居中 -->
         <div class="d-flex align-items-start justify-content-center min-vh-100 pt-4">
             <main id="main-content" class="px-md-4 text-center">
-                <!-- Dashboard Header 向右对齐 -->
+                <!-- Dashboard Header -->
                 <div class="dashboard-header-container">
                     <div class="dashboard-header-card">
                         <h2 class="dashboard-title">

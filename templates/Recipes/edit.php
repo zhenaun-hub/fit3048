@@ -1,37 +1,38 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\Recipe $recipe
- * @var string[]|\Cake\Collection\CollectionInterface $stocks
- * @var string[]|\Cake\Collection\CollectionInterface $cocktails
- */
-?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $recipe->stock_id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $recipe->stock_id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Recipes'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="recipes form content">
-            <?= $this->Form->create($recipe) ?>
-            <fieldset>
-                <legend><?= __('Edit Recipe') ?></legend>
-                <?php
-                    echo $this->Form->control('quantity');
-                    echo $this->Form->control('note');
-                    echo $this->Form->control('selection');
-                    echo $this->Form->control('price');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
-        </div>
+<div class="container mt-5">
+    <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <h2>Edit Ingredients for: <?= h($cocktail->name) ?></h2>
+
+    <?= $this->Form->create() ?>
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>Stock Name</th>
+            <th>Current Quantity (ml)</th>
+            <th>New Quantity (ml)</th>
+            <th>Note</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($existingRecipes as $index => $recipe): ?>
+            <tr>
+                <td><?= h($recipe->stock->name) ?></td>
+                <td><?= h($recipe->stock->quantity + $recipe->quantity) ?></td>
+                <td>
+                    <input type="hidden" name="ingredients[<?= $index ?>][id]" value="<?= $recipe->id ?>">
+                    <input type="number" name="ingredients[<?= $index ?>][quantity]" value="<?= $recipe->quantity ?>" class="form-control" min="1">
+                </td>
+                <td>
+                    <input type="text" name="ingredients[<?= $index ?>][note]" value="<?= h($recipe->note) ?>" class="form-control">
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between mt-4">
+        <?= $this->Form->button('Update Ingredients', ['class' => 'btn btn-primary']) ?>
+        <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
     </div>
+    <?= $this->Form->end() ?>
+    </main>
 </div>

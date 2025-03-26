@@ -82,6 +82,16 @@ return function (RouteBuilder $routes): void {
             ['pass' => ['id'], 'id' => '\d+']
         );
 
+        $builder->connect('/recipes/add/{cocktailId}',
+            ['controller' => 'Recipes', 'action' => 'add'],
+            ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
+        );
+
+        $builder->connect('/recipes/edit/{cocktailId}',
+            ['controller' => 'Recipes', 'action' => 'edit'],
+            ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
+        );
+
         /*
          * Connect catchall routes for all controllers.
          *

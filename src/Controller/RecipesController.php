@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\ORM\TableRegistry;
+
 /**
  * Recipes Controller
  *
@@ -42,21 +44,62 @@ class RecipesController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
+    public function add($cocktailId)
     {
-        $recipe = $this->Recipes->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $recipe = $this->Recipes->patchEntity($recipe, $this->request->getData());
-            if ($this->Recipes->save($recipe)) {
-                $this->Flash->success(__('The recipe has been saved.'));
+        $recipesTable = $this->Recipes;
+        $stocksTable = TableRegistry::getTableLocator()->get('Stocks');
+        $cocktailsTable = TableRegistry::getTableLocator()->get('Cocktails');
 
-                return $this->redirect(['action' => 'index']);
+        $cocktail = $cocktailsTable->get($cocktailId);
+        $stocks = $stocksTable->find('all')->toArray();
+
+        if ($this->request->is('post')) {
+            $data = $this->request->getData(); // ingredients: [{stock_id, quantity, note}, ...]
+
+            $hasError = false;
+
+            foreach ($data['ingredients'] as $ingredient) {
+                $stock = $stocksTable->get($ingredient['stock_id']);
+                if ($stock->quantity < $ingredient['quantity']) {
+                    $this->Flash->error("Not enough stock for: {$stock->name}");
+                    $hasError = true;
+                }
             }
-            $this->Flash->error(__('The recipe could not be saved. Please, try again.'));
+
+            if (!$hasError) {
+                foreach ($this->request->getData('ingredients') as $ingredient) {
+                    if (!isset($ingredient['selected'])) {
+                        continue; // Skip if not checked
+                    }
+
+                    $stockId = (int)$ingredient['stock_id'];
+                    $requiredQty = (int)$ingredient['quantity'];
+
+                    $stock = $stocksTable->get($stockId);
+
+                    if ($stock->quantity < $requiredQty) {
+                        $this->Flash->error("Not enough quantity for {$stock->name}");
+                        return;
+                    }
+
+                    $recipe = $recipesTable->newEmptyEntity();
+                    $recipe->stock_id = $stockId;
+                    $recipe->cocktail_id = $cocktail->id;
+                    $recipe->quantity = $requiredQty;
+                    $recipe->note = $ingredient['note'] ?? null;
+                    $recipesTable->save($recipe);
+
+                    // Update stock quantity
+                    $stock->quantity -= $requiredQty;
+                    $stocksTable->save($stock);
+                }
+
+                $this->Flash->success('Ingredients added!');
+                return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
+            }
         }
-        $stocks = $this->Recipes->Stocks->find('list', limit: 200)->all();
-        $cocktails = $this->Recipes->Cocktails->find('list', limit: 200)->all();
-        $this->set(compact('recipe', 'stocks', 'cocktails'));
+
+        $this->set(compact('cocktail', 'stocks'));
     }
 
     /**
@@ -66,21 +109,44 @@ class RecipesController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit($cocktailId)
     {
-        $recipe = $this->Recipes->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $recipe = $this->Recipes->patchEntity($recipe, $this->request->getData());
-            if ($this->Recipes->save($recipe)) {
-                $this->Flash->success(__('The recipe has been saved.'));
+        $cocktailsTable = $this->fetchTable('Cocktails');
+        $recipesTable = $this->fetchTable('Recipes');
+        $stocksTable = $this->fetchTable('Stocks');
 
-                return $this->redirect(['action' => 'index']);
+        $cocktail = $cocktailsTable->get($cocktailId, ['contain' => ['Recipes']]);
+        $existingRecipes = $recipesTable->find()->where(['cocktail_id' => $cocktailId])->contain(['Stocks'])->all();
+
+        if ($this->request->is(['post', 'put'])) {
+            foreach ($this->request->getData('ingredients') as $item) {
+                $recipe = $recipesTable->get($item['id']);
+                $stock = $stocksTable->get($recipe->stock_id);
+
+                // Optional: adjust stock quantity (restock before subtracting new quantity)
+                $stock->quantity += $recipe->quantity; // rollback previous
+                if ($stock->quantity < $item['quantity']) {
+                    $this->Flash->error("Not enough quantity for {$stock->name}");
+                    return;
+                }
+
+                $recipe->quantity = $item['quantity'];
+                $recipe->note = $item['note'];
+
+                if (!$recipesTable->save($recipe)) {
+                    $this->Flash->error("Failed to save ingredient for {$stock->name}");
+                    return;
+                }
+
+                $stock->quantity -= $recipe->quantity;
+                $stocksTable->save($stock);
             }
-            $this->Flash->error(__('The recipe could not be saved. Please, try again.'));
+
+            $this->Flash->success(__('Ingredients updated.'));
+            return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
-        $stocks = $this->Recipes->Stocks->find('list', limit: 200)->all();
-        $cocktails = $this->Recipes->Cocktails->find('list', limit: 200)->all();
-        $this->set(compact('recipe', 'stocks', 'cocktails'));
+
+        $this->set(compact('cocktail', 'existingRecipes'));
     }
 
     /**

@@ -44,15 +44,30 @@ class CocktailsController extends AppController
     public function add()
     {
         $cocktail = $this->Cocktails->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $cocktail = $this->Cocktails->patchEntity($cocktail, $this->request->getData());
-            if ($this->Cocktails->save($cocktail)) {
-                $this->Flash->success(__('The cocktail has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+        if ($this->request->is('post')) {
+
+//            debug('Form submitted');
+//            debug($this->request->getData());
+
+            $data = $this->request->getData();
+            $cocktail = $this->Cocktails->patchEntity($cocktail, [
+                'name' => $data['name'],
+            ]);
+
+            if ($this->Cocktails->save($cocktail)) {
+                // ✅ Show flash message
+                $this->Flash->success(__('Cocktail created. Now add ingredients to the recipe.'));
+                return $this->redirect([
+                    'controller' => 'Recipes',
+                    'action' => 'add',
+                    $cocktail->id,
+                ]);
             }
-            $this->Flash->error(__('The cocktail could not be saved. Please, try again.'));
+
+            $this->Flash->error(__('Failed to create cocktail.'));
         }
+
         $this->set(compact('cocktail'));
     }
 

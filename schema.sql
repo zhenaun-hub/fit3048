@@ -28,6 +28,9 @@ CREATE TABLE `cocktails` (
   PRIMARY KEY (`id`)
 );
 
+ALTER TABLE cocktails MODIFY price DECIMAL(10,2) NULL;
+ALTER TABLE cocktails MODIFY quantity INT NULL;
+
 -- --------------------------------------------------------
 
 -- Table structure for table `stocks`
