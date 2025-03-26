@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\ORM\TableRegistry;
+
 /**
  * Recipes Controller
  *
@@ -31,10 +33,23 @@ class RecipesController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view($cocktailId)
     {
-        $recipe = $this->Recipes->get($id, contain: ['Stocks', 'Cocktails']);
-        $this->set(compact('recipe'));
+        $recipesTable = $this->fetchTable('Recipes');
+        $cocktailsTable = $this->fetchTable('Cocktails');
+
+        $cocktail = $cocktailsTable->get($cocktailId);
+        $recipes = $recipesTable->find()
+            ->where(['cocktail_id' => $cocktailId])
+            ->contain(['Stocks'])
+            ->all();
+
+        $estimatedCost = 0;
+        foreach ($recipes as $recipe) {
+            $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
+        }
+
+        $this->set(compact('cocktail', 'recipes', 'estimatedCost'));
     }
 
     /**
@@ -42,21 +57,38 @@ class RecipesController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
+    public function add($cocktailId)
     {
-        $recipe = $this->Recipes->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $recipe = $this->Recipes->patchEntity($recipe, $this->request->getData());
-            if ($this->Recipes->save($recipe)) {
-                $this->Flash->success(__('The recipe has been saved.'));
+        $recipesTable = $this->Recipes;
+        $stocksTable = TableRegistry::getTableLocator()->get('Stocks');
+        $cocktailsTable = TableRegistry::getTableLocator()->get('Cocktails');
 
-                return $this->redirect(['action' => 'index']);
+        $cocktail = $cocktailsTable->get($cocktailId);
+        $stocks = $stocksTable->find('all')->toArray();
+        $estimatedCost = 0;
+
+        if ($this->request->is('post')) {
+            foreach ($this->request->getData('ingredients') as $ingredient) {
+                if (!isset($ingredient['selected'])) continue;
+
+                $stock = $stocksTable->get($ingredient['stock_id']);
+                $qty = (float)$ingredient['quantity'];
+                $estimatedCost += $stock->cost_per_ml * $qty;
+
+                $recipe = $recipesTable->newEmptyEntity();
+                $recipe->stock_id = $ingredient['stock_id'];
+                $recipe->cocktail_id = $cocktail->id;
+                $recipe->quantity = $qty;
+                $recipe->note = $ingredient['note'] ?? null;
+
+                $recipesTable->save($recipe);
             }
-            $this->Flash->error(__('The recipe could not be saved. Please, try again.'));
+
+            $this->Flash->success('Recipe (formula) saved!');
+            return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
-        $stocks = $this->Recipes->Stocks->find('list', limit: 200)->all();
-        $cocktails = $this->Recipes->Cocktails->find('list', limit: 200)->all();
-        $this->set(compact('recipe', 'stocks', 'cocktails'));
+
+        $this->set(compact('cocktail', 'stocks', 'estimatedCost'));
     }
 
     /**
@@ -66,21 +98,48 @@ class RecipesController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit($cocktailId)
     {
-        $recipe = $this->Recipes->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $recipe = $this->Recipes->patchEntity($recipe, $this->request->getData());
-            if ($this->Recipes->save($recipe)) {
-                $this->Flash->success(__('The recipe has been saved.'));
+        $cocktailsTable = $this->fetchTable('Cocktails');
+        $recipesTable = $this->fetchTable('Recipes');
+        $stocksTable = $this->fetchTable('Stocks');
 
-                return $this->redirect(['action' => 'index']);
-            }
-            $this->Flash->error(__('The recipe could not be saved. Please, try again.'));
+        $cocktail = $cocktailsTable->get($cocktailId, ['contain' => ['Recipes']]);
+        $existingRecipes = $recipesTable->find()->where(['cocktail_id' => $cocktailId])->contain(['Stocks'])->all();
+
+        $estimatedCost = 0;
+        foreach ($existingRecipes as $recipe) {
+            $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
         }
-        $stocks = $this->Recipes->Stocks->find('list', limit: 200)->all();
-        $cocktails = $this->Recipes->Cocktails->find('list', limit: 200)->all();
-        $this->set(compact('recipe', 'stocks', 'cocktails'));
+
+
+        if ($this->request->is(['post', 'put'])) {
+            foreach ($this->request->getData('ingredients') as $item) {
+                // Use composite key to fetch recipe
+                if (empty($item['stock_id']) || empty($item['cocktail_id'])) {
+                    continue;
+                }
+
+                $recipe = $recipesTable->get([
+                    'stock_id' => $item['stock_id'],
+                    'cocktail_id' => $item['cocktail_id'],
+                ]);
+
+                // No more stock quantity rollback needed since we're not adjusting inventory in edit
+                $recipe->quantity = $item['quantity'];
+                $recipe->note = $item['note'];
+
+                if (!$recipesTable->save($recipe)) {
+                    $this->Flash->error("Failed to update ingredient: " . $item['stock_id']);
+                    return;
+                }
+            }
+
+            $this->Flash->success(__('Ingredients updated.'));
+            return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
+        }
+
+        $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost'));
     }
 
     /**
@@ -102,4 +161,5 @@ class RecipesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
 }

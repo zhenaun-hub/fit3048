@@ -45,6 +45,8 @@ class CocktailsTable extends Table
 
         $this->hasMany('Recipes', [
             'foreignKey' => 'cocktail_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true,
         ]);
     }
 
@@ -64,13 +66,11 @@ class CocktailsTable extends Table
 
         $validator
             ->decimal('price')
-            ->requirePresence('price', 'create')
-            ->notEmptyString('price');
+            ->allowEmptyString('price');
 
         $validator
             ->integer('quantity')
-            ->requirePresence('quantity', 'create')
-            ->notEmptyString('quantity');
+            ->allowEmptyString('quantity');
 
         return $validator;
     }
