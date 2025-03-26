@@ -1,52 +1,34 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\Recipe $recipe
- */
-?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Recipe'), ['action' => 'edit', $recipe->stock_id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Recipe'), ['action' => 'delete', $recipe->stock_id], ['confirm' => __('Are you sure you want to delete # {0}?', $recipe->stock_id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Recipes'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Recipe'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+<div class="container mt-5">
+    <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h2 class="mb-4">Recipe Details for: <?= h($cocktail->name) ?></h2>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+                <th>Stock Name</th>
+                <th>Quantity Required (ml)</th>
+                <th>Note</th>
+                <th>Cost per ml</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($recipes as $recipe): ?>
+                <tr>
+                    <td><?= h($recipe->stock->name) ?></td>
+                    <td><?= h($recipe->quantity) ?></td>
+                    <td><?= h($recipe->note) ?></td>
+                    <td>$<?= number_format($recipe->quantity * $recipe->stock->cost_per_ml, 2) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <div class="mt-3">
+            <strong>Estimated Total Cost: $<?= number_format($estimatedCost, 2) ?></strong>
         </div>
-    </aside>
-    <div class="column column-80">
-        <div class="recipes view content">
-            <h3><?= h($recipe->Array) ?></h3>
-            <table>
-                <tr>
-                    <th><?= __('Stock') ?></th>
-                    <td><?= $recipe->hasValue('stock') ? $this->Html->link($recipe->stock->name, ['controller' => 'Stocks', 'action' => 'view', $recipe->stock->id]) : '' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Cocktail') ?></th>
-                    <td><?= $recipe->hasValue('cocktail') ? $this->Html->link($recipe->cocktail->name, ['controller' => 'Cocktails', 'action' => 'view', $recipe->cocktail->id]) : '' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Quantity') ?></th>
-                    <td><?= $this->Number->format($recipe->quantity) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Price') ?></th>
-                    <td><?= $recipe->price === null ? '' : $this->Number->format($recipe->price) ?></td>
-                </tr>
-            </table>
-            <div class="text">
-                <strong><?= __('Note') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($recipe->note)); ?>
-                </blockquote>
-            </div>
-            <div class="text">
-                <strong><?= __('Selection') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($recipe->selection)); ?>
-                </blockquote>
-            </div>
+
+        <div class="mt-4">
+            <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
         </div>
-    </div>
+    </main>
 </div>
