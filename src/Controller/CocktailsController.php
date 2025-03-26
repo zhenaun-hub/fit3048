@@ -124,37 +124,51 @@ class CocktailsController extends AppController
 
     public function prebatch($id = null)
     {
-        $cocktails = $this->fetchTable('Cocktails');
-        $recipes = $this->fetchTable('Recipes');
-        $stocks = $this->fetchTable('Stocks');
-
-        $cocktail = $cocktails->get($id, ['contain' => ['Recipes']]);
+        $cocktail = $this->Cocktails->get($id, [
+            'contain' => ['Recipes' => ['Stocks']],
+        ]);
 
         if ($this->request->is('post')) {
-            $numToPrepare = (int)$this->request->getData('quantity');
+            $quantity = (int)$this->request->getData('quantity');
+
+            if ($quantity <= 0) {
+                $this->Flash->error("Please enter a valid number greater than 0.");
+                return $this->redirect(['action' => 'prebatch', $cocktail->id]);
+            }
+
+            // Calculate the total cost and check stock availability
+            $totalCost = 0;
+            $insufficientStocks = [];
 
             foreach ($cocktail->recipes as $recipe) {
-                $stock = $stocks->get($recipe->stock_id);
-                $required = $recipe->quantity * $numToPrepare;
+                $requiredQuantity = $recipe->quantity * $quantity;
+                $stock = $recipe->stock;
 
-                if ($stock->quantity < $required) {
-                    $this->Flash->error("Not enough stock for {$stock->name}");
-                    return $this->redirect(['action' => 'index']);
+                if ($stock->quantity < $requiredQuantity) {
+                    $insufficientStocks[] = $stock->name;
                 }
+
+                $totalCost += $stock->cost_per_ml * $requiredQuantity;
             }
 
-            // Deduct stock and increase SOH
-            foreach ($cocktail->recipes as $recipe) {
-                $stock = $stocks->get($recipe->stock_id);
-                $stock->quantity -= $recipe->quantity * $numToPrepare;
-                $stocks->save($stock);
+            if (!empty($insufficientStocks)) {
+                $this->Flash->error(__('Error: Not enough stock for the following ingredients: {0}', implode(', ', $insufficientStocks)));
+            } else {
+                // Deduct the required stock quantities
+                foreach ($cocktail->recipes as $recipe) {
+                    $requiredQuantity = $recipe->quantity * $quantity;
+                    $stock = $recipe->stock;
+                    $stock->quantity -= $requiredQuantity;
+                    $this->Cocktails->Recipes->Stocks->save($stock);
+                }
+
+                // Increase the cocktail's quantity (SOH)
+                $cocktail->quantity += $quantity;
+                $this->Cocktails->save($cocktail);
+
+                $this->Flash->success(__('Successfully prebatched {0} units of {1}. Total cost: ${2}', $quantity, $cocktail->name, number_format($totalCost, 2)));
+                return $this->redirect(['action' => 'index']);
             }
-
-            $cocktail->quantity += $numToPrepare;
-            $cocktails->save($cocktail);
-
-            $this->Flash->success("Successfully prepared {$numToPrepare} units!");
-            return $this->redirect(['action' => 'index']);
         }
 
         $this->set(compact('cocktail'));
