@@ -65,7 +65,7 @@ class CategoriesController extends AppController
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The category could not be saved. Please, try again.'));
+            $this->Flash->error(__('The category could not be saved.This category name may be already in use.'));
         }
         $this->set(compact('category'));
     }

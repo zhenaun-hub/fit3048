@@ -75,7 +75,7 @@ class CategoriesTable extends Table
     {
         $rules->add($rules->isUnique(['name']), [
             'errorField' => 'name',
-            'message' => 'This category name is already in use.',
+            'message' => '',
         ]);
 
         return $rules;

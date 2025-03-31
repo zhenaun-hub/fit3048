@@ -13,6 +13,18 @@
         <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
             <h2 class="text-center mb-4 fw-bold">Create Category</h2>
 
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
+            </div>
+
             <?= $this->Form->create($category) ?>
             <div class="mb-3">
                 <?= $this->Form->control('name', [
