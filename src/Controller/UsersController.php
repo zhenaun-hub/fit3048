@@ -32,6 +32,13 @@ class UsersController extends AppController
         $query = $this->Users->find();
         $users = $this->paginate($query);
 
+        $loggedInUser = $this->request->getAttribute('identity');
+        $role = $loggedInUser ? $loggedInUser->role : null;
+        if ($role !== 'super') {
+            $this->Flash->error(__('Access restricted'));
+            return $this->redirect(['action' => 'dashboard']);
+        }
+
         $this->set(compact('users'));
     }
 
@@ -44,6 +51,13 @@ class UsersController extends AppController
      */
     public function view($id = null)
     {
+        $loggedInUser = $this->request->getAttribute('identity');
+        $role = $loggedInUser ? $loggedInUser->role : null;
+        if ($role !== 'super') {
+            $this->Flash->error(__('Access restricted'));
+            return $this->redirect(['action' => 'dashboard']);
+        }
+
         $user = $this->Users->get($id, contain: []);
         $this->set(compact('user'));
     }
@@ -55,6 +69,13 @@ class UsersController extends AppController
      */
     public function add()
     {
+        $loggedInUser = $this->request->getAttribute('identity');
+        $role = $loggedInUser ? $loggedInUser->role : null;
+        if ($role !== 'super') {
+            $this->Flash->error(__('Access restricted'));
+            return $this->redirect(['action' => 'dashboard']);
+        }
+
         $user = $this->Users->newEmptyEntity();
         if ($this->request->is('post')) {
             $user = $this->Users->patchEntity($user, $this->request->getData());
@@ -114,6 +135,13 @@ class UsersController extends AppController
     {
         $this->request->allowMethod(['post', 'delete']);
         $user = $this->Users->get($id);
+
+        $loggedInUser = $this->request->getAttribute('identity');
+        $role = $loggedInUser ? $loggedInUser->role : null;
+        if ($role !== 'super') {
+            $this->Flash->error(__('Access restricted'));
+            return $this->redirect(['action' => 'dashboard']);
+        }
 
         if ($user->role === 'super') {
             $this->Flash->error(__('You cannot delete a Super User.'));
