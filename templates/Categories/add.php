@@ -31,6 +31,7 @@
                 <?= $this->Form->button('Confirm', [
                     'class' => 'btn btn-primary px-4',
                     'style' => 'border: 2px solid black; font-weight: bold;',
+                    'onclick' => 'this.disabled=true; this.form.submit();',
                 ]) ?>
                 <?= $this->Html->link('Cancel', ['action' => 'index'], [
                     'class' => 'btn btn-light px-4',

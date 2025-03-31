@@ -18,6 +18,7 @@
                         <div class="d-flex justify-content-between">
                             <?= $this->Form->button('Create & Add Ingredients', [
                                 'class' => 'btn btn-primary',
+                                'onclick' => 'this.disabled=true; this.form.submit();',
                                 'escape' => false,
                             ]) ?>
 

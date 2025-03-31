@@ -46,7 +46,8 @@
         </div>
 
         <div class="d-flex justify-content-between mt-4">
-            <?= $this->Form->button('Confirm Prebatch', ['class' => 'btn btn-primary']) ?>
+            <?= $this->Form->button('Confirm Prebatch', ['class' => 'btn btn-primary',
+                'onclick' => 'this.disabled=true; this.form.submit();',]) ?>
             <?= $this->Html->link('Back to Cocktail List', ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
         </div>
         <?= $this->Form->end() ?>

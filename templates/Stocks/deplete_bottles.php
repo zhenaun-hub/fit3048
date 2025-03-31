@@ -53,6 +53,7 @@
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Remove Bottles', [
                             'class' => 'btn btn-danger px-4',
+                            'onclick' => 'this.disabled=true; this.form.submit();',
                             'style' => 'border: 2px solid black; font-weight: bold;'
                         ]) ?>
 
