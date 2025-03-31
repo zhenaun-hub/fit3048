@@ -48,7 +48,9 @@ class User extends Entity
     protected function _setPassword(string $password)
     {
         $hasher = new DefaultPasswordHasher();
+        if (strlen($password) > 0) {
         return $hasher->hash($password);
+        }
     }
 
 }
