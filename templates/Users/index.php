@@ -28,7 +28,7 @@
             <div class="container">
                 <?php $flashMessage = $this->Flash->render(); ?>
                 <?php if (!empty($flashMessage)): ?>
-                    <div class="d-flex justify-content-center alert alert-primary" role="alert">
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-primary" role="alert">
                         <?= $flashMessage ?>
                     </div>
                 <?php endif; ?>

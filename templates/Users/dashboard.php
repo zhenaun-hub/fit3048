@@ -2,6 +2,19 @@
     <div class="row">
         <div class="d-flex align-items-start justify-content-center min-vh-100 pt-4">
             <main id="main-content" class="px-md-4 text-center">
+
+                <!-- Centered Flash Message -->
+                <div class="container">
+                    <?php $flashMessage = $this->Flash->render(); ?>
+                    <?php if (!empty($flashMessage)): ?>
+                        <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                            <?= $flashMessage ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?= $this->fetch('content') ?>
+                </div>
+
                 <!-- Dashboard Header -->
                 <div class="dashboard-header-container">
                     <div class="dashboard-header-card">

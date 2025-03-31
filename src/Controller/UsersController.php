@@ -114,6 +114,12 @@ class UsersController extends AppController
     {
         $this->request->allowMethod(['post', 'delete']);
         $user = $this->Users->get($id);
+
+        if ($user->role === 'super') {
+            $this->Flash->error(__('You cannot delete a Super User.'));
+            return $this->redirect(['action' => 'dashboard']);
+        }
+
         if ($this->Users->delete($user)) {
             $this->Flash->success(__('The user has been deleted.'));
         } else {
