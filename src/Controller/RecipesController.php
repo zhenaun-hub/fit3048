@@ -68,8 +68,15 @@ class RecipesController extends AppController
         $estimatedCost = 0;
 
         if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $cocktail->notes = $data['cocktail_notes'] ?? '';
+            // Attempt to save
+            $cocktailsTable->save($cocktail);
             foreach ($this->request->getData('ingredients') as $ingredient) {
-                if (!isset($ingredient['selected'])) continue;
+                if (!isset($ingredient['selected'])) {
+                    continue;
+                }
+
 
                 $stock = $stocksTable->get($ingredient['stock_id']);
                 $qty = (float)$ingredient['quantity'];
@@ -79,12 +86,12 @@ class RecipesController extends AppController
                 $recipe->stock_id = $ingredient['stock_id'];
                 $recipe->cocktail_id = $cocktail->id;
                 $recipe->quantity = $qty;
-                $recipe->note = $ingredient['note'] ?? null;
 
                 $recipesTable->save($recipe);
             }
 
             $this->Flash->success('Recipe (formula) saved!');
+
             return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
 
@@ -112,8 +119,10 @@ class RecipesController extends AppController
             $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
         }
 
-
         if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+            $cocktail->notes = $data['cocktail_notes'] ?? '';
+            $cocktailsTable->save($cocktail);
             foreach ($this->request->getData('ingredients') as $item) {
                 // Use composite key to fetch recipe
                 if (empty($item['stock_id']) || empty($item['cocktail_id'])) {
@@ -127,15 +136,16 @@ class RecipesController extends AppController
 
                 // No more stock quantity rollback needed since we're not adjusting inventory in edit
                 $recipe->quantity = $item['quantity'];
-                $recipe->note = $item['note'];
 
                 if (!$recipesTable->save($recipe)) {
-                    $this->Flash->error("Failed to update ingredient: " . $item['stock_id']);
+                    $this->Flash->error('Failed to update ingredient: ' . $item['stock_id']);
+
                     return;
                 }
             }
 
             $this->Flash->success(__('Ingredients updated.'));
+
             return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
 
@@ -149,7 +159,7 @@ class RecipesController extends AppController
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete(?string $id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
         $recipe = $this->Recipes->get($id);
@@ -161,5 +171,4 @@ class RecipesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
-
 }

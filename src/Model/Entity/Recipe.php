@@ -31,7 +31,6 @@ class Recipe extends Entity
      */
     protected array $_accessible = [
         'quantity' => true,
-        'note' => true,
         'selection' => true,
         'price' => true,
         'stock' => true,
