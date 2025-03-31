@@ -3,6 +3,18 @@
         <div class="card-body">
             <h3 class="text-center mb-4">Login</h3>
 
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
+            </div>
+
             <!-- Login Form -->
             <?= $this->Form->create(null, ['class' => 'needs-validation']) ?>
 
