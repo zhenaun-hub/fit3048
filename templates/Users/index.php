@@ -15,7 +15,7 @@
                 <h2 class="fw-bold">User Management</h2>
             </div>
 
-            <!-- ✅ Add New User Button -->
+            <!-- Add New User Button -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <?= $this->Html->link(
                     'Add New User',
@@ -24,7 +24,7 @@
                 ) ?>
             </div>
 
-            <!-- ✅ Centered Flash Message -->
+            <!-- Centered Flash Message -->
             <div class="container">
                 <?php $flashMessage = $this->Flash->render(); ?>
                 <?php if (!empty($flashMessage)): ?>
@@ -34,7 +34,7 @@
                 <?php endif; ?>
             </div>
 
-            <!-- ✅ User Table -->
+            <!-- User Table -->
             <div class="table-responsive">
                 <table class="table table-dark table-striped">
                     <thead class="table-primary">
@@ -56,7 +56,7 @@
                             <td><?= h($user->email) ?></td>
                             <td><?= h($user->role) ?></td>
                             <td class="text-center">
-                                <!-- ✅ Edit Button -->
+                                <!-- Edit Button -->
                                 <?= $this->Html->link('Edit',
                                     ['action' => 'edit', $user->id],
                                     ['class' => 'btn btn-success me-1']
@@ -69,7 +69,7 @@
                 </table>
             </div>
 
-            <!-- ✅ Pagination -->
+            <!-- Pagination -->
             <div class="paginator mt-4">
                 <ul class="pagination justify-content-center">
                     <?= $this->Paginator->first('<< First') ?>
@@ -83,7 +83,7 @@
                 </p>
             </div>
 
-            <!-- ✅ Back Button -->
+            <!-- Back Button -->
             <div class="mt-4">
                 <?= $this->Html->link('Back to Dashboard',
                     ['controller' => 'Users', 'action' => 'dashboard'],

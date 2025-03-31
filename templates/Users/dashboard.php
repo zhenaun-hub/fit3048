@@ -57,6 +57,12 @@
                         </div>
                     </div>
 
+                    <?php
+                    $loggedInUser = $this->request->getAttribute('identity');
+                    $role = $loggedInUser ? $loggedInUser->role : null;
+                    ?>
+
+                    <?php if ($role === 'super'): ?>
                     <div class="col-md-4 mb-4">
                         <div class="card card-thick shadow-sm border-0">
                             <div class="card-body">
@@ -71,6 +77,8 @@
                             </div>
                         </div>
                     </div>
+                    <?php endif; ?>
+
                 </div>
             </main>
         </div>

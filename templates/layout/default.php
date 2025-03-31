@@ -101,6 +101,23 @@ $cakeDescription = 'Cockatoo Cocktail System';
                     ]) ?>
                 </li>
 
+                <?php
+                $loggedInUser = $this->request->getAttribute('identity');
+                $role = $loggedInUser ? $loggedInUser->role : null;
+                ?>
+
+                <?php if ($role === 'super'): ?>
+                    <li class="nav-item">
+                        <?= $this->Html->link('User Management', [
+                            'controller' => 'Users',
+                            'action' => 'index'
+                        ], [
+                            'class' => 'nav-link',
+                            'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                        ]) ?>
+                    </li>
+                <?php endif; ?>
+
                 <!-- Logout Button (Aligned Right) -->
                 <li class="nav-item">
                     <?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], [
@@ -154,10 +171,17 @@ $cakeDescription = 'Cockatoo Cocktail System';
                     <?= $this->Html->link('Cocktail Management', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
                 </li>
 
+                <?php
+                $loggedInUser = $this->request->getAttribute('identity');
+                $role = $loggedInUser ? $loggedInUser->role : null;
+                ?>
+
+                <?php if ($role === 'super'): ?>
                 <!-- User Management -->
-                <li class="nav-item">
-                    <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
-                </li>
+                    <li class="nav-item">
+                        <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                    </li>
+                <?php endif; ?>
 
                 <!-- Logout -->
                 <li class="nav-item">
