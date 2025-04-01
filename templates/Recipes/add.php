@@ -2,8 +2,16 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <h2>Add Ingredients to: <?= h($cocktail->name) ?></h2>
 
-    <?= $this->Form->create(null) ?>
-    <div class="mb-3">
+        <?= $this->Form->create($entity, ['type' => 'file']) ?>
+        <div class="mb-3">
+            <label for="cocktail_image" class="form-label">Cocktail Image</label>
+            <?= $this->Form->file('cocktail_image', [
+                'id' => 'cocktail_image',
+                'class' => 'form-control',
+                'type' => 'file',
+            ]) ?>
+        </div>
+        <div class="mb-3">
         <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
     </div>
 
