@@ -95,16 +95,16 @@ class StocksController extends AppController
             throw new NotFoundException(__('Invalid Category ID'));
         }
 
-        // ✅ Find the category based on category_id
+        // Find the category based on category_id
         $category = $this->Stocks->Categories->get($categoryId);
 
-        $stock = $this->Stocks->newEmptyEntity();
-        $stock->category_id = $categoryId; // ✅ Pre-fill category_id
+        $stock = $this->Stocks->newEntity(['parlevel' => 0]);
+        $stock->category_id = $categoryId; // Pre-fill category_id
 
         if ($this->request->is('post')) {
             $data = $this->request->getData();
 
-            // ✅ Convert user’s 'quantity_bottles' => total ml
+            // Convert user’s 'quantity_bottles' => total ml
             if (
                 isset($data['quantity_bottles']) &&
                 isset($data['size']) &&
@@ -115,7 +115,7 @@ class StocksController extends AppController
                 $data['quantity'] = (int)round($bottles * $size);
             }
 
-            // ✅ cost_per_ml = cost / size
+            // cost_per_ml = cost / size
             if (
                 isset($data['cost']) &&
                 isset($data['size']) &&

@@ -73,27 +73,32 @@ class StocksTable extends Table
 
         $validator
             ->scalar('selection')
-            ->allowEmptyString('selection');
+            ->notEmptyString('selection');
 
         $validator
             ->numeric('size')
-            ->allowEmptyString('size');
+            ->greaterThan('size', 0, 'Size must be greater than 0')
+            ->notEmptyString('size');
 
         $validator
             ->decimal('cost')
-            ->allowEmptyString('cost');
+            ->greaterThanOrEqual('cost', 0, 'Cost must be greater than 0')
+            ->notEmptyString('cost');
 
         $validator
             ->decimal('cost_per_ml')
-            ->allowEmptyString('cost_per_ml');
+            ->greaterThanOrEqual('cost_per_ml', 0, 'Cost per ml must not be negative')
+            ->notEmptyString('cost_per_ml');
 
         $validator
-            ->integer('quantity')
-            ->allowEmptyString('quantity');
+            ->integer('quantity_bottles')
+            ->greaterThanOrEqual('quantity_bottles', 0, 'Quantity must not be negative')
+            ->notEmptyString('quantity_bottles');
 
         $validator
             ->numeric('parlevel')
-            ->allowEmptyString('parlevel');
+            ->greaterThanOrEqual('parlevel', 0, 'Par level must not be negative')
+            ->notEmptyString('parlevel');
 
         return $validator;
     }

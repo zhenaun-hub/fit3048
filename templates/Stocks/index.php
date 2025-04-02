@@ -86,7 +86,7 @@ foreach ($stocks as $stock) {
                                         <thead class="table-primary">
                                         <tr>
                                             <th>Name</th>
-                                            <th>Categories</th>
+<!--                                            <th>Categories</th>-->
                                             <th>Size</th>
                                             <th>Cost</th>
                                             <th>Cost per 30ml</th>
@@ -99,7 +99,7 @@ foreach ($stocks as $stock) {
                                         <?php foreach ($stocks as $stock) : ?>
                                             <tr>
                                                 <td><?= h($stock->name) ?></td>
-                                                <td><?= h($category->name) ?></td>
+<!--                                                <td>--><?php //= h($category->name) ?><!--</td>-->
                                                 <td><?= h($stock->size) ?> ml</td>
                                                 <td>$<?= $this->Number->format($stock->cost) ?></td>
                                                 <td>

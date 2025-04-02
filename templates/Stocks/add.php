@@ -12,10 +12,10 @@
                     <!-- Hidden Category ID -->
                     <?= $this->Form->hidden('category_id', ['value' => $categoryId]) ?>
 
-                    <!-- Category -->
+                    <!-- Category (Hidden as the default category is set) -->
                     <div class="mb-3">
                         <?= $this->Form->control('category_id', [
-                            'type' => 'select',
+                            'type' => 'hidden',
                             'options' => $categories,
                             'class' => 'form-select',
                             'label' => [
@@ -61,6 +61,7 @@
                             <?= $this->Form->control('size', [
                                 'type' => 'number',
                                 'step' => '1',
+                                'min' => '0',
                                 'class' => 'form-control',
                                 'label' => [
                                     'text' => 'Size (ml/bottle)',
@@ -73,6 +74,7 @@
                         <div class="col">
                             <?= $this->Form->control('quantity_bottles', [
                                 'type' => 'number',
+                                'min' => '0',
                                 'step' => '1',
                                 'class' => 'form-control',
                                 'label' => [
@@ -90,6 +92,7 @@
                         <?= $this->Form->control('cost', [
                             'type' => 'number',
                             'step' => '0.01',
+                            'min' => '0',
                             'class' => 'form-control',
                             'label' => [
                                 'text' => 'Cost (per bottle)',
@@ -111,7 +114,8 @@
                                 'class' => 'fw-bold'
                             ],
                             'placeholder' => 'Enter par level...',
-                            'required' => true
+                            'required' => true,
+                            'value' => $stock->parlevel
                         ]) ?>
                     </div>
 

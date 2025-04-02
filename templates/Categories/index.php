@@ -32,9 +32,6 @@
                 <?= $this->Form->create(null, ['type' => 'get', 'id' => 'filterForm']) ?>
 
                 <div class="input-group w-50">
-<!--                    <span class="input-group-text bg-light">-->
-<!--                        <i class="bi bi-search"></i>-->
-<!--                    </span>-->
                     <?= $this->Form->control('search', [
                         'type' => 'text',
                         'id' => 'searchName',
