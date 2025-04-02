@@ -7,7 +7,7 @@
             <tr>
                 <th>Stock Name</th>
                 <th>Quantity Required (ml)</th>
-                <th>Cost per ml</th>
+                <th>Cost</th>
             </tr>
             </thead>
             <tbody>
