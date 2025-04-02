@@ -15,7 +15,7 @@
             <thead>
             <tr>
                 <th>Cocktail Name</th>
-                <th>SOH</th>
+                <th>Serves (Cocktails)</th>
                 <th>Actions</th>
             </tr>
             </thead>
