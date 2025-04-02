@@ -91,8 +91,8 @@ foreach ($stocks as $stock) {
             <?php if (!empty($search) || (!empty($filterSelection) && $filterSelection !== 'All') || !empty($sort)) : ?>
                 <div id="general-stock-table">
                     <div class="table-responsive">
-                        <table class="table table-striped">
-                            <thead class="table-dark">
+                        <table class="table table-dark table-striped">
+                            <thead class="table-primary">
                             <tr>
                                 <th>Name</th>
                                 <th>Selection</th>
@@ -149,7 +149,6 @@ foreach ($stocks as $stock) {
                                             <thead class="table-primary">
                                             <tr>
                                                 <th>Name</th>
-                                                <!--                                            <th>Categories</th>-->
                                                 <th>Size</th>
                                                 <th>Cost</th>
                                                 <th>Cost per 30ml</th>
@@ -162,7 +161,6 @@ foreach ($stocks as $stock) {
                                             <?php foreach ($stocks as $stock) : ?>
                                                 <tr>
                                                     <td><?= h($stock->name) ?></td>
-                                                    <!--                                                <td>--><?php //= h($category->name) ?><!--</td>-->
                                                     <td><?= h($stock->size) ?> ml</td>
                                                     <td>$<?= $this->Number->format($stock->cost) ?></td>
                                                     <td>
