@@ -31,6 +31,23 @@ class StocksController extends AppController
             ->where(['category_id' => $categoryId])
             ->contain(['Categories']);
 
+        // Search by keyword in name or selection
+        $search = $this->request->getQuery('search');
+        if (!empty($search)) {
+            $query->where([
+                'OR' => [
+                    'Stocks.name LIKE' => "%$search%",
+                    'Stocks.selection LIKE' => "%$search%",
+                ]
+            ]);
+        }
+
+        // Filter by selection dropdown
+        $filterSelection = $this->request->getQuery('selection');
+        if (!empty($filterSelection) && $filterSelection !== 'All') {
+            $query->where(['Stocks.selection' => $filterSelection]);
+        }
+
         // ✅ Sorting Options
         $sort = $this->request->getQuery('sort');
 
@@ -67,7 +84,17 @@ class StocksController extends AppController
 
         $stocks = $this->paginate($query);
 
-        $this->set(compact('stocks', 'category'));
+        // Get all selection values for filter dropdown
+        $allSelections = $this->Stocks->find()
+            ->select(['selection'])
+            ->distinct(['selection'])
+            ->where(['category_id' => $categoryId])
+            ->order(['selection' => 'ASC'])
+            ->all()
+            ->extract('selection')
+            ->toArray();
+
+        $this->set(compact('stocks', 'category', 'search', 'filterSelection', 'sort', 'allSelections'));
     }
 
     /**
