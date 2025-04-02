@@ -23,8 +23,13 @@
                         <!-- Current Quantity -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Current Quantity (ml):</label>
-                            <p class="form-control-plaintext"><?= h($stock->quantity) ?></p>
-                        </div>
+                            <?php
+                            $bottles = 0;
+                            if (!empty($stock->size) && (float)$stock->size > 0) {
+                                $bottles = $stock->quantity / $stock->size;
+                            }
+                            echo $this->Number->format($bottles, ['places' => 2]);
+                            ?>                        </div>
 
                         <!-- Bottle Size -->
                         <div class="col-md-6">
