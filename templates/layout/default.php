@@ -46,6 +46,8 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <?= $this->Html->css('dashboard') ?>
     <?= $this->Html->script('sidebar') ?>
     <?= $this->Html->script('timeoutMsg') ?>
+    <?= $this->Html->script('hideAccordion') ?>
+
 
     <!-- ✅ Load Categories CSS only on Categories pages -->
     <?php if ($this->request->getParam('controller') === 'Categories'): ?>
