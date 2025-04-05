@@ -2,19 +2,24 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <h2>Add Ingredients to: <?= h($cocktail->name) ?></h2>
 
-        <?= $this->Form->create($entity, ['type' => 'file']) ?>
+        <?= $this->Form->create($cocktail, ['type' => 'file']) ?>
+        
         <div class="mb-3">
-            <label for="cocktail_image" class="form-label">Cocktail Image</label>
-            <?= $this->Form->file('cocktail_image', [
-                'id' => 'cocktail_image',
+            <label for="image" class="form-label">Cocktail Image</label>
+            <?= $this->Form->file('image', [
+                'id' => 'image',
                 'class' => 'form-control',
-                'type' => 'file',
+                'accept' => 'image/*'
             ]) ?>
+            <small class="form-text text-muted">Select an image for your cocktail</small>
         </div>
+        <div id="image-preview" class="d-none mb-3">
+            <img id="preview-img" src="#" alt="Image Preview" class="img-thumbnail" style="max-height: 200px; max-width: 200px;">
+        </div>
+        
         <div class="mb-3">
-        <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
-    </div>
-
+            <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
+        </div>
     <table class="table table-bordered table-striped" id="stock-table">
         <thead>
         <tr>
@@ -28,7 +33,7 @@
         <?php foreach ($stocks as $index => $stock): ?>
             <tr>
                 <td>
-                    <input type="checkbox" name="ingredients[<?= $index ?>][selected]" class="stock-checkbox">
+                    <input type="checkbox" name="ingredients[<?= $index ?>][selected]" value="1" class="stock-checkbox">
                     <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $stock->id ?>">
                 </td>
                 <td><?= h($stock->name) ?></td>
@@ -89,8 +94,8 @@
         <?= $this->Form->button('Save Ingredients', ['class' => 'btn btn-primary']) ?>
         <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
     </div>
-
-        <!-- Validation Script: Prevent form submission if quantity is empty or invalid -->
+        
+        <!-- 验证脚本保持不变 -->
         <script>
             document.querySelector('form').addEventListener('submit', function (e) {
                 let hasError = false;
@@ -125,6 +130,30 @@
     </main>
 </div>
 
+<!-- 更新图片预览脚本，使用新的ID -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const imageInput = document.getElementById('cocktail_image');
+        const previewContainer = document.getElementById('image-preview');
+        const previewImage = document.getElementById('preview-img');
+
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    previewImage.setAttribute('src', this.result);
+                    previewContainer.classList.remove('d-none');
+                });
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.classList.add('d-none');
+            }
+        });
+    });
+</script>
+
+<!-- 现有的 JavaScript 代码 -->
 <script>
     // Simple stock search/filter
     document.getElementById('stock-search').addEventListener('keyup', function () {
@@ -135,4 +164,3 @@
         });
     });
 </script>
-
