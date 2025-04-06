@@ -32,5 +32,6 @@ class Cocktail extends Entity
         'quantity' => true,
         'recipes' => true,
         'notes' => true,
+        'image' => true,
     ];
 }

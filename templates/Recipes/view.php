@@ -2,6 +2,12 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="mb-4">Recipe Details for: <?= h($cocktail->name) ?></h2>
 
+        <?php if (!empty($cocktail->image)): ?>
+            <?= $this->Html->image('cocktails/' . $cocktail->image, ['alt' => $cocktail->name, 'style' => 'max-width:300px;']) ?>
+        <?php else: ?>
+            <p>No image uploaded for this cocktail.</p>
+        <?php endif; ?>
+
         <table class="table table-bordered table-striped">
             <thead>
             <tr>

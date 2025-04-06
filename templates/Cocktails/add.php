@@ -25,7 +25,7 @@
                             <?= $this->Html->link(
                                 '<i class="bi bi-arrow-left"></i> Back to Cocktail List',
                                 ['action' => 'index'],
-                                ['class' => 'btn btn-secondary', 'escape' => false]
+                                ['class' => 'btn btn-secondary', 'escape' => false],
                             ) ?>
                         </div>
                         <?= $this->Form->end() ?>
