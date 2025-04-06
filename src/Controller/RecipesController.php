@@ -69,17 +69,23 @@ class RecipesController extends AppController
 
         if ($this->request->is('post')) {
             $data = $this->request->getData();
-            if (!empty($data['cocktail_image']['tmp_name'])) {
-                $file = $data['cocktail_image'];
-                // Build a new filename
-                $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
+
+            // 1) If user uploaded an image
+            /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
+            $uploadedFile = $data['cocktail_image'] ?? null;
+            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+                $originalName = $uploadedFile->getClientFilename();
+                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
                 $filename = uniqid('cocktail_') . '.' . $ext;
 
-                // Move uploaded file to webroot/img/cocktails
-                $targetPath = WWW_ROOT . 'img' . DS . 'cocktails' . DS . $filename;
-                move_uploaded_file($file['tmp_name'], $targetPath);
+                $dir = WWW_ROOT . 'img' . DS . 'cocktails';
+                if (!file_exists($dir)) {
+                    mkdir($dir, 0775, true);
+                }
 
-                // Save filename to the cocktail record
+                $targetPath = $dir . DS . $filename;
+                $uploadedFile->moveTo($targetPath);
+
                 $cocktail->image = $filename;
                 $cocktailsTable->save($cocktail);
             }
