@@ -11,6 +11,7 @@
         ) ?>
     </div>
 
+<!--        <div class="card shadow p-4" style="width: 400px; border-radius: 12px;">-->
         <table class="table table-striped table-bordered">
             <thead>
             <tr>
@@ -50,6 +51,7 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+<!--        </div>-->
 
 
         <?= $this->Paginator->numbers() ?>

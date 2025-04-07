@@ -1,3 +1,12 @@
+<header>
+    <link rel="stylesheet" href="<?= $this->Url->assetUrl('/webroot/css/login.css') ?>">
+    <title>Cockatoo Cocktail Login</title>
+</header>
+
+<!-- Background Image -->
+<div class="background" style="background-image: url('<?= $this->Url->assetUrl('img/background-image.jpg') ?>');"></div>
+
+<div class="content">
 <div class="container d-flex justify-content-center align-items-center vh-100">
     <div class="card shadow p-4" style="width: 400px; border-radius: 12px;">
         <div class="card-body">
@@ -60,5 +69,6 @@
 
         </div>
     </div>
+</div>
 </div>
 
