@@ -92,6 +92,10 @@ return function (RouteBuilder $routes): void {
             ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
         );
 
+        $builder->connect('/forgot-password', ['controller' => 'Users', 'action' => 'forgotPassword']);
+        $builder->connect('/reset-password/*', ['controller' => 'Users', 'action' => 'resetPassword']);
+
+
 
         /*
          * Connect catchall routes for all controllers.

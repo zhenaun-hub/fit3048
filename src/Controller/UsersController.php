@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Mailer\Mailer;
+use Cake\Routing\Router;
+
+
 /**
  * Users Controller
  *
@@ -194,10 +198,78 @@ class UsersController extends AppController
     }
 
 
+    public function forgotPassword()
+    {
+        if ($this->request->is('post')) {
+            $email = $this->request->getData('email');
+            $user = $this->Users->find()->where(['email' => $email])->first();
+
+            if ($user) {
+                $resetLink = Router::url([
+                    'controller' => 'Users',
+                    'action' => 'resetPassword',
+                    base64_encode((string)$user->id)
+                ], true);
+
+                $mailer = new Mailer('default');
+                $mailer->setTo($user->email)
+                    ->setEmailFormat('html')
+                    ->setSubject('Reset Your Password');
+
+                $mailer->viewBuilder()
+                    ->disableAutoLayout()
+                    ->setTemplate('reset_password')
+                    ->setVars(['user' => $user, 'resetLink' => $resetLink]);
+
+                // call deliver on the Mailer object
+                $mailer->deliver();
+            }
+
+            // Message shown regardless of email validity
+            $this->Flash->success(__('If the email exists, a reset link has been sent.'));
+            return $this->redirect(['action' => 'login']);
+        }
+    }
+
+
+
+
+
+    public function resetPassword($token = null)
+    {
+        $id = base64_decode($token);
+        $user = $this->Users->get($id);
+
+        if (!$user) {
+            $this->Flash->error(__('Invalid reset link.'));
+            return $this->redirect(['action' => 'login']);
+        }
+
+        if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+
+            if ($data['password'] !== $data['confirm_password']) {
+                $this->Flash->error(__('Passwords do not match.'));
+            } else {
+                $user->password = $data['password'];
+                if ($this->Users->save($user)) {
+                    $this->Flash->success(__('Password updated. You can now log in.'));
+                    return $this->redirect(['action' => 'login']);
+                }
+                $this->Flash->error(__('Password update failed.'));
+            }
+        }
+
+        $this->set(compact('user'));
+    }
+
+
+
+
     public function beforeFilter(\Cake\Event\EventInterface $event)
     {
         parent::beforeFilter($event);
-        $this->Authentication->addUnauthenticatedActions(['login', 'logout']);
+        $this->Authentication->addUnauthenticatedActions(['login', 'logout', 'forgotPassword', 'resetPassword']);
     }
 
 }
