@@ -84,12 +84,19 @@ return [
      */
     'EmailTransport' => [
         'default' => [
+            'className' => 'Mail',
             'host' => 'localhost',
             'port' => 25,
             'username' => null,
             'password' => null,
             'client' => null,
             'url' => env('EMAIL_TRANSPORT_DEFAULT_URL', null),
+        ],
+    ],
+
+    'Email' => [
+        'default' => [
+            'from' => 'testing3048@dev.u24s2101.iedev.org', // cPanel email
         ],
     ],
 ];
