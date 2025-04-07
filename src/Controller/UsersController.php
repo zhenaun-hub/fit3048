@@ -226,7 +226,7 @@ class UsersController extends AppController
             }
 
             // Message shown regardless of email validity
-            $this->Flash->success(__('"If the provided email address is associated with an account in our
+            $this->Flash->success(__('If the provided email address is associated with an account in our
             system, a password reset link has been sent.'));
             return $this->redirect(['action' => 'login']);
         }
