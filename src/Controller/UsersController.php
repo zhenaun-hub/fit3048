@@ -226,7 +226,8 @@ class UsersController extends AppController
             }
 
             // Message shown regardless of email validity
-            $this->Flash->success(__('If the email exists, a reset link has been sent.'));
+            $this->Flash->success(__('"If the provided email address is associated with an account in our
+            system, a password reset link has been sent.'));
             return $this->redirect(['action' => 'login']);
         }
     }
@@ -253,7 +254,7 @@ class UsersController extends AppController
             } else {
                 $user->password = $data['password'];
                 if ($this->Users->save($user)) {
-                    $this->Flash->success(__('Password updated. You can now log in.'));
+                    $this->Flash->success(__('Updated.'));
                     return $this->redirect(['action' => 'login']);
                 }
                 $this->Flash->error(__('Password update failed.'));

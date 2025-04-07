@@ -1,6 +1,6 @@
 <p>Hello <?= h($user->first_name) ?>,</p>
 
-<p>You requested a password reset.</p>
+<p>You have recently requested a password reset.</p>
 
 <p>
     <a href="<?= $resetLink ?>" style="
