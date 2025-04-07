@@ -32,6 +32,8 @@ ALTER TABLE cocktails MODIFY price DECIMAL(10,2) NULL;
 ALTER TABLE cocktails MODIFY quantity INT DEFAULT 0;
 ALTER TABLE `cocktails`
     ADD COLUMN `notes` TEXT;
+ALTER TABLE cocktails
+    ADD COLUMN image VARCHAR(255) NULL AFTER notes;
 
 -- --------------------------------------------------------
 
