@@ -112,7 +112,7 @@ foreach ($stocks as $stock) {
                                     <td><?= h($stock->size) ?> ml</td>
                                     <td>$<?= $this->Number->format($stock->cost) ?></td>
                                     <td><?= $this->Number->format($stock->cost_per_ml * 30, ['places' => 2]) ?></td>
-                                    <td><?= $this->Number->format($stock->quantity / $stock->size, ['places' => 2]) ?></td>
+                                    <td><?= $this->Number->format($stock->quantity / $stock->size, ['places' => 2]) ?> bottle(s)</td>
                                     <td><?= h($stock->parlevel) ?></td>
                                     <td>
                                         <?= $this->Html->link('Add', ['action' => 'addBottles', $stock->id], ['class' => 'btn btn-danger me-1']) ?>
@@ -179,7 +179,7 @@ foreach ($stocks as $stock) {
                                                             $bottles = $stock->quantity / $stock->size;
                                                         }
                                                         echo $this->Number->format($bottles, ['places' => 2]);
-                                                        ?>
+                                                        ?> bottle(s)
                                                     </td>
                                                     <td><?= h($stock->parlevel) ?></td>
                                                     <td>
