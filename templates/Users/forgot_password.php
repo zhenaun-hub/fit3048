@@ -19,7 +19,7 @@
             ]) ?>
         </div>
         <div class="d-grid">
-            <?= $this->Form->button(__('Send Reset Link'), ['class' => 'btn btn-primary']) ?>
+            <?= $this->Form->button(__('Send'), ['class' => 'btn btn-primary']) ?>
         </div>
         <?= $this->Form->end() ?>
 
