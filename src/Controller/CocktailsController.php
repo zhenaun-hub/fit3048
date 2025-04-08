@@ -17,7 +17,9 @@ class CocktailsController extends AppController
      */
     public function index()
     {
-        $query = $this->Cocktails->find();
+        $query = $this->Cocktails->find()
+            ->contain(['Recipes']);
+
         $cocktails = $this->paginate($query);
 
         $this->set(compact('cocktails'));
@@ -126,54 +128,124 @@ class CocktailsController extends AppController
     public function prebatch($id = null)
     {
         $cocktail = $this->Cocktails->get($id, [
-            'contain' => ['Recipes' => ['Stocks']],
+            'contain' => ['Recipes' => ['Stocks']]
         ]);
 
-        if ($this->request->is('post')) {
-            $quantity = (int)$this->request->getData('quantity');
-
-            if ($quantity <= 0) {
-                $this->Flash->error("Please enter a valid number greater than 0.");
-                return $this->redirect(['action' => 'prebatch', $cocktail->id]);
+        if ($this->request->is(['patch','post','put'])) {
+            $pouches = (float)$this->request->getData('pouches');
+            if ($pouches <= 0) {
+                $this->Flash->error('Please enter a valid number of pouches (>0).');
+                return $this->redirect(['action' => 'prebatch', $id]);
             }
 
-            // Calculate the total cost and check stock availability
-            $totalCost = 0;
-            $insufficientStocks = [];
-
+            // sumOfIngredients in ml for 1 cocktail
+            $sumOfIngredients = 0;
             foreach ($cocktail->recipes as $recipe) {
-                $requiredQuantity = $recipe->quantity * $quantity;
-                $stock = $recipe->stock;
-
-                if ($stock->quantity < $requiredQuantity) {
-                    $insufficientStocks[] = $stock->name;
-                }
-
-                $totalCost += $stock->cost_per_ml * $requiredQuantity;
+                $sumOfIngredients += $recipe->quantity;
+            }
+            if ($sumOfIngredients <= 0) {
+                $this->Flash->error('No valid recipe amounts found.');
+                return $this->redirect(['action' => 'prebatch', $id]);
             }
 
-            if (!empty($insufficientStocks)) {
-                $this->Flash->error(__('Error: Not enough stock for the following ingredients: {0}', implode(', ', $insufficientStocks)));
-            } else {
-                // Deduct the required stock quantities
-                foreach ($cocktail->recipes as $recipe) {
-                    $requiredQuantity = $recipe->quantity * $quantity;
-                    $stock = $recipe->stock;
-                    $stock->quantity -= $requiredQuantity;
-                    $this->Cocktails->Recipes->Stocks->save($stock);
+            // Convert pouches => cocktails
+            $numCocktails = ($pouches * 1000) / $sumOfIngredients;
+
+            // Check stock availability, deduct, etc.
+            $insufficient = [];
+            foreach ($cocktail->recipes as $recipe) {
+                $needed = $recipe->quantity * $numCocktails;
+                if ($recipe->stock->quantity < $needed) {
+                    $insufficient[] = $recipe->stock->name;
                 }
+            }
 
-                // Increase the cocktail's quantity (SOH)
-                $cocktail->quantity += $quantity;
-                $this->Cocktails->save($cocktail);
+            if (!empty($insufficient)) {
+                $this->Flash->error(__('Not enough stock for: {0}', implode(', ', $insufficient)));
+                return $this->redirect(['action' => 'prebatch', $id]);
+            }
 
-                $this->Flash->success(__('Successfully prebatched {0} units of {1}. Total cost: ${2}', $quantity, $cocktail->name, number_format($totalCost, 2)));
+            // Deduct from stock
+            foreach ($cocktail->recipes as $recipe) {
+                $needed = $recipe->quantity * $numCocktails;
+                $recipe->stock->quantity -= $needed;
+                $this->Cocktails->Recipes->Stocks->save($recipe->stock);
+            }
+
+            // Increase the cocktail->quantity
+            $cocktail->quantity += (int)round($numCocktails);
+            $this->Cocktails->save($cocktail);
+
+            $this->Flash->success(__(
+                'Successfully prebatched {0} pouches (~{1} cocktails).',
+                $pouches,
+                (int)round($numCocktails)
+            ));
+
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->set(compact('cocktail'));
+    }
+
+    public function depletePouches($id = null)
+    {
+        // 1) Load the cocktail and its recipes
+        $cocktail = $this->Cocktails->get($id, [
+            'contain' => ['Recipes' => ['Stocks']]
+        ]);
+
+        if ($this->request->is(['post','put','patch'])) {
+            // The user typed how many pouches to remove
+            $pouches = (float)$this->request->getData('pouches');
+            if ($pouches <= 0) {
+                $this->Flash->error(__('Please enter a valid number of pouches > 0.'));
+                return $this->redirect(['action' => 'depletePouches', $id]);
+            }
+
+            // 2) Sum the recipe ingredients for 1 cocktail
+            $sumOfIngredients = 0;
+            foreach ($cocktail->recipes as $recipe) {
+                $sumOfIngredients += $recipe->quantity; // ml needed for 1 cocktail
+            }
+            if ($sumOfIngredients <= 0) {
+                $this->Flash->error(__('No valid recipe quantities found for this cocktail.'));
+                return $this->redirect(['action' => 'depletePouches', $id]);
+            }
+
+            // 3) Convert pouches => numberOfCocktails
+            $numCocktails = ($pouches * 1000) / $sumOfIngredients;
+
+            // 4) Subtract from the current cocktail->quantity
+            if ($cocktail->quantity < $numCocktails) {
+                $this->Flash->error(__(
+                    'Cannot remove {0} cocktails because only {1} are available.',
+                    (int)round($numCocktails),
+                    $cocktail->quantity
+                ));
+                return $this->redirect(['action' => 'depletePouches', $id]);
+            }
+
+            $cocktail->quantity -= (int)round($numCocktails);
+            if ($cocktail->quantity < 0) {
+                $cocktail->quantity = 0; // safety check
+            }
+
+            // 5) Save
+            if ($this->Cocktails->save($cocktail)) {
+                $this->Flash->success(__(
+                    'Successfully removed approx. {0} cocktails (~{1} pouches). New total: {2}',
+                    (int)round($numCocktails),
+                    $pouches,
+                    $cocktail->quantity
+                ));
                 return $this->redirect(['action' => 'index']);
+            } else {
+                $this->Flash->error(__('Could not deplete cocktails.'));
             }
         }
 
         $this->set(compact('cocktail'));
     }
+
 }
-
-

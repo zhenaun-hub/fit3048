@@ -209,4 +209,73 @@ class RecipesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    public function prebatch($id = null)
+    {
+        // 1) Load the cocktail + its recipes + stock info
+        $cocktail = $this->Cocktails->get($id, [
+            'contain' => ['Recipes' => ['Stocks']]
+        ]);
+
+        if ($this->request->is('post')) {
+            // The user typed how many pouches
+            $pouches = (float)$this->request->getData('pouches');
+
+            if ($pouches <= 0) {
+                $this->Flash->error(__('Please enter a valid number of pouches (>=1).'));
+                return $this->redirect(['action' => 'prebatch', $cocktail->id]);
+            }
+
+            // 2) Sum of recipe ingredients in ml (for 1 cocktail)
+            $sumOfIngredients = 0;
+            foreach ($cocktail->recipes as $recipe) {
+                $sumOfIngredients += $recipe->quantity; // ml needed for 1 cocktail from that stock
+            }
+
+            // 3) Convert pouches -> number_of_cocktails
+            // 1 pouch = 1000 ml, so total ml = pouches * 1000
+            // cocktails = total_ml / sumOfIngredients
+            $numCocktails = ($pouches * 1000) / $sumOfIngredients;
+            // This can be float or integer. Decide if you want to round or floor.
+
+            // 4) Check if there is enough stock for each ingredient
+            $insufficientStocks = [];
+            foreach ($cocktail->recipes as $recipe) {
+                $required = $recipe->quantity * $numCocktails; // ml needed
+                $stock = $recipe->stock;
+
+                if ($stock->quantity < $required) {
+                    $insufficientStocks[] = $stock->name;
+                }
+            }
+
+            if (!empty($insufficientStocks)) {
+                $this->Flash->error(__('Not enough stock for: {0}', implode(', ', $insufficientStocks)));
+                return $this->redirect(['action' => 'prebatch', $cocktail->id]);
+            }
+
+            // 5) Deduct from stock
+            foreach ($cocktail->recipes as $recipe) {
+                $required = $recipe->quantity * $numCocktails;
+                $stock = $recipe->stock;
+                $stock->quantity -= $required;
+                $this->Cocktails->Recipes->Stocks->save($stock);
+            }
+
+            // 6) Increase the cocktail->quantity (the total # of cocktails prebatched)
+            // If your cocktails table expects an integer, consider rounding
+            $cocktail->quantity += (int) round($numCocktails);
+            $this->Cocktails->save($cocktail);
+
+            $this->Flash->success(__(
+                'Successfully prebatched {0} pouches ({1} liters) => ~{2} cocktails.',
+                $pouches,
+                $pouches,
+                round($numCocktails)
+            ));
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->set(compact('cocktail'));
+    }
 }

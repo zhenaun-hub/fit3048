@@ -17,6 +17,7 @@
             <tr>
                 <th>Cocktail Name</th>
                 <th>Serves (Cocktails)</th>
+                <th>Pouches (Liters)</th> <!-- NEW COLUMN -->
                 <th>Actions</th>
             </tr>
             </thead>
@@ -25,6 +26,25 @@
                 <tr>
                     <td><?= h($cocktail->name) ?></td>
                     <td><?= h($cocktail->quantity) ?></td> <!-- SOH shown here -->
+                    <td>
+                        <?php
+                        // sumOfIngredients in ml for 1 cocktail
+                        $sumOfIngredients = 0;
+                        if (!empty($cocktail->recipes)) {
+                            foreach ($cocktail->recipes as $recipe) {
+                                $sumOfIngredients += $recipe->quantity; // ml needed for 1 cocktail
+                            }
+                        }
+
+                        // pouches = (cocktail->quantity * sumOfIngredients) / 1000
+                        $pouches = 0;
+                        if ($sumOfIngredients > 0) {
+                            $pouches = ($cocktail->quantity * $sumOfIngredients) / 1000.0;
+                        }
+
+                        echo number_format($pouches, 2); // display with 2 decimals
+                        ?>
+                    </td>
                     <td class="d-flex gap-2">
 
                         <?= $this->Html->link(
@@ -37,6 +57,11 @@
                             'Prebatch',
                             ['controller' => 'Cocktails', 'action' => 'prebatch', $cocktail->id],
                             ['class' => 'btn btn-primary btn-sm']
+                        ) ?>
+                        <?= $this->Html->link(
+                            'Deplete',
+                            ['controller' => 'Cocktails', 'action' => 'depletePouches', $cocktail->id],
+                            ['class' => 'btn btn-danger btn-sm']
                         ) ?>
 
                         <?= $this->Html->link(
