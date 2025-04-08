@@ -2,7 +2,15 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="mb-4">Edit Ingredients for: <?= h($cocktail->name) ?></h2>
 
-        <?= $this->Form->create(null) ?>
+        <?= $this->Form->create(null, ['type' => 'file']) ?>
+        <div class="mb-3">
+            <label for="cocktail_image" class="form-label">Cocktail Image</label>
+            <?= $this->Form->file('cocktail_image', [
+                'id' => 'cocktail_image',
+                'class' => 'form-control',
+                'type' => 'file',
+            ]) ?>
+        </div>
         <table class="table table-bordered table-striped">
             <thead>
             <tr>
