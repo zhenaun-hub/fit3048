@@ -15,7 +15,7 @@
                             ]) ?>
                         </div>
 
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mt-3">
                             <?= $this->Form->button('Create & Add Ingredients', [
                                 'class' => 'btn btn-primary',
                                 'onclick' => 'this.disabled=true; this.form.submit();',

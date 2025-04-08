@@ -1,15 +1,18 @@
+<?= $this->Html->css('cocktails') ?>
+
 <div class="container mt-4">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
     <h2 class="text-center mb-3">Cocktail List</h2>
 
 
-    <div class="d-flex justify-content-end mb-3">
-        <?= $this->Html->link(
-            '<i class="bi bi-plus-circle"></i> Add Cocktail',
-            ['action' => 'add'],
-            ['class' => 'btn btn-warning', 'escape' => false]
-        ) ?>
-    </div>
+        <!-- Add Cocktail Button -->
+        <div class="d-flex justify-content-end flex-wrap gap-2 mb-3">
+            <?= $this->Html->link(
+                '<i class="bi bi-plus-circle"></i> Add Cocktail',
+                ['action' => 'add'],
+                ['class' => 'btn btn-warning', 'escape' => false]
+            ) ?>
+        </div>
 
 <!--        <div class="card shadow p-4" style="width: 400px; border-radius: 12px;">-->
         <table class="table table-striped table-bordered">

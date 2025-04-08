@@ -3,7 +3,9 @@
         <h2 class="mb-4">Recipe Details for: <?= h($cocktail->name) ?></h2>
 
         <?php if (!empty($cocktail->image)): ?>
-            <?= $this->Html->image('cocktails/' . $cocktail->image, ['alt' => $cocktail->name, 'style' => 'max-width:300px;']) ?>
+            <?= $this->Html->image('cocktails/' . $cocktail->image, ['alt' => $cocktail->name,
+                'class' => 'img-fluid rounded shadow-sm mb-3',
+                'style' => 'max-width:300px; height:auto;']) ?>
         <?php else: ?>
             <p>No image uploaded for this cocktail.</p>
         <?php endif; ?>

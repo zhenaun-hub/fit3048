@@ -2,6 +2,19 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2>Prebatch for: <?= h($cocktail->name) ?></h2>
 
+        <!-- Centered Flash Message -->
+        <div class="container">
+            <?php $flashMessage = $this->Flash->render(); ?>
+            <?php if (!empty($flashMessage)): ?>
+                <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                    <?= $flashMessage ?>
+                </div>
+            <?php endif; ?>
+
+            <?= $this->fetch('content') ?>
+        </div>
+
+
         <?= $this->Form->create($cocktail) ?>
         <div class="mb-3">
             <label for="pouches">Number of 1L Pouches</label>
@@ -14,6 +27,7 @@
         </div>
 
         <h4>Ingredients:</h4>
+        <div class="table-responsive">
         <table class="table table-bordered table-striped">
             <thead>
             <tr>
@@ -48,6 +62,7 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
 
         <div class="mb-3">
             <strong>Estimated Total Cost: </strong>

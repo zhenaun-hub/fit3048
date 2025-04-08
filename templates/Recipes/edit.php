@@ -3,19 +3,22 @@
         <h2 class="mb-4">Edit Ingredients for: <?= h($cocktail->name) ?></h2>
 
         <?= $this->Form->create(null, ['type' => 'file']) ?>
+
+        <!-- Cocktail Image Upload -->
         <div class="mb-3">
-            <label for="cocktail_image" class="form-label">Cocktail Image</label>
+            <?= $this->Form->label('cocktail_image', 'Cocktail Image', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->file('cocktail_image', [
                 'id' => 'cocktail_image',
-                'class' => 'form-control',
-                'type' => 'file',
+                'class' => 'form-control'
             ]) ?>
         </div>
+
+        <!-- Ingredients Table -->
         <table class="table table-bordered table-striped">
-            <thead>
+            <thead class="table-dark">
             <tr>
                 <th>Stock Name</th>
-                <th>Current Quantity Required (ml)</th>
+                <th>Quantity Required (ml)</th>
             </tr>
             </thead>
             <tbody>
@@ -23,48 +26,67 @@
                 <tr>
                     <td><?= h($recipe->stock->name) ?></td>
                     <td>
-                        <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $recipe->stock_id ?>">
-                        <input type="hidden" name="ingredients[<?= $index ?>][cocktail_id]" value="<?= $recipe->cocktail_id ?>">
-                        <input type="number" name="ingredients[<?= $index ?>][quantity]" value="<?= h($recipe->quantity) ?>" class="form-control" min="1" required>
+                        <?= $this->Form->hidden("ingredients[$index][stock_id]", ['value' => $recipe->stock_id]) ?>
+                        <?= $this->Form->hidden("ingredients[$index][cocktail_id]", ['value' => $recipe->cocktail_id]) ?>
+                        <?= $this->Form->control("ingredients[$index][quantity]", [
+                            'label' => false,
+                            'type' => 'number',
+                            'class' => 'form-control',
+                            'min' => 1,
+                            'value' => $recipe->quantity,
+                            'required' => true
+                        ]) ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
 
-        <!-- Estimated Cost Display -->
+        <!-- Estimated Cost -->
         <div class="mt-3">
-            <strong>Estimated Cost: $<?= number_format($estimatedCost, 2) ?></strong>
+            <strong>Estimated Cost: </strong> $<?= number_format($estimatedCost, 2) ?>
         </div>
 
-        <div class="mb-3">
-            <?= $this->Form->label('cocktail_notes', 'Cocktail Notes') ?>
+        <!-- Cocktail Notes -->
+        <div class="mb-3 mt-3">
+            <?= $this->Form->label('cocktail_notes', 'Cocktail Notes', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->textarea('cocktail_notes', [
                 'id' => 'cocktail_notes',
                 'class' => 'form-control',
                 'rows' => 4,
-                'value' => $cocktail->notes, // pre-fill the existing notes
+                'value' => $cocktail->notes
             ]) ?>
         </div>
 
-        <div class="d-flex justify-content-between mt-4">
-            <?= $this->Form->button('Update Ingredients', ['class' => 'btn btn-primary',
-                'onclick' => 'this.disabled=true; this.form.submit();',]) ?>
-            <?= $this->Html->link('Back to Cocktail List', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+        <!-- Action Buttons -->
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mt-4">
 
-        <?= $this->Form->end() ?>
+            <?= $this->Form->button('Update Ingredients', [
+                'class' => 'btn btn-primary',
+                'onclick' => 'this.disabled=true; this.form.submit();'
+            ]) ?>
 
-            <!-- delete button should be outside the form -->
+            <?= $this->Html->link(
+                '<i class="bi bi-arrow-left"></i> Back to Cocktail List',
+                ['controller' => 'Cocktails', 'action' => 'index'],
+                ['class' => 'btn btn-secondary', 'escape' => false]
+            ) ?>
+
+            <?= $this->Form->end() ?>
+
+            <!-- Delete Cocktail Button -->
             <?= $this->Form->postLink(
-                'Delete Cocktail',
+                '<i class="bi bi-trash"></i> Delete Cocktail',
                 ['controller' => 'Cocktails', 'action' => 'delete', $cocktail->id],
                 [
+                    'class' => 'btn btn-danger',
                     'confirm' => 'Are you sure you want to delete this cocktail and all its ingredients?',
-                    'class' => 'btn btn-danger'
+                    'escape' => false
                 ]
             ) ?>
         </div>
     </main>
 </div>
+
 
 

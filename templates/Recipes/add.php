@@ -15,31 +15,34 @@
         <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
     </div>
 
-    <table class="table table-bordered table-striped" id="stock-table">
-        <thead>
-        <tr>
-            <th>Select</th>
-            <th>Stock Name</th>
-            <th>Available Quantity (ml)</th>
-            <th>Quantity Needed (ml)</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($stocks as $index => $stock): ?>
-            <tr>
-                <td>
-                    <input type="checkbox" name="ingredients[<?= $index ?>][selected]" class="stock-checkbox">
-                    <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $stock->id ?>">
-                </td>
-                <td><?= h($stock->name) ?></td>
-                <td><?= h($stock->quantity) ?></td>
-                <td>
-                    <input type="number" name="ingredients[<?= $index ?>][quantity]" class="form-control" min="1">
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" id="stock-table">
+                <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>Stock Name</th>
+                    <th>Available Quantity (ml)</th>
+                    <th>Quantity Needed (ml)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($stocks as $index => $stock): ?>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="ingredients[<?= $index ?>][selected]" class="stock-checkbox">
+                            <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $stock->id ?>">
+                        </td>
+                        <td><?= h($stock->name) ?></td>
+                        <td><?= h($stock->quantity) ?>
+                            <?= $stock->quantity == 0 ? '<span class="text-danger"> (Out of stock)</span>' : '' ?>
+                        <td>
+                            <input type="number" name="ingredients[<?= $index ?>][quantity]" class="form-control" min="1">
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
 
 
         <!-- Cost display -->

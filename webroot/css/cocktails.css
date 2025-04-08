@@ -1,0 +1,18 @@
+/* Responsive table wrap for small screens */
+@media (max-width: 768px) {
+    table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+}
+
+/* Consistent button padding and gap */
+.cocktail-actions .btn {
+    margin-bottom: 5px;
+}

@@ -7,7 +7,7 @@
 
 <div class="container mt-5 create-category-form">
     <div class="d-flex justify-content-center">
-        <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
+        <div class="card p-4 shadow" style="width: 400px; border-radius: 8px; margin-top: 30px;">
             <h2 class="text-center mb-4 fw-bold">Edit Category</h2>
 
             <?= $this->Form->create($category) ?>

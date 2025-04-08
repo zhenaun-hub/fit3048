@@ -28,28 +28,29 @@
             </div>
 
             <!-- Search and Create Category -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <?= $this->Form->create(null, ['type' => 'get', 'id' => 'filterForm']) ?>
-
-                <div class="input-group w-50">
-                    <?= $this->Form->control('search', [
-                        'type' => 'text',
-                        'id' => 'searchName',
-                        'value' => $this->request->getQuery('search'),
-                        'class' => 'form-control',
-                        'placeholder' => 'Search Categories Name...',
-                        'label' => false,
-                        'style' => 'width: 400px;'
-                    ]) ?>
+            <div class="row mb-4">
+                <div class="col-md-8 col-sm-12">
+                    <?= $this->Form->create(null, ['type' => 'get', 'id' => 'filterForm']) ?>
+                    <div class="input-group">
+                        <?= $this->Form->control('search', [
+                            'type' => 'text',
+                            'id' => 'searchName',
+                            'value' => $this->request->getQuery('search'),
+                            'class' => 'form-control',
+                            'placeholder' => 'Search Categories ...',
+                            'label' => false
+                        ]) ?>
+                    </div>
+                    <?= $this->Form->end() ?>
                 </div>
 
-                <?= $this->Form->end() ?>
-
                 <!-- Create Category Button -->
-                <?= $this->Html->link('Create Category', ['action' => 'add'], [
-                    'class' => 'btn btn-warning',
-                    'style' => 'border: 2px solid black; font-weight: bold;'
-                ]) ?>
+                <div class="col-md-4 col-sm-12 text-md-end text-end mt-3 mt-md-0">
+                    <?= $this->Html->link('Create Category', ['action' => 'add'], [
+                        'class' => 'btn btn-warning',
+                        'style' => 'border: 2px solid black; font-weight: bold;'
+                    ]) ?>
+                </div>
             </div>
 
             <!-- Category List -->
