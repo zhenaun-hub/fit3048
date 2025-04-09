@@ -42,26 +42,41 @@
                     </div>
 
                     <!-- Selection (Dropdown + Input) -->
+                    <!-- Selection Mode Toggle -->
                     <div class="mb-3">
-                        <label for="existingSelection" class="form-label fw-bold">Select Existing Selection</label>
-                        <select id="existingSelection" class="form-select" onchange="document.getElementById('selectionInput').value = this.value;">
-                            <option value="">-- Choose Existing Selection --</option>
+                        <label class="fw-bold">Selection</label><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="selection_mode" id="selectExisting" value="existing" checked>
+                            <label class="form-check-label" for="selectExisting">Select current selection</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="selection_mode" id="enterNew" value="new">
+                            <label class="form-check-label" for="enterNew">Create new selection</label>
+                        </div>
+
+                        <!-- Input for New Selection -->
+                        <div class="mb-3 d-none" id="newSelectionContainer">
+                            <?= $this->Form->control('selection', [
+                                'type' => 'text',
+                                'id' => 'selectionInput',
+                                'class' => 'form-control',
+                                'label' => ['text' => ''],
+                                'placeholder' => 'Enter new selection name here...',
+                                'required' => true
+                            ]) ?>
+                        </div>
+                    </div>
+                    <!-- Dropdown for Existing Selections -->
+                    <div class="mb-3" id="existingSelectionContainer">
+                        <select id="existingSelection" class="form-select">
+                            <option value="">-- Select --   </option>
                             <?php foreach ($allSelections as $selection): ?>
                                 <option value="<?= h($selection) ?>"><?= h($selection) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
 
-                    <div class="mb-3">
-                        <?= $this->Form->control('selection', [
-                            'type' => 'text',
-                            'id' => 'selectionInput',
-                            'class' => 'form-control',
-                            'label' => ['text' => 'Or Enter New Selection', 'class' => 'fw-bold'],
-                            'placeholder' => 'Enter new selection...',
-                            'required' => true
-                        ]) ?>
-                    </div>
+
 
                     <!-- Inline Row for Size and Quantity -->
                     <div class="row mb-3">
@@ -152,3 +167,37 @@
     </div>
 </div>
 
+<!-- Script to toggle visibility -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectExistingRadio = document.getElementById('selectExisting');
+        const enterNewRadio = document.getElementById('enterNew');
+        const existingSelect = document.getElementById('existingSelection');
+        const selectionInput = document.getElementById('selectionInput');
+
+        const existingContainer = document.getElementById('existingSelectionContainer');
+        const newContainer = document.getElementById('newSelectionContainer');
+
+        function updateSelectionInput() {
+            if (selectExistingRadio.checked) {
+                existingContainer.classList.remove('d-none');
+                newContainer.classList.add('d-none');
+                selectionInput.value = existingSelect.value;
+            } else {
+                existingContainer.classList.add('d-none');
+                newContainer.classList.remove('d-none');
+                selectionInput.value = ''; // clear input
+            }
+        }
+
+        selectExistingRadio.addEventListener('change', updateSelectionInput);
+        enterNewRadio.addEventListener('change', updateSelectionInput);
+        existingSelect.addEventListener('change', () => {
+            if (selectExistingRadio.checked) {
+                selectionInput.value = existingSelect.value;
+            }
+        });
+
+        updateSelectionInput(); // run on page load
+    });
+</script>

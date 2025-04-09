@@ -179,15 +179,15 @@ class StocksController extends AppController
             }
 
 
-            // ✅ Pre-fill category_id
+            // Pre-fill category_id
             $data['category_id'] = $categoryId;
 
-            // ✅ Save Stock
+            // Save Stock
             $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('Stock has been saved.'));
 
-                // ✅ Redirect to index with category_id
+                // Redirect to index with category_id
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
             $this->Flash->error(__('The stock could not be saved. Please try again.'));
@@ -195,7 +195,7 @@ class StocksController extends AppController
 
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
 
-        // ✅ Pass distinct selection list to the view
+        // Pass distinct selection list to the view
         $allSelections = $this->Stocks->find()
             ->select(['selection'])
             ->where(['category_id' => $categoryId])
@@ -206,7 +206,7 @@ class StocksController extends AppController
             ->toArray();
 
 
-        // ✅ Pass category_id to view
+        // Pass category_id to view
         $this->set(compact('stock', 'categories', 'categoryId', 'allSelections'));
     }
 
