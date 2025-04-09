@@ -87,7 +87,7 @@
                                 'min' => '0',
                                 'class' => 'form-control',
                                 'label' => [
-                                    'text' => 'Size (ml/bottle)',
+                                    'text' => 'Size (ml)',
                                     'class' => 'fw-bold'
                                 ],
                                 'placeholder' => 'Enter size...',
