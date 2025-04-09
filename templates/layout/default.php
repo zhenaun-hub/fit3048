@@ -140,7 +140,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
         <div class="position-sticky pt-3"> <!-- Added padding-top -->
             <ul class="nav flex-column">
 
-                <li class="nav-item">
+                <li class="nav-item" style="margin-top: 60px">
                     <?= $this->Html->link('Home', ['controller' => 'Users', 'action' => 'dashboard'], ['class' => 'nav-link text-white sidebar-item']) ?>
                 </li>
 

@@ -68,7 +68,7 @@
 /* Sidebar Toggle Button */
 #sidebarToggle {
     position: absolute;
-    bottom: 10px;
+    top: 25px;
     left: 10px;
     background-color: transparent;
     border: 1px solid #ffffff;
