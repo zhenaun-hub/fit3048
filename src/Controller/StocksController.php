@@ -117,7 +117,7 @@ class StocksController extends AppController
      */
     public function add($categoryId = null)
     {
-        // ✅ Validate category_id
+        // Validate category_id
         if (!$categoryId || !is_numeric($categoryId)) {
             throw new NotFoundException(__('Invalid Category ID'));
         }
@@ -151,6 +151,34 @@ class StocksController extends AppController
                 $data['cost_per_ml'] = (float)$data['cost'] / (float)$data['size'];
             }
 
+            // Normalize selection (case-insensitive, trim, capitalize)
+            if (isset($data['selection'])) {
+                $normalized = ucfirst(strtolower(trim($data['selection'])));
+                $existing = $this->Stocks->find()
+                    ->select(['selection'])
+                    ->where(['category_id' => $categoryId])
+                    ->all()
+                    ->extract(function ($row) {
+                        return strtolower(trim($row->selection));
+                    })
+                    ->toArray();
+
+                if (in_array(strtolower($normalized), $existing)) {
+                    // Reuse the existing exact casing from the database
+                    $match = $this->Stocks->find()
+                        ->select(['selection'])
+                        ->where([
+                            'LOWER(selection) =' => strtolower($normalized),
+                            'category_id' => $categoryId
+                        ])
+                        ->first();
+                    $data['selection'] = $match->selection;
+                } else {
+                    $data['selection'] = $normalized;
+                }
+            }
+
+
             // ✅ Pre-fill category_id
             $data['category_id'] = $categoryId;
 
@@ -167,8 +195,19 @@ class StocksController extends AppController
 
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
 
+        // ✅ Pass distinct selection list to the view
+        $allSelections = $this->Stocks->find()
+            ->select(['selection'])
+            ->where(['category_id' => $categoryId])
+            ->distinct()
+            ->orderAsc('selection')
+            ->all()
+            ->extract('selection')
+            ->toArray();
+
+
         // ✅ Pass category_id to view
-        $this->set(compact('stock', 'categories', 'categoryId'));
+        $this->set(compact('stock', 'categories', 'categoryId', 'allSelections'));
     }
 
     /**

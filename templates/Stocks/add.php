@@ -41,16 +41,24 @@
                         ]) ?>
                     </div>
 
-                    <!-- Selection -->
+                    <!-- Selection (Dropdown + Input) -->
+                    <div class="mb-3">
+                        <label for="existingSelection" class="form-label fw-bold">Select Existing Selection</label>
+                        <select id="existingSelection" class="form-select" onchange="document.getElementById('selectionInput').value = this.value;">
+                            <option value="">-- Choose Existing Selection --</option>
+                            <?php foreach ($allSelections as $selection): ?>
+                                <option value="<?= h($selection) ?>"><?= h($selection) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
                     <div class="mb-3">
                         <?= $this->Form->control('selection', [
                             'type' => 'text',
+                            'id' => 'selectionInput',
                             'class' => 'form-control',
-                            'label' => [
-                                'text' => 'Selection',
-                                'class' => 'fw-bold'
-                            ],
-                            'placeholder' => 'Enter selection...',
+                            'label' => ['text' => 'Or Enter New Selection', 'class' => 'fw-bold'],
+                            'placeholder' => 'Enter new selection...',
                             'required' => true
                         ]) ?>
                     </div>
