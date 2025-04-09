@@ -145,11 +145,27 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 </li>
 
                 <!-- Stock Management (With Dropdown) -->
-                <li class="nav-item">
-                    <a href="#stockManagementSubmenu" class="nav-link text-white sidebar-item d-flex justify-content-between align-items-center" data-bs-toggle="collapse">
-                        Stock Management
-                        <span class="dropdown-icon">&#9660;</span> <!-- Dropdown icon -->
-                    </a>
+                <li class="nav-item d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <!-- Link: Navigate to Category index -->
+                        <?= $this->Html->link('Stock Management',
+                            ['controller' => 'Categories', 'action' => 'index'],
+                            ['class' => 'nav-link text-white sidebar-item mb-0 flex-grow-1']
+                        ) ?>
+
+                        <!-- Icon: Toggle Dropdown -->
+                        <button class="btn btn-sm text-white dropdown-toggle-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#stockManagementSubmenu"
+                                aria-expanded="false"
+                                aria-controls="stockManagementSubmenu"
+                                style="border: none; background: none;">
+                            <span class="dropdown-icon">&#9660;</span>
+                        </button>
+                    </div>
+
+                    <!-- Dropdown Menu -->
                     <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
                         <?php foreach ($categories as $category): ?>
                             <li>
@@ -164,8 +180,6 @@ $cakeDescription = 'Cockatoo Cocktail System';
                             </li>
                         <?php endforeach; ?>
                     </ul>
-
-
                 </li>
 
                 <!-- Cocktail Management -->

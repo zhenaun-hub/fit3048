@@ -122,6 +122,7 @@ nav.navbar {
     padding-left: 15px;
     display: none;
     transition: all 0.3s ease;
+    margin-top: 5px;
 }
 
 #stockManagementSubmenu.show {
@@ -248,6 +249,16 @@ nav.navbar {
 .icon-above {
     color: #495057;
     margin-bottom: 8px;
+}
+
+.dropdown-icon {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+/* When expanded, rotate the arrow */
+button[aria-expanded="true"] .dropdown-icon {
+    transform: rotate(180deg);
 }
 
 
