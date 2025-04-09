@@ -162,6 +162,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         </button>
                     </div>
 
+
                     <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
                         <?php foreach ($categories as $category): ?>
                             <li class="nav-item d-flex flex-column">
