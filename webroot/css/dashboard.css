@@ -241,6 +241,14 @@ nav.navbar {
     justify-content: center;
 }
 
+.dropdown-toggle-button {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    margin-left: 4px;
+    cursor: pointer;
+}
+
 
 .card-thick {
     border: 2px solid #adb5bd !important; /* 更粗的边框 */
@@ -254,6 +262,7 @@ nav.navbar {
 .dropdown-icon {
     transition: transform 0.3s ease;
     display: inline-block;
+    color: white;
 }
 
 /* When expanded, rotate the arrow */

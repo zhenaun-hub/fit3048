@@ -147,13 +147,10 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 <!-- Stock Management (With Dropdown) -->
                 <li class="nav-item d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center">
-                        <!-- Link: Navigate to Category index -->
                         <?= $this->Html->link('Stock Management',
                             ['controller' => 'Categories', 'action' => 'index'],
                             ['class' => 'nav-link text-white sidebar-item mb-0 flex-grow-1']
                         ) ?>
-
-                        <!-- Icon: Toggle Dropdown -->
                         <button class="btn btn-sm text-white dropdown-toggle-button"
                                 type="button"
                                 data-bs-toggle="collapse"
@@ -165,18 +162,49 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         </button>
                     </div>
 
-                    <!-- Dropdown Menu -->
                     <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
                         <?php foreach ($categories as $category): ?>
-                            <li>
-                                <?= $this->Html->link(
-                                    h($category->name),
-                                    ['controller' => 'Stocks', 'action' => 'index', $category->id],
-                                    [
-                                        'class' => 'nav-link sidebar-subitem',
-                                        'escape' => true
-                                    ]
-                                ) ?>
+                            <li class="nav-item d-flex flex-column">
+                                <!-- Category Name -->
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <?= $this->Html->link(h($category->name),
+                                        ['controller' => 'Stocks', 'action' => 'index', $category->id],
+                                        ['class' => 'nav-link sidebar-subitem mb-0 flex-grow-1', 'escape' => true]
+                                    ) ?>
+                                    <!-- Selection Toggle -->
+                                    <button type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#selectionDropdown<?= h($category->id) ?>"
+                                            aria-expanded="false"
+                                            aria-controls="selectionDropdown<?= h($category->id) ?>"
+                                            class="dropdown-toggle-button">
+                                        <span class="dropdown-icon">&#9660;</span>
+                                    </button>
+                                </div>
+
+                                <!-- Selections under each category -->
+                                <ul class="collapse list-unstyled ms-3 mt-2" id="selectionDropdown<?= h($category->id) ?>">
+                                    <?php
+                                    // Fetch unique selections for this category (simplified for inline usage)
+                                    $selections = \Cake\ORM\TableRegistry::getTableLocator()->get('Stocks')
+                                        ->find()
+                                        ->select(['selection'])
+                                        ->where(['category_id' => $category->id])
+                                        ->distinct()
+                                        ->orderAsc('selection')
+                                        ->all()
+                                        ->extract('selection')
+                                        ->toList();
+                                    ?>
+                                    <?php foreach ($selections as $selection): ?>
+                                        <li>
+                                            <?= $this->Html->link(h($selection),
+                                                ['controller' => 'Stocks', 'action' => 'index', $category->id, '?' => ['selection' => $selection]],
+                                                ['class' => 'nav-link sidebar-subitem text-secondary', 'escape' => true]
+                                            ) ?>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
                             </li>
                         <?php endforeach; ?>
                     </ul>
