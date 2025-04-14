@@ -21,6 +21,7 @@
                 <tr>
                     <th>Select</th>
                     <th>Stock Name</th>
+                    <th>Size of the Stock (ml)</th>
                     <th>Available Quantity (ml)</th>
                     <th>Quantity Needed (ml)</th>
                 </tr>
@@ -33,6 +34,7 @@
                             <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $stock->id ?>">
                         </td>
                         <td><?= h($stock->name) ?></td>
+                        <td><?= h($stock->size) ?> ml</td>
                         <td><?= h($stock->quantity) ?>
                             <?= $stock->quantity == 0 ? '<span class="text-danger"> (Out of stock)</span>' : '' ?>
                         <td>
