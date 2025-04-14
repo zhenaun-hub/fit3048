@@ -30,7 +30,7 @@
                 <tr>
                     <td><?= h($cocktail->name) ?></td>
                     <td>
-                        <?= $this->Number->format($cocktail->serving_size, ['places' => 2]) ?>
+                        <?= $this->Number->format($cocktail->serving_size, ['places' => 2]) ?> ml
                     </td>
                     <td><?= h($cocktail->quantity) ?></td> <!-- SOH shown here -->
                     <td>

@@ -25,7 +25,7 @@
                 <tr>
                     <td><?= h($recipe->stock->name) ?></td>
                     <td><?= h($recipe->stock->size) ?> ml</td>
-                    <td><?= h($recipe->quantity) ?></td>
+                    <td><?= h($recipe->quantity) ?> ml</td>
 
                     <?php
                     $totalCostIncl = $recipe->quantity * $recipe->stock->cost_per_ml;
