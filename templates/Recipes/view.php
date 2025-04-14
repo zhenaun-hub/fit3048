@@ -14,6 +14,7 @@
             <thead>
             <tr>
                 <th>Stock Name</th>
+                <th>Volume size (ml)</th>
                 <th>Quantity Required (ml)</th>
                 <th>Cost</th>
                 <th>Cost (excl. GST)</th>
@@ -23,6 +24,7 @@
             <?php foreach ($recipes as $recipe): ?>
                 <tr>
                     <td><?= h($recipe->stock->name) ?></td>
+                    <td><?= h($recipe->stock->size) ?> ml</td>
                     <td><?= h($recipe->quantity) ?></td>
 
                     <?php

@@ -21,7 +21,7 @@
                 <tr>
                     <th>Select</th>
                     <th>Stock Name</th>
-                    <th>Size of the Stock (ml)</th>
+                    <th>Volume size (ml)</th>
                     <th>Available Quantity (ml)</th>
                     <th>Quantity Needed (ml)</th>
                 </tr>
