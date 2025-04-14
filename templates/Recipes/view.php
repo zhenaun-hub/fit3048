@@ -16,6 +16,7 @@
                 <th>Stock Name</th>
                 <th>Quantity Required (ml)</th>
                 <th>Cost</th>
+                <th>Cost (excl. GST)</th>
             </tr>
             </thead>
             <tbody>
@@ -23,7 +24,18 @@
                 <tr>
                     <td><?= h($recipe->stock->name) ?></td>
                     <td><?= h($recipe->quantity) ?></td>
-                    <td>$<?= number_format($recipe->quantity * $recipe->stock->cost_per_ml, 2) ?></td>
+
+                    <?php
+                    $totalCostIncl = $recipe->quantity * $recipe->stock->cost_per_ml;
+                    $totalCostExcl = $totalCostIncl / 1.1;
+                    $gst = $totalCostIncl - $totalCostExcl;
+                    ?>
+                    <td>
+                        $<?= $this->Number->format($totalCostIncl, ['places' => 2]) ?>
+                    </td>
+                    <td>
+                        $<?= $this->Number->format($totalCostExcl, ['places' => 2]) ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

@@ -47,6 +47,8 @@
                     <td><?= h($recipe->stock->quantity) ?></td>
                     <td>
                         $<?= number_format($recipe->stock->cost_per_ml, 2) ?>
+                        <br>
+                        $<?= number_format($recipe->stock->cost_per_ml / 1.1, 2) ?> (excl. GST)
                     </td>
 
                     <!-- We'll dynamically fill these columns based on pouches -->
