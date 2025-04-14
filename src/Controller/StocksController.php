@@ -226,6 +226,39 @@ class StocksController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $data = $this->request->getData();
 
+            // Determine which selection input to use
+            if ($data['selection_mode'] === 'existing') {
+                $data['selection'] = $data['selection_existing'] ?? $stock->selection;
+            }
+
+            // Normalize the selection
+            if (isset($data['selection'])) {
+                $normalized = ucfirst(strtolower(trim($data['selection'])));
+                $existing = $this->Stocks->find()
+                    ->select(['selection'])
+                    ->where(['category_id' => $stock->category_id])
+                    ->all()
+                    ->extract(function ($row) {
+                        return strtolower(trim($row->selection));
+                    })
+                    ->toArray();
+
+                if (in_array(strtolower($normalized), $existing)) {
+                    $match = $this->Stocks->find()
+                        ->select(['selection'])
+                        ->where([
+                            'LOWER(selection) =' => strtolower($normalized),
+                            'category_id' => $stock->category_id
+                        ])
+                        ->first();
+                    $data['selection'] = $match->selection;
+                } else {
+                    $data['selection'] = $normalized;
+                }
+            }
+
+
+
             // Convert 'quantity_bottles' -> total ml
             if (
                 isset($data['quantity_bottles']) &&
@@ -273,7 +306,19 @@ class StocksController extends AppController
 
         // 4) Provide categories for a dropdown, if needed
         $categories = $this->Stocks->Categories->find('list', limit: 200)->all();
-        $this->set(compact('stock', 'categories'));
+
+        // Fetch allSelections
+        $allSelections = $this->Stocks->find()
+            ->select(['selection'])
+            ->where(['category_id' => $stock->category_id])
+            ->distinct()
+            ->orderAsc('selection')
+            ->all()
+            ->extract('selection')
+            ->toArray();
+
+
+        $this->set(compact('stock', 'categories', 'allSelections'));
     }
 
     /**

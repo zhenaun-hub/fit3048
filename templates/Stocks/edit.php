@@ -39,17 +39,41 @@
                         ]) ?>
                     </div>
 
-                    <!-- Selection -->
+                    <!-- Selection (Dropdown + Input) -->
                     <div class="mb-3">
-                        <?= $this->Form->control('selection', [
-                            'type' => 'text',
-                            'class' => 'form-control',
-                            'label' => [
-                                'text' => 'Selection',
-                                'class' => 'fw-bold'
-                            ],
-                            'placeholder' => 'Enter selection...',
-                            'required' => true
+                        <label class="fw-bold">Selection</label><br>
+
+                        <!-- Radio Toggle -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="selection_mode" id="selectExisting" value="existing" checked>
+                            <label class="form-check-label" for="selectExisting">Select current selection</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="selection_mode" id="enterNew" value="new">
+                            <label class="form-check-label" for="enterNew">Create new selection</label>
+                        </div>
+
+                        <!-- Input for New Selection -->
+                        <div class="mb-3 d-none" id="newSelectionContainer">
+                            <?= $this->Form->control('selection', [
+                                'type' => 'text',
+                                'id' => 'selectionInput',
+                                'class' => 'form-control',
+                                'label' => false,
+                                'placeholder' => 'Enter new selection name here...'
+                            ]) ?>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown for Existing Selections -->
+                    <div class="mb-3" id="existingSelectionContainer">
+                        <?= $this->Form->control('selection_existing', [
+                            'type' => 'select',
+                            'options' => array_combine($allSelections, $allSelections),
+                            'default' => $stock->selection,
+                            'class' => 'form-select',
+                            'label' => false,
+                            'id' => 'existingSelection'
                         ]) ?>
                     </div>
 
@@ -144,4 +168,39 @@
         </main>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectExistingRadio = document.getElementById('selectExisting');
+        const enterNewRadio = document.getElementById('enterNew');
+        const existingSelect = document.getElementById('existingSelection');
+        const selectionInput = document.getElementById('selectionInput');
+
+        const existingContainer = document.getElementById('existingSelectionContainer');
+        const newContainer = document.getElementById('newSelectionContainer');
+
+        function updateSelectionInput() {
+            if (selectExistingRadio.checked) {
+                existingContainer.classList.remove('d-none');
+                newContainer.classList.add('d-none');
+                selectionInput.value = existingSelect.value;
+            } else {
+                existingContainer.classList.add('d-none');
+                newContainer.classList.remove('d-none');
+                selectionInput.value = '';
+            }
+        }
+
+        selectExistingRadio.addEventListener('change', updateSelectionInput);
+        enterNewRadio.addEventListener('change', updateSelectionInput);
+        existingSelect.addEventListener('change', () => {
+            if (selectExistingRadio.checked) {
+                selectionInput.value = existingSelect.value;
+            }
+        });
+
+        updateSelectionInput(); // initialize
+    });
+</script>
+
 
