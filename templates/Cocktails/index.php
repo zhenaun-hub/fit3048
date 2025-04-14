@@ -19,6 +19,7 @@
             <thead>
             <tr>
                 <th>Cocktail Name</th>
+                <th>Serving Size</th>
                 <th>Serves (Cocktails)</th>
                 <th>Pouches (Liters)</th> <!-- NEW COLUMN -->
                 <th>Actions</th>
@@ -28,6 +29,9 @@
             <?php foreach ($cocktails as $cocktail): ?>
                 <tr>
                     <td><?= h($cocktail->name) ?></td>
+                    <td>
+                        <?= $this->Number->format($cocktail->serving_size, ['places' => 2]) ?>
+                    </td>
                     <td><?= h($cocktail->quantity) ?></td> <!-- SOH shown here -->
                     <td>
                         <?php
