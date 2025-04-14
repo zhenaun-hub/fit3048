@@ -184,7 +184,7 @@ class RecipesController extends AppController
 
             $this->Flash->success(__('Ingredients updated.'));
 
-            return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
+            return $this->redirect(['controller' => 'Recipes', 'action' => 'view', $cocktail->id]);
         }
 
         $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost'));
