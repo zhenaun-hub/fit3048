@@ -41,8 +41,13 @@
             </tbody>
         </table>
 
-        <div class="mt-3">
+        <div class="mt-2">
             <strong>Estimated Total Cost: $<?= number_format($estimatedCost, 2) ?></strong>
+        </div>
+
+        <div class="mt-2">
+            <strong>Serving Size:</strong>
+            <?= $this->Number->format($cocktail->serving_size, ['places' => 2]) ?> ml
         </div>
 
         <?php if (!empty($cocktail->notes)): ?>

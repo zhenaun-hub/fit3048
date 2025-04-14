@@ -38,7 +38,10 @@ class RecipesController extends AppController
         $recipesTable = $this->fetchTable('Recipes');
         $cocktailsTable = $this->fetchTable('Cocktails');
 
-        $cocktail = $cocktailsTable->get($cocktailId);
+//        $cocktail = $cocktailsTable->get($cocktailId);
+        $cocktail = $cocktailsTable->get($cocktailId, [
+            'contain' => ['Recipes']
+        ]);
         $recipes = $recipesTable->find()
             ->where(['cocktail_id' => $cocktailId])
             ->contain(['Stocks'])

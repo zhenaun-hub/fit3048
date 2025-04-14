@@ -15,6 +15,7 @@ use Cake\ORM\Entity;
  *
  * @property \App\Model\Entity\Recipe[] $recipes
  */
+
 class Cocktail extends Entity
 {
     /**
@@ -34,4 +35,28 @@ class Cocktail extends Entity
         'notes' => true,
         'image' => true,
     ];
+
+    /**
+     * Virtual fields to be included when the entity is converted to array or JSON.
+     *
+     * @var array<string>
+     */
+    protected array $_virtual = ['serving_size'];
+
+    /**
+     * Get the total quantity (ml) of all ingredients in the recipe — the serving size.
+     *
+     * @return float
+     */
+    protected function _getServingSize(): float
+    {
+        if (empty($this->recipes) || !is_iterable($this->recipes)) {
+            return 0;
+        }
+
+        return array_reduce($this->recipes, function ($total, $recipe) {
+            return $total + (float)($recipe->quantity ?? 0);
+        }, 0);
+    }
+
 }
