@@ -71,7 +71,7 @@
             <span id="estimated-total-cost">$0.00</span>
         </div>
         <div class = "mb-3">
-            <strong>Number of Cocktails can be made: </strong>
+            <strong>Number of Cocktail Serves: </strong>
             <span id = "number-cocktails"> 0</span>
         </div>
 
