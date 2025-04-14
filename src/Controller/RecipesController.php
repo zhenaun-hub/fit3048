@@ -136,6 +136,7 @@ class RecipesController extends AppController
 
         $cocktail = $cocktailsTable->get($cocktailId, ['contain' => ['Recipes']]);
         $existingRecipes = $recipesTable->find()->where(['cocktail_id' => $cocktailId])->contain(['Stocks'])->all();
+        $stocks = $stocksTable->find()->toArray();
 
         $estimatedCost = 0;
         foreach ($existingRecipes as $recipe) {
@@ -144,6 +145,8 @@ class RecipesController extends AppController
 
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
+
+            // Handle uploaded image
             /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
             $uploadedFile = $data['cocktail_image'] ?? null;
             if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
@@ -162,35 +165,59 @@ class RecipesController extends AppController
                 $cocktail->image = $filename;
                 $cocktailsTable->save($cocktail);
             }
+
+            // Save notes
             $cocktail->notes = $data['cocktail_notes'] ?? '';
             $cocktailsTable->save($cocktail);
-            foreach ($this->request->getData('ingredients') as $item) {
-                // Use composite key to fetch recipe
-                if (empty($item['stock_id']) || empty($item['cocktail_id'])) {
-                    continue;
-                }
 
-                $recipe = $recipesTable->get([
-                    'stock_id' => $item['stock_id'],
-                    'cocktail_id' => $item['cocktail_id'],
-                ]);
+            // Map existing recipes by stock_id for quick reference
+            $existingMap = [];
+            foreach ($existingRecipes as $r) {
+                $existingMap[$r->stock_id] = $r;
+            }
 
-                // No more stock quantity rollback needed since we're not adjusting inventory in edit
-                $recipe->quantity = $item['quantity'];
+            $submittedIngredients = $data['ingredients'] ?? [];
 
-                if (!$recipesTable->save($recipe)) {
-                    $this->Flash->error('Failed to update ingredient: ' . $item['stock_id']);
+            foreach ($submittedIngredients as $item) {
+                $stockId = (int)$item['stock_id'];
+                $cocktailId = (int)$item['cocktail_id'];
+                $isSelected = isset($item['selected']);
+                $qty = isset($item['quantity']) && is_numeric($item['quantity']) ? (float)$item['quantity'] : null;
 
-                    return;
+                if ($isSelected) {
+                    if ($qty === null) {
+                        continue; // skip if no valid quantity
+                    }
+
+                    $recipe = $recipesTable->find()
+                        ->where(['stock_id' => $stockId, 'cocktail_id' => $cocktailId])
+                        ->first();
+
+                    if (!$recipe) {
+                        $recipe = $recipesTable->newEmptyEntity();
+                        $recipe->stock_id = $stockId;
+                        $recipe->cocktail_id = $cocktailId;
+                    }
+
+                    $recipe->quantity = $qty;
+
+                    if (!$recipesTable->save($recipe)) {
+                        $this->Flash->error("Failed to save/update ingredient for stock ID $stockId.");
+                        return;
+                    }
+                } else {
+                    // Remove unselected existing ingredient
+                    if (isset($existingMap[$stockId])) {
+                        $recipesTable->delete($existingMap[$stockId]);
+                    }
                 }
             }
 
             $this->Flash->success(__('Ingredients updated.'));
-
             return $this->redirect(['controller' => 'Recipes', 'action' => 'view', $cocktail->id]);
         }
 
-        $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost'));
+        $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost', 'stocks'));
     }
 
     /**

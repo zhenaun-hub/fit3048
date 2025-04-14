@@ -14,33 +14,56 @@
         </div>
 
         <!-- Ingredients Table -->
-        <table class="table table-bordered table-striped">
-            <thead class="table-dark">
-            <tr>
-                <th>Stock Name</th>
-                <th>Quantity Required (ml)</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($existingRecipes as $index => $recipe): ?>
+        <div class="mb-3">
+            <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
                 <tr>
-                    <td><?= h($recipe->stock->name) ?></td>
-                    <td>
-                        <?= $this->Form->hidden("ingredients[$index][stock_id]", ['value' => $recipe->stock_id]) ?>
-                        <?= $this->Form->hidden("ingredients[$index][cocktail_id]", ['value' => $recipe->cocktail_id]) ?>
-                        <?= $this->Form->control("ingredients[$index][quantity]", [
-                            'label' => false,
-                            'type' => 'number',
-                            'class' => 'form-control',
-                            'min' => 1,
-                            'value' => $recipe->quantity,
-                            'required' => true
-                        ]) ?>
-                    </td>
+                    <th>Select</th>
+                    <th>Stock Name</th>
+                    <th>Size (ml)</th>
+                    <th>Available Qty (ml)</th>
+                    <th>Quantity Required (ml)</th>
                 </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                <?php foreach ($stocks as $index => $stock): ?>
+                    <?php
+                    // Check if this stock is already in the recipe
+                    $existing = null;
+                    foreach ($existingRecipes as $recipe) {
+                        if ($recipe->stock_id === $stock->id) {
+                            $existing = $recipe;
+                            break;
+                        }
+                    }
+                    ?>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="ingredients[<?= $index ?>][selected]"
+                                   class="form-check-input"
+                                <?= $existing ? 'checked' : '' ?>>
+                            <input type="hidden" name="ingredients[<?= $index ?>][stock_id]" value="<?= $stock->id ?>">
+                            <input type="hidden" name="ingredients[<?= $index ?>][cocktail_id]" value="<?= $cocktail->id ?>">
+                        </td>
+                        <td><?= h($stock->name) ?></td>
+                        <td><?= h($stock->size) ?> ml</td>
+                        <td><?= h($stock->quantity) ?> ml</td>
+                        <td>
+                            <input type="number"
+                                   name="ingredients[<?= $index ?>][quantity]"
+                                   class="form-control"
+                                   min="1"
+                                   value="<?= $existing ? h($existing->quantity) : '' ?>">
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
 
         <!-- Estimated Cost -->
         <div class="mt-3">
@@ -87,6 +110,16 @@
         </div>
     </main>
 </div>
+
+<script>
+    document.getElementById('stock-search').addEventListener('keyup', function () {
+        const search = this.value.toLowerCase();
+        document.querySelectorAll('table tbody tr').forEach(row => {
+            const name = row.children[1].innerText.toLowerCase(); // Stock name column
+            row.style.display = name.includes(search) ? '' : 'none';
+        });
+    });
+</script>
 
 
 

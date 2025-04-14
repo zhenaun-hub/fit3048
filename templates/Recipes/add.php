@@ -12,8 +12,8 @@
             ]) ?>
         </div>
         <div class="mb-3">
-        <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
-    </div>
+            <input type="text" id="stock-search" class="form-control" placeholder="Search stock by name...">
+        </div>
 
         <div class="table-responsive">
             <table class="table table-bordered table-striped" id="stock-table">
