@@ -139,7 +139,7 @@ class StocksController extends AppController
             ) {
                 $bottles = (float)$data['quantity_bottles'];
                 $size = (float)$data['size']; // ml per bottle
-                $data['quantity'] = (int)round($bottles * $size);
+                $data['quantity'] = (float)($bottles * $size);
             }
 
             // cost_per_ml = cost / size

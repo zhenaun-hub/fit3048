@@ -95,7 +95,7 @@
                         <div class="col">
                             <?= $this->Form->control('quantity_bottles', [
                                 'type' => 'number',
-                                'step' => '1',
+                                'step' => '0.01',
                                 'class' => 'form-control',
                                 'label' => [
                                     'text' => 'Quantity (bottles)',

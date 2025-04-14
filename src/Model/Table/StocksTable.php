@@ -91,7 +91,7 @@ class StocksTable extends Table
             ->notEmptyString('cost_per_ml');
 
         $validator
-            ->integer('quantity_bottles')
+            ->decimal('quantity_bottles')
             ->greaterThanOrEqual('quantity_bottles', 0, 'Quantity must not be negative')
             ->notEmptyString('quantity_bottles');
 

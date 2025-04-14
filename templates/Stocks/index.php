@@ -111,8 +111,11 @@ foreach ($stocks as $stock) {
                                     <td><?= h($stock->selection) ?></td>
                                     <td><?= h($stock->size) ?> ml</td>
                                     <td>$<?= $this->Number->format($stock->cost) ?></td>
-                                    <td><?= $this->Number->format($stock->cost_per_ml * 30, ['places' => 2]) ?></td>
-                                    <td><?= $this->Number->format($stock->quantity / $stock->size, ['places' => 2]) ?> bottle(s)</td>
+                                    <td>$<?= $this->Number->format($stock->cost_per_ml * 30, ['places' => 2]) ?></td>
+                                    <td>
+                                        <?= $this->Number->format($stock->quantity, ['places' => 2]) ?> ml<br>
+                                        <?= $this->Number->format($stock->quantity / $stock->size, ['places' => 2]) ?> bottle(s)
+                                    </td>
                                     <td><?= h($stock->parlevel) ?></td>
                                     <td>
                                         <?= $this->Html->link('Add', ['action' => 'addBottles', $stock->id], ['class' => 'btn btn-danger me-1']) ?>
@@ -162,8 +165,8 @@ foreach ($stocks as $stock) {
                                                 <tr>
                                                     <td><?= h($stock->name) ?></td>
                                                     <td><?= h($stock->size) ?> ml</td>
-                                                    <td>$<?= $this->Number->format($stock->cost) ?></td>
-                                                    <td>
+                                                    <td>$ <?= $this->Number->format($stock->cost) ?></td>
+                                                    <td>$
                                                         <?php
                                                         $c30 = 0;
                                                         if (!empty($stock->cost_per_ml)) {

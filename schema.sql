@@ -46,7 +46,7 @@ CREATE TABLE `stocks` (
                           `size` float,
                           `cost` decimal(10,2),
                           `cost_per_ml` decimal(10,2),
-                          `quantity` int(11),
+                          `quantity` DECIMAL(10,2),
                           `parlevel` float,
                           PRIMARY KEY (`id`),
 
