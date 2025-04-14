@@ -57,7 +57,13 @@
             <div class="list-group" id="category-list">
                 <?php foreach ($categories as $category): ?>
                     <div class="list-group-item d-flex justify-content-between align-items-center">
-                        <span class="fs-5"><?= h($category->name) ?></span>
+                        <span class="fs-5">
+                            <?= $this->Html->link(
+                                h($category->name),
+                                ['controller' => 'Stocks', 'action' => 'index', $category->id],
+                                ['class' => 'text-decoration-none text-dark']
+                            ) ?>
+                        </span>
                         <div>
                             <!-- Select Button (Also Pass category_id to the Stocks index page) -->
                             <?= $this->Html->link(__('Select'),
