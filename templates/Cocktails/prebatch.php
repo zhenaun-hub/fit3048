@@ -70,6 +70,10 @@
             <strong>Estimated Total Cost: </strong>
             <span id="estimated-total-cost">$0.00</span>
         </div>
+        <div class = "mb-3">
+            <strong>Number of Cocktails: </strong>
+            <span id = "number-cocktails"> 0</span>
+        </div>
 
         <div class="d-flex justify-content-between mt-4">
             <?= $this->Form->button('Confirm Prebatch', [
@@ -120,5 +124,6 @@
 
         // 5) Show the new total cost
         document.getElementById('estimated-total-cost').textContent = '$' + totalCost.toFixed(2);
+        document.getElementById('number-cocktails').textContent= numCocktails.toFixed(0);
     });
 </script>
