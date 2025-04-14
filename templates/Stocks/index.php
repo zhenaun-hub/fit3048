@@ -110,7 +110,10 @@ foreach ($stocks as $stock) {
                                     <td><?= h($stock->name) ?></td>
                                     <td><?= h($stock->selection) ?></td>
                                     <td><?= h($stock->size) ?> ml</td>
-                                    <td>$<?= $this->Number->format($stock->cost) ?></td>
+                                    <td>
+                                        $ <?= $this->Number->format($stock->cost, ['places' => 2]) ?> <br>
+                                        $ <?= $this->Number->format($stock->cost/ 1.1, ['places' => 2]) ?> (Excl. GST)
+                                    </td>
                                     <td>$<?= $this->Number->format($stock->cost_per_ml * 30, ['places' => 2]) ?></td>
                                     <td>
                                         <?= $this->Number->format($stock->quantity, ['places' => 2]) ?> ml<br>
@@ -165,7 +168,10 @@ foreach ($stocks as $stock) {
                                                 <tr>
                                                     <td><?= h($stock->name) ?></td>
                                                     <td><?= h($stock->size) ?> ml</td>
-                                                    <td>$ <?= $this->Number->format($stock->cost) ?></td>
+                                                    <td>
+                                                        $ <?= $this->Number->format($stock->cost, ['places' => 2]) ?> <br>
+                                                        $ <?= $this->Number->format($stock->cost/ 1.1, ['places' => 2]) ?> (Excl. GST)
+                                                    </td>
                                                     <td>$
                                                         <?php
                                                         $c30 = 0;
