@@ -162,6 +162,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         </button>
                     </div>
 
+
                     <ul class="collapse list-unstyled ms-3" id="stockManagementSubmenu">
                         <?php foreach ($categories as $category): ?>
                             <li class="nav-item d-flex flex-column">
@@ -169,7 +170,11 @@ $cakeDescription = 'Cockatoo Cocktail System';
                                 <div class="d-flex justify-content-between align-items-center">
                                     <?= $this->Html->link(h($category->name),
                                         ['controller' => 'Stocks', 'action' => 'index', $category->id],
-                                        ['class' => 'nav-link sidebar-subitem mb-0 flex-grow-1', 'escape' => true]
+                                        [
+                                            'class' => 'nav-link sidebar-subitem mb-0 flex-grow-1',
+                                            'escape' => true,
+                                            'style' => 'background-color: #A0A0A0; color: #fff;'
+                                        ]
                                     ) ?>
                                     <!-- Selection Toggle -->
                                     <button type="button"
