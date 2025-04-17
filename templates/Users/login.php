@@ -8,7 +8,7 @@
 
 <div class="content">
 <div class="container d-flex justify-content-center align-items-center vh-100">
-    <div class="card shadow p-4" style="width: 400px; border-radius: 12px;">
+    <div class="card shadow p-4" style="width: 500px; border-radius: 12px;">
         <div class="card-body">
             <h3 class="text-center mb-4">Login</h3>
 
