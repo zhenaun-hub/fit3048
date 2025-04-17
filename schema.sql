@@ -105,6 +105,37 @@ ALTER TABLE `users`
 INSERT INTO `users` (`id`, `email`, `password`, `first_name`, `last_name`, `role`) VALUES
     (1, 'test@gmail.com', '$2y$10$.j3KUaSD9zq3KezyElNL3OMAYUjm09sfTz8gSBkSzukTt3xy7DEjS', 'test', 'test', 'super');
 
+
+-- Insert categories first
+INSERT INTO `categories` (`id`, `name`) VALUES
+                                            (1, 'Vodka'),
+                                            (2, 'Tequila'),
+                                            (3, 'Liqueur'),
+                                            (4, 'Juices');
+
+-- Insert stocks second
+INSERT INTO `stocks` (`id`, `category_id`, `name`, `selection`, `size`, `cost`, `cost_per_ml`, `quantity`, `parlevel`) VALUES
+                                                                                                                           (1, 1, 'Baxter ', 'Plain Vodka', 700, 34.00, 0.05, 4936, 5),
+                                                                                                                           (2, 1, 'Grey Goose', 'Plain Vodka ', 1000, 80.00, 0.08, 5000, 1),
+                                                                                                                           (3, 2, 'Espolon', 'Blanco ', 700, 65.00, 0.09, 526, 5),
+                                                                                                                           (4, 3, 'Aubrey ', 'Triple Sec', 700, 23.00, 0.03, 700, 3),
+                                                                                                                           (5, 4, 'Baxter', 'Lime Juice', 700, 20.00, 0.03, 689, 4);
+
+-- Insert cocktails third
+INSERT INTO `cocktails` (`id`, `name`, `price`, `quantity`, `notes`, `image`) VALUES
+                                                                                  (2, 'Margarita ', NULL, 33, 'd\r\nkkkkm', 'cocktail_67f5ed4fe193c.jpg'),
+                                                                                  (3, 'Espresso Martini ', NULL, 0, '', 'cocktail_67f5e48ef1785.jpg'),
+                                                                                  (4, 'Negroni ', NULL, 45, 'Garnish with fresh orange ', NULL);
+
+-- Insert recipes fourth
+INSERT INTO `recipes` (`stock_id`, `cocktail_id`, `quantity`, `note`, `selection`, `price`) VALUES
+                                                                                                (1, 3, 30, NULL, NULL, NULL),
+                                                                                                (1, 4, 30, NULL, NULL, NULL),
+                                                                                                (3, 2, 30, NULL, NULL, NULL),
+                                                                                                (3, 4, 28, NULL, NULL, NULL),
+                                                                                                (5, 4, 30, NULL, NULL, NULL);
+
+
 -- --------------------------------------------------------
 
 COMMIT;
