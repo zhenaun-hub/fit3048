@@ -92,6 +92,9 @@ return function (RouteBuilder $routes): void {
             ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
         );
 
+        $builder->connect('/events}',
+            ['controller' => 'Events', 'action' => 'index']);
+
         $builder->connect('/forgot-password', ['controller' => 'Users', 'action' => 'forgotPassword']);
         $builder->connect('/reset-password/*', ['controller' => 'Users', 'action' => 'resetPassword']);
 
