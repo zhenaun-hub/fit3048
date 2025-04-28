@@ -61,7 +61,7 @@
                         <div class="card card-thick shadow-sm border-0">
                             <div class="card-body">
                                 <p class="dashboard-section-title">
-                                    <i class="fa-solid fa-martini-glass fa-2x mb-2 icon-above"></i><br>
+                                    <i class="fa-solid fa-clipboard-list fa-2x mb-2 icon-above"></i><br>
                                     Event Management
                                 </p>
 
@@ -76,7 +76,7 @@
                         <div class="card card-thick shadow-sm border-0">
                             <div class="card-body">
                                 <p class="dashboard-section-title">
-                                    <i class="fa-solid fa-martini-glass fa-2x mb-2 icon-above"></i><br>
+                                    <i class="fa-solid fa-gift fa-2x mb-2 icon-above"></i><br>
                                     Package Management
                                 </p>
 
