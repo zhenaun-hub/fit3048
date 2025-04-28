@@ -1,0 +1,57 @@
+<?php
+/**
+ * @var \App\View\AppView $this
+ * @var iterable<\App\Model\Entity\Package> $package
+ */
+?>
+<div class="package index content">
+    <?= $this->Html->link(__('New Package'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <h3><?= __('Package') ?></h3>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th><?= $this->Paginator->sort('id') ?></th>
+                    <th><?= $this->Paginator->sort('package_name') ?></th>
+                    <th><?= $this->Paginator->sort('image') ?></th>
+                    <th><?= $this->Paginator->sort('min_price') ?></th>
+                    <th><?= $this->Paginator->sort('extra_hour_price') ?></th>
+                    <th class="actions"><?= __('Actions') ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($package as $package): ?>
+                <tr>
+                    <td><?= $this->Number->format($package->id) ?></td>
+                    <td><?= h($package->package_name) ?></td>
+                    <td><?= h($package->image) ?></td>
+                    <td><?= $this->Number->format($package->min_price) ?></td>
+                    <td><?= $package->extra_hour_price === null ? '' : $this->Number->format($package->extra_hour_price) ?></td>
+                    <td class="actions">
+                        <?= $this->Html->link(__('View'), ['action' => 'view', $package->id]) ?>
+                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $package->id]) ?>
+                        <?= $this->Form->postLink(
+                            __('Delete'),
+                            ['action' => 'delete', $package->id],
+                            [
+                                'method' => 'delete',
+                                'confirm' => __('Are you sure you want to delete # {0}?', $package->id),
+                            ]
+                        ) ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <div class="paginator">
+        <ul class="pagination">
+            <?= $this->Paginator->first('<< ' . __('first')) ?>
+            <?= $this->Paginator->prev('< ' . __('previous')) ?>
+            <?= $this->Paginator->numbers() ?>
+            <?= $this->Paginator->next(__('next') . ' >') ?>
+            <?= $this->Paginator->last(__('last') . ' >>') ?>
+        </ul>
+        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
+    </div>
+</div>
