@@ -68,6 +68,7 @@
                 ['class' => 'btn btn-secondary', 'escape' => false]
             ) ?>
         </div>
+        <?= $this->Form->end() ?>
 
         <div class="d-flex flex-column flex-md-row gap-2 mt-4">
             <!-- Delete Button -->
@@ -82,6 +83,5 @@
             ) ?>
         </div>
 
-        <?= $this->Form->end() ?>
     </main>
 </div>
