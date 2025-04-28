@@ -21,6 +21,7 @@ class EventpackagesFixture extends TestFixture
             [
                 'event_id' => 1,
                 'package_id' => 1,
+                'price' => 1.5,
             ],
         ];
         parent::init();

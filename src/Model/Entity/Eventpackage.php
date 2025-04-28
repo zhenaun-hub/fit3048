@@ -10,6 +10,7 @@ use Cake\ORM\Entity;
  *
  * @property int $event_id
  * @property int $package_id
+ * @property string $price
  *
  * @property \App\Model\Entity\Event $event
  * @property \App\Model\Entity\Package $package
@@ -26,6 +27,7 @@ class Eventpackage extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
+        'price' => true,
         'event' => true,
         'package' => true,
     ];

@@ -26,6 +26,10 @@
                     <th><?= __('Package') ?></th>
                     <td><?= $eventpackage->hasValue('package') ? $this->Html->link($eventpackage->package->package_name, ['controller' => 'Packages', 'action' => 'view', $eventpackage->package->id]) : '' ?></td>
                 </tr>
+                <tr>
+                    <th><?= __('Price') ?></th>
+                    <td><?= $this->Number->format($eventpackage->price) ?></td>
+                </tr>
             </table>
         </div>
     </div>

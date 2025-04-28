@@ -13,6 +13,7 @@
                 <tr>
                     <th><?= $this->Paginator->sort('event_id') ?></th>
                     <th><?= $this->Paginator->sort('package_id') ?></th>
+                    <th><?= $this->Paginator->sort('price') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -21,6 +22,7 @@
                 <tr>
                     <td><?= $eventpackage->hasValue('event') ? $this->Html->link($eventpackage->event->event_type, ['controller' => 'Events', 'action' => 'view', $eventpackage->event->id]) : '' ?></td>
                     <td><?= $eventpackage->hasValue('package') ? $this->Html->link($eventpackage->package->package_name, ['controller' => 'Packages', 'action' => 'view', $eventpackage->package->id]) : '' ?></td>
+                    <td><?= $this->Number->format($eventpackage->price) ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $eventpackage->event_id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $eventpackage->event_id]) ?>

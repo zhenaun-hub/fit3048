@@ -24,6 +24,7 @@
             <fieldset>
                 <legend><?= __('Edit Eventpackage') ?></legend>
                 <?php
+                    echo $this->Form->control('price');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>
