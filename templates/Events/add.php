@@ -1,30 +1,62 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\Event $event
- */
-?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('List Events'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+<div class="container mt-5">
+    <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h2 class="mb-4">Add New Event</h2>
+
+        <?= $this->Form->create($event, ['type' => 'file']) ?>
+
+        <!-- Event Type -->
+        <div class="mb-3">
+            <?= $this->Form->label('event_type', 'Event Type', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->text('event_type', [
+                'class' => 'form-control',
+                'required' => true
+            ]) ?>
         </div>
-    </aside>
-    <div class="column column-80">
-        <div class="events form content">
-            <?= $this->Form->create($event) ?>
-            <fieldset>
-                <legend><?= __('Add Event') ?></legend>
-                <?php
-                    echo $this->Form->control('event_type');
-                    echo $this->Form->control('description');
-                    echo $this->Form->control('time_duration');
-                    echo $this->Form->control('image');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <?= $this->Form->label('description', 'Description', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->textarea('description', [
+                'class' => 'form-control',
+                'rows' => 4,
+                'placeholder' => 'Enter a brief description for the event...'
+            ]) ?>
         </div>
-    </div>
+
+        <!-- Time Duration -->
+        <div class="mb-3">
+            <?= $this->Form->label('time_duration', 'Time Duration (hours)', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->control('time_duration', [
+                'label' => false,
+                'type' => 'number',
+                'step' => '0.01',
+                'class' => 'form-control',
+                'min' => '0'
+            ]) ?>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-3">
+            <?= $this->Form->label('image', 'Event Image', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->file('image', [
+                'class' => 'form-control'
+            ]) ?>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-column flex-md-row gap-2 mt-4">
+            <?= $this->Form->button('Create Event', [
+                'class' => 'btn btn-primary',
+                'onclick' => 'this.disabled=true; this.form.submit();'
+            ]) ?>
+
+            <?= $this->Html->link(
+                '<i class="bi bi-arrow-left"></i> Back to Event List',
+                ['controller' => 'Events', 'action' => 'index'],
+                ['class' => 'btn btn-secondary', 'escape' => false]
+            ) ?>
+        </div>
+
+        <?= $this->Form->end() ?>
+    </main>
 </div>

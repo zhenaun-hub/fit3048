@@ -32,7 +32,7 @@ class EventsController extends AppController
      */
     public function view($id = null)
     {
-        $event = $this->Events->get($id, contain: ['Eventpackages', 'Quotes']);
+        $event = $this->Events->get($id);
         $this->set(compact('event'));
     }
 
@@ -44,15 +44,40 @@ class EventsController extends AppController
     public function add()
     {
         $event = $this->Events->newEmptyEntity();
+
         if ($this->request->is('post')) {
-            $event = $this->Events->patchEntity($event, $this->request->getData());
+            $data = $this->request->getData();
+
+            /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
+            $uploadedFile = $data['image'] ?? null;
+            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+                $originalName = $uploadedFile->getClientFilename();
+                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+                $filename = uniqid('event_') . '.' . $ext;
+
+                $dir = WWW_ROOT . 'img' . DS . 'events';
+                if (!file_exists($dir)) {
+                    mkdir($dir, 0775, true);
+                }
+
+                $targetPath = $dir . DS . $filename;
+                $uploadedFile->moveTo($targetPath);
+
+                $data['image'] = $filename; // replace uploaded file in data
+            } else {
+                unset($data['image']); // no image uploaded
+            }
+
+            $event = $this->Events->patchEntity($event, $data);
+
             if ($this->Events->save($event)) {
                 $this->Flash->success(__('The event has been saved.'));
-
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The event could not be saved. Please, try again.'));
+
+            $this->Flash->error(__('The event could not be saved. Please try again.'));
         }
+
         $this->set(compact('event'));
     }
 
@@ -65,16 +90,41 @@ class EventsController extends AppController
      */
     public function edit($id = null)
     {
-        $event = $this->Events->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $event = $this->Events->patchEntity($event, $this->request->getData());
-            if ($this->Events->save($event)) {
-                $this->Flash->success(__('The event has been saved.'));
+        $event = $this->Events->get($id);
 
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $data = $this->request->getData();
+
+            /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
+            $uploadedFile = $data['image'] ?? null;
+            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+                $originalName = $uploadedFile->getClientFilename();
+                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+                $filename = uniqid('event_') . '.' . $ext;
+
+                $dir = WWW_ROOT . 'img' . DS . 'events';
+                if (!file_exists($dir)) {
+                    mkdir($dir, 0775, true);
+                }
+
+                $targetPath = $dir . DS . $filename;
+                $uploadedFile->moveTo($targetPath);
+
+                $data['image'] = $filename; // replace uploaded file
+            } else {
+                unset($data['image']); // if no new image uploaded, don't overwrite
+            }
+
+            $event = $this->Events->patchEntity($event, $data);
+
+            if ($this->Events->save($event)) {
+                $this->Flash->success(__('The event has been updated.'));
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The event could not be saved. Please, try again.'));
+
+            $this->Flash->error(__('The event could not be updated. Please try again.'));
         }
+
         $this->set(compact('event'));
     }
 
@@ -88,11 +138,18 @@ class EventsController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $event = $this->Events->get($id);
-        if ($this->Events->delete($event)) {
-            $this->Flash->success(__('The event has been deleted.'));
-        } else {
-            $this->Flash->error(__('The event could not be deleted. Please, try again.'));
+
+        try {
+            $event = $this->Events->get($id);
+
+            if ($this->Events->delete($event)) {
+                $this->Flash->success(__('The event has been successfully deleted.'));
+            } else {
+                $this->Flash->error(__('The event could not be deleted. Please try again.'));
+            }
+
+        } catch (\Exception $e) {
+            $this->Flash->error(__('Error occurred: {0}', $e->getMessage()));
         }
 
         return $this->redirect(['action' => 'index']);
