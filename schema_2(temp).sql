@@ -37,6 +37,7 @@ CREATE TABLE `customers` (
 CREATE TABLE `eventpackages` (
                                  `event_id` INT NOT NULL,
                                  `package_id` INT NOT NULL,
+                                 `price` DECIMAL(10,2) NOT NULL, -- 👈 Added price here
                                  PRIMARY KEY (`event_id`, `package_id`),
                                  FOREIGN KEY (`event_id`) REFERENCES `events`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
                                  FOREIGN KEY (`package_id`) REFERENCES `packages`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -59,3 +60,4 @@ CREATE TABLE `quotes` (
                           FOREIGN KEY (`package_id`) REFERENCES `packages`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
                           FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
 );
+

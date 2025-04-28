@@ -4,52 +4,74 @@
  * @var iterable<\App\Model\Entity\Event> $events
  */
 ?>
-<div class="events index content">
-    <?= $this->Html->link(__('New Event'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Events') ?></h3>
-    <div class="table-responsive">
-        <table>
-            <thead>
-                <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('event_type') ?></th>
-                    <th><?= $this->Paginator->sort('time_duration') ?></th>
-                    <th><?= $this->Paginator->sort('image') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
-                </tr>
-            </thead>
-            <tbody>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content Wrapper -->
+        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+            <!-- Page Header -->
+            <div class="text-center my-4">
+                <h2 class="fw-bold">All Events</h2>
+            </div>
+
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-success" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
+            </div>
+
+            <!-- Search and Create Category -->
+            <div class="row mb-4">
+
+                <!-- Create New event Button -->
+                <div class="d-flex justify-content-end flex-wrap gap-2 mb-3">
+                    <?= $this->Html->link('Create New Event', ['action' => 'add'], [
+                        'class' => 'btn btn-warning',
+                        'style' => 'border: 2px solid black; font-weight: bold;'
+                    ]) ?>
+                </div>
+            </div>
+
+            <!-- Category List -->
+            <div class="list-group" id="category-list">
                 <?php foreach ($events as $event): ?>
-                <tr>
-                    <td><?= $this->Number->format($event->id) ?></td>
-                    <td><?= h($event->event_type) ?></td>
-                    <td><?= $event->time_duration === null ? '' : $this->Number->format($event->time_duration) ?></td>
-                    <td><?= h($event->image) ?></td>
-                    <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $event->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $event->id]) ?>
-                        <?= $this->Form->postLink(
-                            __('Delete'),
-                            ['action' => 'delete', $event->id],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $event->id),
-                            ]
-                        ) ?>
-                    </td>
-                </tr>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fs-5">
+                            <?= $this->Html->link(
+                                h($event->event_type),
+                                ['controller' => 'Events', 'action' => 'index', $event->id],
+                                ['class' => 'text-decoration-none text-dark']
+                            ) ?>
+                        </span>
+                        <div>
+                            <!-- Select Button -->
+                            <?= $this->Html->link(__('Select'),
+                                ['controller' => 'Events', 'action' => 'index', $event->id],
+                                ['class' => 'btn btn-danger me-2', 'style' => 'border: 2px solid black; font-weight: bold;']
+                            ) ?>
+                            <!-- Edit Button -->
+                            <?= $this->Html->link(__('Edit'), ['action' => 'edit', $event->id], [
+                                'class' => 'btn btn-success',
+                                'style' => 'border: 2px solid black; font-weight: bold;'
+                            ]) ?>
+                        </div>
+                    </div>
                 <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
-    <div class="paginator">
-        <ul class="pagination">
-            <?= $this->Paginator->first('<< ' . __('first')) ?>
-            <?= $this->Paginator->prev('< ' . __('previous')) ?>
-            <?= $this->Paginator->numbers() ?>
-            <?= $this->Paginator->next(__('next') . ' >') ?>
-            <?= $this->Paginator->last(__('last') . ' >>') ?>
-        </ul>
-        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
+            </div>
+
+            <!-- Back Button -->
+            <div class="mt-4">
+                <?= $this->Html->link('Back to Dashboard', ['controller' => 'Dashboard', 'action' => 'index'], [
+                    'class' => 'btn btn-light',
+                    'style' => 'border: 2px solid black; font-weight: bold;'
+                ]) ?>
+            </div>
+        </main>
     </div>
 </div>
