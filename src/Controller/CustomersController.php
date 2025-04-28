@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Customer Controller
+ * Customers Controller
  *
- * @property \App\Model\Table\CustomerTable $Customer
+ * @property \App\Model\Table\CustomersTable $Customers
  */
-class CustomerController extends AppController
+class CustomersController extends AppController
 {
     /**
      * Index method
@@ -17,10 +17,10 @@ class CustomerController extends AppController
      */
     public function index()
     {
-        $query = $this->Customer->find();
-        $customer = $this->paginate($query);
+        $query = $this->Customers->find();
+        $customers = $this->paginate($query);
 
-        $this->set(compact('customer'));
+        $this->set(compact('customers'));
     }
 
     /**
@@ -32,7 +32,7 @@ class CustomerController extends AppController
      */
     public function view($id = null)
     {
-        $customer = $this->Customer->get($id, contain: ['Quote']);
+        $customer = $this->Customers->get($id, contain: ['Quotes']);
         $this->set(compact('customer'));
     }
 
@@ -43,10 +43,10 @@ class CustomerController extends AppController
      */
     public function add()
     {
-        $customer = $this->Customer->newEmptyEntity();
+        $customer = $this->Customers->newEmptyEntity();
         if ($this->request->is('post')) {
-            $customer = $this->Customer->patchEntity($customer, $this->request->getData());
-            if ($this->Customer->save($customer)) {
+            $customer = $this->Customers->patchEntity($customer, $this->request->getData());
+            if ($this->Customers->save($customer)) {
                 $this->Flash->success(__('The customer has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
@@ -65,10 +65,10 @@ class CustomerController extends AppController
      */
     public function edit($id = null)
     {
-        $customer = $this->Customer->get($id, contain: []);
+        $customer = $this->Customers->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $customer = $this->Customer->patchEntity($customer, $this->request->getData());
-            if ($this->Customer->save($customer)) {
+            $customer = $this->Customers->patchEntity($customer, $this->request->getData());
+            if ($this->Customers->save($customer)) {
                 $this->Flash->success(__('The customer has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
@@ -88,8 +88,8 @@ class CustomerController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $customer = $this->Customer->get($id);
-        if ($this->Customer->delete($customer)) {
+        $customer = $this->Customers->get($id);
+        if ($this->Customers->delete($customer)) {
             $this->Flash->success(__('The customer has been deleted.'));
         } else {
             $this->Flash->error(__('The customer could not be deleted. Please, try again.'));

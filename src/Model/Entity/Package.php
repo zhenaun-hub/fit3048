@@ -15,8 +15,8 @@ use Cake\ORM\Entity;
  * @property string $min_price
  * @property string|null $extra_hour_price
  *
- * @property \App\Model\Entity\Eventpackage[] $eventpackage
- * @property \App\Model\Entity\Quote[] $quote
+ * @property \App\Model\Entity\Eventpackage[] $eventpackages
+ * @property \App\Model\Entity\Quote[] $quotes
  */
 class Package extends Entity
 {
@@ -35,7 +35,7 @@ class Package extends Entity
         'description' => true,
         'min_price' => true,
         'extra_hour_price' => true,
-        'eventpackage' => true,
-        'quote' => true,
+        'eventpackages' => true,
+        'quotes' => true,
     ];
 }

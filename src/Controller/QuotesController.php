@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Quote Controller
+ * Quotes Controller
  *
- * @property \App\Model\Table\QuoteTable $Quote
+ * @property \App\Model\Table\QuotesTable $Quotes
  */
-class QuoteController extends AppController
+class QuotesController extends AppController
 {
     /**
      * Index method
@@ -17,11 +17,11 @@ class QuoteController extends AppController
      */
     public function index()
     {
-        $query = $this->Quote->find()
+        $query = $this->Quotes->find()
             ->contain(['Events', 'Packages', 'Customers']);
-        $quote = $this->paginate($query);
+        $quotes = $this->paginate($query);
 
-        $this->set(compact('quote'));
+        $this->set(compact('quotes'));
     }
 
     /**
@@ -33,7 +33,7 @@ class QuoteController extends AppController
      */
     public function view($id = null)
     {
-        $quote = $this->Quote->get($id, contain: ['Events', 'Packages', 'Customers']);
+        $quote = $this->Quotes->get($id, contain: ['Events', 'Packages', 'Customers']);
         $this->set(compact('quote'));
     }
 
@@ -44,19 +44,19 @@ class QuoteController extends AppController
      */
     public function add()
     {
-        $quote = $this->Quote->newEmptyEntity();
+        $quote = $this->Quotes->newEmptyEntity();
         if ($this->request->is('post')) {
-            $quote = $this->Quote->patchEntity($quote, $this->request->getData());
-            if ($this->Quote->save($quote)) {
+            $quote = $this->Quotes->patchEntity($quote, $this->request->getData());
+            if ($this->Quotes->save($quote)) {
                 $this->Flash->success(__('The quote has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The quote could not be saved. Please, try again.'));
         }
-        $events = $this->Quote->Events->find('list', limit: 200)->all();
-        $packages = $this->Quote->Packages->find('list', limit: 200)->all();
-        $customers = $this->Quote->Customers->find('list', limit: 200)->all();
+        $events = $this->Quotes->Events->find('list', limit: 200)->all();
+        $packages = $this->Quotes->Packages->find('list', limit: 200)->all();
+        $customers = $this->Quotes->Customers->find('list', limit: 200)->all();
         $this->set(compact('quote', 'events', 'packages', 'customers'));
     }
 
@@ -69,19 +69,19 @@ class QuoteController extends AppController
      */
     public function edit($id = null)
     {
-        $quote = $this->Quote->get($id, contain: []);
+        $quote = $this->Quotes->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $quote = $this->Quote->patchEntity($quote, $this->request->getData());
-            if ($this->Quote->save($quote)) {
+            $quote = $this->Quotes->patchEntity($quote, $this->request->getData());
+            if ($this->Quotes->save($quote)) {
                 $this->Flash->success(__('The quote has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The quote could not be saved. Please, try again.'));
         }
-        $events = $this->Quote->Events->find('list', limit: 200)->all();
-        $packages = $this->Quote->Packages->find('list', limit: 200)->all();
-        $customers = $this->Quote->Customers->find('list', limit: 200)->all();
+        $events = $this->Quotes->Events->find('list', limit: 200)->all();
+        $packages = $this->Quotes->Packages->find('list', limit: 200)->all();
+        $customers = $this->Quotes->Customers->find('list', limit: 200)->all();
         $this->set(compact('quote', 'events', 'packages', 'customers'));
     }
 
@@ -95,8 +95,8 @@ class QuoteController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $quote = $this->Quote->get($id);
-        if ($this->Quote->delete($quote)) {
+        $quote = $this->Quotes->get($id);
+        if ($this->Quotes->delete($quote)) {
             $this->Flash->success(__('The quote has been deleted.'));
         } else {
             $this->Flash->error(__('The quote could not be deleted. Please, try again.'));

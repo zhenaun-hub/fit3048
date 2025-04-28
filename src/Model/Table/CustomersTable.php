@@ -9,9 +9,9 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Customer Model
+ * Customers Model
  *
- * @property \App\Model\Table\QuoteTable&\Cake\ORM\Association\HasMany $Quote
+ * @property \App\Model\Table\QuotesTable&\Cake\ORM\Association\HasMany $Quotes
  *
  * @method \App\Model\Entity\Customer newEmptyEntity()
  * @method \App\Model\Entity\Customer newEntity(array $data, array $options = [])
@@ -27,7 +27,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Customer>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Customer>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Customer>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Customer> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class CustomerTable extends Table
+class CustomersTable extends Table
 {
     /**
      * Initialize method
@@ -39,11 +39,11 @@ class CustomerTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('customer');
+        $this->setTable('customers');
         $this->setDisplayField('customer_first_name');
         $this->setPrimaryKey('id');
 
-        $this->hasMany('Quote', [
+        $this->hasMany('Quotes', [
             'foreignKey' => 'customer_id',
         ]);
     }

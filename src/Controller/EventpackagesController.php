@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Eventpackage Controller
+ * Eventpackages Controller
  *
- * @property \App\Model\Table\EventpackageTable $Eventpackage
+ * @property \App\Model\Table\EventpackagesTable $Eventpackages
  */
-class EventpackageController extends AppController
+class EventpackagesController extends AppController
 {
     /**
      * Index method
@@ -17,11 +17,11 @@ class EventpackageController extends AppController
      */
     public function index()
     {
-        $query = $this->Eventpackage->find()
+        $query = $this->Eventpackages->find()
             ->contain(['Events', 'Packages']);
-        $eventpackage = $this->paginate($query);
+        $eventpackages = $this->paginate($query);
 
-        $this->set(compact('eventpackage'));
+        $this->set(compact('eventpackages'));
     }
 
     /**
@@ -33,7 +33,7 @@ class EventpackageController extends AppController
      */
     public function view($id = null)
     {
-        $eventpackage = $this->Eventpackage->get($id, contain: ['Events', 'Packages']);
+        $eventpackage = $this->Eventpackages->get($id, contain: ['Events', 'Packages']);
         $this->set(compact('eventpackage'));
     }
 
@@ -44,18 +44,18 @@ class EventpackageController extends AppController
      */
     public function add()
     {
-        $eventpackage = $this->Eventpackage->newEmptyEntity();
+        $eventpackage = $this->Eventpackages->newEmptyEntity();
         if ($this->request->is('post')) {
-            $eventpackage = $this->Eventpackage->patchEntity($eventpackage, $this->request->getData());
-            if ($this->Eventpackage->save($eventpackage)) {
+            $eventpackage = $this->Eventpackages->patchEntity($eventpackage, $this->request->getData());
+            if ($this->Eventpackages->save($eventpackage)) {
                 $this->Flash->success(__('The eventpackage has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The eventpackage could not be saved. Please, try again.'));
         }
-        $events = $this->Eventpackage->Events->find('list', limit: 200)->all();
-        $packages = $this->Eventpackage->Packages->find('list', limit: 200)->all();
+        $events = $this->Eventpackages->Events->find('list', limit: 200)->all();
+        $packages = $this->Eventpackages->Packages->find('list', limit: 200)->all();
         $this->set(compact('eventpackage', 'events', 'packages'));
     }
 
@@ -68,18 +68,18 @@ class EventpackageController extends AppController
      */
     public function edit($id = null)
     {
-        $eventpackage = $this->Eventpackage->get($id, contain: []);
+        $eventpackage = $this->Eventpackages->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $eventpackage = $this->Eventpackage->patchEntity($eventpackage, $this->request->getData());
-            if ($this->Eventpackage->save($eventpackage)) {
+            $eventpackage = $this->Eventpackages->patchEntity($eventpackage, $this->request->getData());
+            if ($this->Eventpackages->save($eventpackage)) {
                 $this->Flash->success(__('The eventpackage has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The eventpackage could not be saved. Please, try again.'));
         }
-        $events = $this->Eventpackage->Events->find('list', limit: 200)->all();
-        $packages = $this->Eventpackage->Packages->find('list', limit: 200)->all();
+        $events = $this->Eventpackages->Events->find('list', limit: 200)->all();
+        $packages = $this->Eventpackages->Packages->find('list', limit: 200)->all();
         $this->set(compact('eventpackage', 'events', 'packages'));
     }
 
@@ -93,8 +93,8 @@ class EventpackageController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $eventpackage = $this->Eventpackage->get($id);
-        if ($this->Eventpackage->delete($eventpackage)) {
+        $eventpackage = $this->Eventpackages->get($id);
+        if ($this->Eventpackages->delete($eventpackage)) {
             $this->Flash->success(__('The eventpackage has been deleted.'));
         } else {
             $this->Flash->error(__('The eventpackage could not be deleted. Please, try again.'));

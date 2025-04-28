@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Package Controller
+ * Events Controller
  *
- * @property \App\Model\Table\PackageTable $Package
+ * @property \App\Model\Table\EventsTable $Events
  */
-class PackageController extends AppController
+class EventsController extends AppController
 {
     /**
      * Index method
@@ -17,23 +17,23 @@ class PackageController extends AppController
      */
     public function index()
     {
-        $query = $this->Package->find();
-        $package = $this->paginate($query);
+        $query = $this->Events->find();
+        $events = $this->paginate($query);
 
-        $this->set(compact('package'));
+        $this->set(compact('events'));
     }
 
     /**
      * View method
      *
-     * @param string|null $id Package id.
+     * @param string|null $id Event id.
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function view($id = null)
     {
-        $package = $this->Package->get($id, contain: ['Eventpackage', 'Quote']);
-        $this->set(compact('package'));
+        $event = $this->Events->get($id, contain: ['Eventpackages', 'Quotes']);
+        $this->set(compact('event'));
     }
 
     /**
@@ -43,56 +43,56 @@ class PackageController extends AppController
      */
     public function add()
     {
-        $package = $this->Package->newEmptyEntity();
+        $event = $this->Events->newEmptyEntity();
         if ($this->request->is('post')) {
-            $package = $this->Package->patchEntity($package, $this->request->getData());
-            if ($this->Package->save($package)) {
-                $this->Flash->success(__('The package has been saved.'));
+            $event = $this->Events->patchEntity($event, $this->request->getData());
+            if ($this->Events->save($event)) {
+                $this->Flash->success(__('The event has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The package could not be saved. Please, try again.'));
+            $this->Flash->error(__('The event could not be saved. Please, try again.'));
         }
-        $this->set(compact('package'));
+        $this->set(compact('event'));
     }
 
     /**
      * Edit method
      *
-     * @param string|null $id Package id.
+     * @param string|null $id Event id.
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function edit($id = null)
     {
-        $package = $this->Package->get($id, contain: []);
+        $event = $this->Events->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $package = $this->Package->patchEntity($package, $this->request->getData());
-            if ($this->Package->save($package)) {
-                $this->Flash->success(__('The package has been saved.'));
+            $event = $this->Events->patchEntity($event, $this->request->getData());
+            if ($this->Events->save($event)) {
+                $this->Flash->success(__('The event has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The package could not be saved. Please, try again.'));
+            $this->Flash->error(__('The event could not be saved. Please, try again.'));
         }
-        $this->set(compact('package'));
+        $this->set(compact('event'));
     }
 
     /**
      * Delete method
      *
-     * @param string|null $id Package id.
+     * @param string|null $id Event id.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $package = $this->Package->get($id);
-        if ($this->Package->delete($package)) {
-            $this->Flash->success(__('The package has been deleted.'));
+        $event = $this->Events->get($id);
+        if ($this->Events->delete($event)) {
+            $this->Flash->success(__('The event has been deleted.'));
         } else {
-            $this->Flash->error(__('The package could not be deleted. Please, try again.'));
+            $this->Flash->error(__('The event could not be deleted. Please, try again.'));
         }
 
         return $this->redirect(['action' => 'index']);

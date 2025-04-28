@@ -14,8 +14,8 @@ use Cake\ORM\Entity;
  * @property string|null $time_duration
  * @property string|null $image
  *
- * @property \App\Model\Entity\Eventpackage[] $eventpackage
- * @property \App\Model\Entity\Quote[] $quote
+ * @property \App\Model\Entity\Eventpackage[] $eventpackages
+ * @property \App\Model\Entity\Quote[] $quotes
  */
 class Event extends Entity
 {
@@ -33,7 +33,7 @@ class Event extends Entity
         'description' => true,
         'time_duration' => true,
         'image' => true,
-        'eventpackage' => true,
-        'quote' => true,
+        'eventpackages' => true,
+        'quotes' => true,
     ];
 }

@@ -9,10 +9,10 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Event Model
+ * Events Model
  *
- * @property \App\Model\Table\EventpackageTable&\Cake\ORM\Association\HasMany $Eventpackage
- * @property \App\Model\Table\QuoteTable&\Cake\ORM\Association\HasMany $Quote
+ * @property \App\Model\Table\EventpackagesTable&\Cake\ORM\Association\HasMany $Eventpackages
+ * @property \App\Model\Table\QuotesTable&\Cake\ORM\Association\HasMany $Quotes
  *
  * @method \App\Model\Entity\Event newEmptyEntity()
  * @method \App\Model\Entity\Event newEntity(array $data, array $options = [])
@@ -28,7 +28,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Event>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Event>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Event>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Event> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class EventTable extends Table
+class EventsTable extends Table
 {
     /**
      * Initialize method
@@ -40,14 +40,14 @@ class EventTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('event');
+        $this->setTable('events');
         $this->setDisplayField('event_type');
         $this->setPrimaryKey('id');
 
-        $this->hasMany('Eventpackage', [
+        $this->hasMany('Eventpackages', [
             'foreignKey' => 'event_id',
         ]);
-        $this->hasMany('Quote', [
+        $this->hasMany('Quotes', [
             'foreignKey' => 'event_id',
         ]);
     }

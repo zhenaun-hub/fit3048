@@ -9,10 +9,10 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Package Model
+ * Packages Model
  *
- * @property \App\Model\Table\EventpackageTable&\Cake\ORM\Association\HasMany $Eventpackage
- * @property \App\Model\Table\QuoteTable&\Cake\ORM\Association\HasMany $Quote
+ * @property \App\Model\Table\EventpackagesTable&\Cake\ORM\Association\HasMany $Eventpackages
+ * @property \App\Model\Table\QuotesTable&\Cake\ORM\Association\HasMany $Quotes
  *
  * @method \App\Model\Entity\Package newEmptyEntity()
  * @method \App\Model\Entity\Package newEntity(array $data, array $options = [])
@@ -28,7 +28,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Package>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Package>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Package>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Package> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class PackageTable extends Table
+class PackagesTable extends Table
 {
     /**
      * Initialize method
@@ -40,14 +40,14 @@ class PackageTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('package');
+        $this->setTable('packages');
         $this->setDisplayField('package_name');
         $this->setPrimaryKey('id');
 
-        $this->hasMany('Eventpackage', [
+        $this->hasMany('Eventpackages', [
             'foreignKey' => 'package_id',
         ]);
-        $this->hasMany('Quote', [
+        $this->hasMany('Quotes', [
             'foreignKey' => 'package_id',
         ]);
     }

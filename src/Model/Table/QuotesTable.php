@@ -9,11 +9,11 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Quote Model
+ * Quotes Model
  *
- * @property \App\Model\Table\EventTable&\Cake\ORM\Association\BelongsTo $Events
- * @property \App\Model\Table\PackageTable&\Cake\ORM\Association\BelongsTo $Packages
- * @property \App\Model\Table\CustomerTable&\Cake\ORM\Association\BelongsTo $Customers
+ * @property \App\Model\Table\EventsTable&\Cake\ORM\Association\BelongsTo $Events
+ * @property \App\Model\Table\PackagesTable&\Cake\ORM\Association\BelongsTo $Packages
+ * @property \App\Model\Table\CustomersTable&\Cake\ORM\Association\BelongsTo $Customers
  *
  * @method \App\Model\Entity\Quote newEmptyEntity()
  * @method \App\Model\Entity\Quote newEntity(array $data, array $options = [])
@@ -29,7 +29,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Quote>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Quote>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Quote>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Quote> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class QuoteTable extends Table
+class QuotesTable extends Table
 {
     /**
      * Initialize method
@@ -41,23 +41,20 @@ class QuoteTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('quote');
+        $this->setTable('quotes');
         $this->setDisplayField('event_suburb');
         $this->setPrimaryKey('id');
 
         $this->belongsTo('Events', [
             'foreignKey' => 'event_id',
-            'className' => 'Event',
             'joinType' => 'INNER',
         ]);
         $this->belongsTo('Packages', [
             'foreignKey' => 'package_id',
-            'className' => 'Package',
             'joinType' => 'INNER',
         ]);
         $this->belongsTo('Customers', [
             'foreignKey' => 'customer_id',
-            'className' => 'Customer',
             'joinType' => 'INNER',
         ]);
     }

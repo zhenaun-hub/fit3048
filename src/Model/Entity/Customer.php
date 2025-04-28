@@ -14,7 +14,7 @@ use Cake\ORM\Entity;
  * @property string $customer_last_name
  * @property string|null $customer_contact_number
  *
- * @property \App\Model\Entity\Quote[] $quote
+ * @property \App\Model\Entity\Quote[] $quotes
  */
 class Customer extends Entity
 {
@@ -32,6 +32,6 @@ class Customer extends Entity
         'customer_first_name' => true,
         'customer_last_name' => true,
         'customer_contact_number' => true,
-        'quote' => true,
+        'quotes' => true,
     ];
 }

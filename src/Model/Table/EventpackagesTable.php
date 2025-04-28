@@ -9,10 +9,10 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Eventpackage Model
+ * Eventpackages Model
  *
- * @property \App\Model\Table\EventTable&\Cake\ORM\Association\BelongsTo $Events
- * @property \App\Model\Table\PackageTable&\Cake\ORM\Association\BelongsTo $Packages
+ * @property \App\Model\Table\EventsTable&\Cake\ORM\Association\BelongsTo $Events
+ * @property \App\Model\Table\PackagesTable&\Cake\ORM\Association\BelongsTo $Packages
  *
  * @method \App\Model\Entity\Eventpackage newEmptyEntity()
  * @method \App\Model\Entity\Eventpackage newEntity(array $data, array $options = [])
@@ -28,7 +28,7 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Eventpackage>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Eventpackage>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Eventpackage>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Eventpackage> deleteManyOrFail(iterable $entities, array $options = [])
  */
-class EventpackageTable extends Table
+class EventpackagesTable extends Table
 {
     /**
      * Initialize method
@@ -40,18 +40,16 @@ class EventpackageTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('eventpackage');
+        $this->setTable('eventpackages');
         $this->setDisplayField(['event_id', 'package_id']);
         $this->setPrimaryKey(['event_id', 'package_id']);
 
         $this->belongsTo('Events', [
             'foreignKey' => 'event_id',
-            'className' => 'Event',
             'joinType' => 'INNER',
         ]);
         $this->belongsTo('Packages', [
             'foreignKey' => 'package_id',
-            'className' => 'Package',
             'joinType' => 'INNER',
         ]);
     }
