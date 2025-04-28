@@ -72,6 +72,21 @@
                         </div>
                     </div>
 
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-martini-glass fa-2x mb-2 icon-above"></i><br>
+                                    Package Management
+                                </p>
+
+                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Package Management >',
+                                    ['controller' => 'Package', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
+                        </div>
+                    </div>
+
                     <?php
                     $loggedInUser = $this->request->getAttribute('identity');
                     $role = $loggedInUser ? $loggedInUser->role : null;

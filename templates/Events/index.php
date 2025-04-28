@@ -51,7 +51,7 @@
                         </span>
                         <div>
                             <!-- Select Button -->
-                            <?= $this->Html->link(__('Select'),
+                            <?= $this->Html->link(__('View'),
                                 ['controller' => 'Events', 'action' => 'index', $event->id],
                                 ['class' => 'btn btn-danger me-2', 'style' => 'border: 2px solid black; font-weight: bold;']
                             ) ?>
