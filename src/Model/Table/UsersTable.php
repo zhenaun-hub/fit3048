@@ -60,7 +60,25 @@ class UsersTable extends Table
             ->scalar('password')
             ->maxLength('password', 65)
             ->requirePresence('password', 'create')
-            ->notEmptyString('password');
+            ->notEmptyString('password')
+            ->add('password','custom', [
+                'rule' => function ($value, $context) {
+                if(strlen($value) < 8) {
+                    return 'Password must be atleast 8 characters long';
+                }
+                if (!preg_match('/[A-Z]/', $value)) {
+                    return 'Password must include at least one uppercase letter.';
+                }
+                if (!preg_match('/[0-9]/', $value)) {
+                    return 'Password must include at least one number.';
+                }
+                if (!preg_match('/[\W]/', $value)) {
+                    return 'Password must include at least one special character.';
+                }
+                return true;
+            },
+            'message' => 'Passwords need to be greater than 8 characters and contain one number, one uppercase letter and one special character'
+]);
 
         $validator
             ->scalar('first_name')

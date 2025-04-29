@@ -71,6 +71,9 @@
                             'placeholder' => 'Enter password...',
                             'required' => true
                         ]) ?>
+                        <p style="font-size: 0.9em; color: #666;">
+                        Password must be at least 8 characters long and contain at least one number, one uppercase letter, and one special character.
+                        </p>
                     </div>
 
                     <!-- Role -->
