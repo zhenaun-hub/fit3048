@@ -12,7 +12,7 @@
                 <tr>
                     <th>Event</th>
                     <th class="text-center">Assign</th>
-                    <th>Price for this Event ($)</th>
+                    <th>Price per person ($)</th>
                 </tr>
                 </thead>
                 <tbody>
