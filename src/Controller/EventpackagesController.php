@@ -106,14 +106,14 @@ class EventpackagesController extends AppController
 
     public function manage($packageId)
     {
-        $this->loadModel('Packages');
-        $this->loadModel('Events');
-        $this->loadModel('Eventpackages');
+        $Packages = $this->fetchTable('Packages');
+        $Events = $this->fetchTable('Events');
+        $Eventpackages = $this->fetchTable('Eventpackages');
 
-        $package = $this->Packages->get($packageId);
-        $events = $this->Events->find('list', ['keyField' => 'id', 'valueField' => 'event_type'])->toArray();
+        $package = $Packages->get($packageId);
+        $events = $Events->find('list', ['keyField' => 'id', 'valueField' => 'event_type'])->toArray();
 
-        $existingLinks = $this->Eventpackages
+        $existingLinks = $Eventpackages
             ->find()
             ->where(['package_id' => $packageId])
             ->all()
@@ -122,18 +122,16 @@ class EventpackagesController extends AppController
 
         if ($this->request->is(['post', 'put'])) {
             $submitted = $this->request->getData('events');
-
-            // Delete all current assignments for this package
-            $this->Eventpackages->deleteAll(['package_id' => $packageId]);
+            $Eventpackages->deleteAll(['package_id' => $packageId]);
 
             foreach ($submitted as $eventId => $eventData) {
                 if (!empty($eventData['assigned']) && is_numeric($eventId)) {
-                    $entity = $this->Eventpackages->newEntity([
-                        'event_id' => (int)$eventId,
-                        'package_id' => (int)$packageId,
-                        'price' => (float)($eventData['price'] ?? 0),
-                    ]);
-                    if (!$this->Eventpackages->save($entity)) {
+                    $entity = $Eventpackages->newEntity([]);
+                    $entity->event_id = (int)$eventId;
+                    $entity->package_id = (int)$packageId;
+                    $entity->price = (float)($eventData['price'] ?? 0);
+
+                    if (!$Eventpackages->save($entity)) {
                         $this->Flash->error("Failed to save event ID $eventId");
                     }
                 }
