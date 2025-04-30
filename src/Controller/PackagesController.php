@@ -174,6 +174,8 @@ class PackagesController extends AppController
         if ($this->request->is(['post', 'put'])) {
             $submitted = $this->request->getData('events');
 
+            debug($submitted);
+
             // Remove all existing links for this package
             $this->Packages->EventPackages->deleteAll(['package_id' => $id]);
 

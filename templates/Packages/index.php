@@ -54,11 +54,11 @@
                             <?= $this->Html->link('View', ['action' => 'view', $package->id], ['class' => 'btn btn-danger btn-sm', 'style' => 'font-weight: bold;']) ?>
                             <?= $this->Html->link('Edit', ['action' => 'edit', $package->id], ['class' => 'btn btn-success btn-sm', 'style' => 'font-weight: bold;']) ?>
 <!--                            <small>Debug ID: --><?php //= h($package->id) ?><!--</small>-->
-                            <?= $this->Html->link(
-                                'Manage Events',
-                                ['controller' => 'Packages', 'action' => 'manageEvents', $package->id],
-                                ['class' => 'btn btn-primary btn-sm']
-                            ) ?>
+<!--                            --><?php //= $this->Html->link(
+//                                'Manage Events',
+//                                ['controller' => 'Packages', 'action' => 'manageEvents', $package->id],
+//                                ['class' => 'btn btn-primary btn-sm']
+//                            ) ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
