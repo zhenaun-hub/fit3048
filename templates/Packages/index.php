@@ -1,57 +1,69 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\Package> $packages
- */
-?>
-<div class="packages index content">
-    <?= $this->Html->link(__('New Package'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Packages') ?></h3>
-    <div class="table-responsive">
-        <table>
-            <thead>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content Wrapper -->
+        <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <!-- Page Header -->
+            <div class="text-center my-4">
+                <h2 class="fw-bold">All Package</h2>
+            </div>
+
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-success" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
+            </div>
+
+            <div class="row mb-4">
+                <!-- Create New event Button -->
+                <div class="d-flex justify-content-end flex-wrap gap-2 mb-3">
+                    <?= $this->Html->link('Create New Package', ['action' => 'add'], [
+                        'class' => 'btn btn-warning',
+                        'style' => 'border: 2px solid black; font-weight: bold;'
+                    ]) ?>
+                </div>
+            </div>
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
                 <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('package_name') ?></th>
-                    <th><?= $this->Paginator->sort('image') ?></th>
-                    <th><?= $this->Paginator->sort('min_price') ?></th>
-                    <th><?= $this->Paginator->sort('extra_hour_price') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
+                    <th>Package Name</th>
+                    <th>Assigned Events</th>
+                    <th>Actions</th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
                 <?php foreach ($packages as $package): ?>
-                <tr>
-                    <td><?= $this->Number->format($package->id) ?></td>
-                    <td><?= h($package->package_name) ?></td>
-                    <td><?= h($package->image) ?></td>
-                    <td><?= $this->Number->format($package->min_price) ?></td>
-                    <td><?= $package->extra_hour_price === null ? '' : $this->Number->format($package->extra_hour_price) ?></td>
-                    <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $package->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $package->id]) ?>
-                        <?= $this->Form->postLink(
-                            __('Delete'),
-                            ['action' => 'delete', $package->id],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $package->id),
-                            ]
-                        ) ?>
-                    </td>
-                </tr>
+                    <tr>
+                        <td><?= h($package->package_name) ?></td>
+                        <td>
+                            <?php
+                            if (!empty($package->events)) {
+                                echo implode(', ', collection($package->events)->extract('event_type')->toArray());
+                            } else {
+                                echo '<span class="text-muted">No events assigned</span>';
+                            }
+                            ?>
+                        </td>
+                        <td class="d-flex flex-wrap gap-2">
+                            <?= $this->Html->link('View', ['action' => 'view', $package->id], ['class' => 'btn btn-danger btn-sm', 'style' => 'font-weight: bold;']) ?>
+                            <?= $this->Html->link('Edit', ['action' => 'edit', $package->id], ['class' => 'btn btn-success btn-sm', 'style' => 'font-weight: bold;']) ?>
+<!--                            <small>Debug ID: --><?php //= h($package->id) ?><!--</small>-->
+<!--                            --><?php //= $this->Html->link(
+//                                'Manage Events',
+//                                ['controller' => 'Packages', 'action' => 'manageEvents', $package->id],
+//                                ['class' => 'btn btn-primary btn-sm']
+//                            ) ?>
+                        </td>
+                    </tr>
                 <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
-    <div class="paginator">
-        <ul class="pagination">
-            <?= $this->Paginator->first('<< ' . __('first')) ?>
-            <?= $this->Paginator->prev('< ' . __('previous')) ?>
-            <?= $this->Paginator->numbers() ?>
-            <?= $this->Paginator->next(__('next') . ' >') ?>
-            <?= $this->Paginator->last(__('last') . ' >>') ?>
-        </ul>
-        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
+                </tbody>
+            </table>
+        </main>
     </div>
 </div>

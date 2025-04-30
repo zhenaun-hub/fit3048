@@ -103,6 +103,26 @@ $cakeDescription = 'Cockatoo Cocktail System';
                     ]) ?>
                 </li>
 
+                <li class="nav-item">
+                    <?= $this->Html->link('Event', [
+                        'controller' => 'Events',
+                        'action' => 'index'
+                    ], [
+                        'class' => 'nav-link',
+                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                    ]) ?>
+                </li>
+
+                <li class="nav-item">
+                    <?= $this->Html->link('Package', [
+                        'controller' => 'Packages',
+                        'action' => 'index'
+                    ], [
+                        'class' => 'nav-link',
+                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                    ]) ?>
+                </li>
+
                 <?php
                 $loggedInUser = $this->request->getAttribute('identity');
                 $role = $loggedInUser ? $loggedInUser->role : null;
@@ -110,7 +130,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
                 <?php if ($role === 'super'): ?>
                     <li class="nav-item">
-                        <?= $this->Html->link('User Management', [
+                        <?= $this->Html->link('User', [
                             'controller' => 'Users',
                             'action' => 'index'
                         ], [
@@ -123,7 +143,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 <!-- Logout Button (Aligned Right) -->
                 <li class="nav-item">
                     <?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], [
-                        'class' => 'nav-link', 'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
+                        'class' => 'nav-link text-danger', 'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px;'
                     ]) ?>
                 </li>
 
@@ -218,6 +238,16 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 <!-- Cocktail Management -->
                 <li class="nav-item">
                     <?= $this->Html->link('Cocktail Management', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
+
+                <!-- Event Management -->
+                <li class="nav-item">
+                    <?= $this->Html->link('Event Management', ['controller' => 'Events', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                </li>
+
+                <!-- Package Management -->
+                <li class="nav-item">
+                    <?= $this->Html->link('Package Management', ['controller' => 'Packages', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
                 </li>
 
                 <?php

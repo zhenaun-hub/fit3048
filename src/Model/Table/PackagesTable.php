@@ -50,6 +50,16 @@ class PackagesTable extends Table
         $this->hasMany('Quotes', [
             'foreignKey' => 'package_id',
         ]);
+
+        $this->belongsToMany('Events', [
+            'joinTable' => 'eventpackages',
+            'foreignKey' => 'package_id',
+            'targetForeignKey' => 'event_id'
+        ]);
+
+        $this->hasMany('EventPackages', [
+            'foreignKey' => 'package_id'
+        ]);
     }
 
     /**

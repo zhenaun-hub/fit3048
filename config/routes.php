@@ -95,6 +95,18 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/events',
             ['controller' => 'Events', 'action' => 'index']);
 
+        $builder->connect('/packages',
+            ['controller' => 'Packages', 'action' => 'index']);
+
+        $builder->connect(
+            '/packages/manage-events/{id}',
+            ['controller' => 'Packages', 'action' => 'manageEvents'],
+            ['pass' => ['id'], 'id' => '\d+']
+        );
+
+
+
+
         $builder->connect('/forgot-password', ['controller' => 'Users', 'action' => 'forgotPassword']);
         $builder->connect('/reset-password/*', ['controller' => 'Users', 'action' => 'resetPassword']);
 

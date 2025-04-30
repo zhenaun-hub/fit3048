@@ -4,33 +4,86 @@
  * @var \App\Model\Entity\Package $package
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $package->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $package->id), 'class' => 'side-nav-item']
+
+<div class="container mt-5">
+    <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h2 class="mb-4">Edit Package: <?= h($package->package_name) ?></h2>
+
+        <?= $this->Form->create($package, ['type' => 'file']) ?>
+
+        <!-- Package Name -->
+        <div class="mb-3">
+            <?= $this->Form->label('package_name', 'Package Name', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->text('package_name', [
+                'class' => 'form-control',
+                'required' => true
+            ]) ?>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <?= $this->Form->label('description', 'Description', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->textarea('description', [
+                'class' => 'form-control',
+                'rows' => 4
+            ]) ?>
+        </div>
+
+        <!-- Minimum Price -->
+        <div class="mb-3">
+            <?= $this->Form->label('min_price', 'Minimum Price ($)', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->control('min_price', [
+                'label' => false,
+                'type' => 'number',
+                'step' => '0.01',
+                'class' => 'form-control',
+                'min' => '0'
+            ]) ?>
+        </div>
+
+        <!-- Extra Hour Price -->
+        <div class="mb-3">
+            <?= $this->Form->label('extra_hour_price', 'Extra Hour Price ($)', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->control('extra_hour_price', [
+                'label' => false,
+                'type' => 'number',
+                'step' => '0.01',
+                'class' => 'form-control',
+                'min' => '0'
+            ]) ?>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-3">
+            <?= $this->Form->label('image', 'Package Image', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->file('image', ['class' => 'form-control']) ?>
+
+            <?php if (!empty($package->image)): ?>
+                <div class="mt-2">
+                    <p>Current Image:</p>
+                    <?= $this->Html->image('packages/' . h($package->image), [
+                        'alt' => h($package->package_name),
+                        'class' => 'img-thumbnail',
+                        'style' => 'max-width: 200px; height: auto;'
+                    ]) ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-column flex-md-row gap-2 mt-4">
+            <?= $this->Form->button('Update Package', [
+                'class' => 'btn btn-primary',
+                'onclick' => 'this.disabled=true; this.form.submit();'
+            ]) ?>
+
+            <?= $this->Html->link(
+                '<i class="bi bi-arrow-left"></i> Back to Package List',
+                ['action' => 'index'],
+                ['class' => 'btn btn-secondary', 'escape' => false]
             ) ?>
-            <?= $this->Html->link(__('List Packages'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
-    </aside>
-    <div class="column column-80">
-        <div class="packages form content">
-            <?= $this->Form->create($package) ?>
-            <fieldset>
-                <legend><?= __('Edit Package') ?></legend>
-                <?php
-                    echo $this->Form->control('package_name');
-                    echo $this->Form->control('image');
-                    echo $this->Form->control('description');
-                    echo $this->Form->control('min_price');
-                    echo $this->Form->control('extra_hour_price');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
-        </div>
-    </div>
+
+        <?= $this->Form->end() ?>
+    </main>
 </div>
