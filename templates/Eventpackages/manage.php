@@ -1,36 +1,11 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\Package $package
- * @var array $allEvents
- * @var array $existingLinks
- */
-?>
-
 <div class="container-fluid">
     <div class="row">
-        <!-- Main Content Wrapper -->
         <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-
-            <!-- Page Header -->
             <div class="text-center my-4">
-                <h2 class="fw-bold">Manage Events for: <?= h($package->package_name) ?></h2>
+                <h2 class="fw-bold">Manage Events for Package: <?= h($package->package_name) ?></h2>
             </div>
 
-            <!-- Flash Message -->
-            <div class="container">
-                <?php $flashMessage = $this->Flash->render(); ?>
-                <?php if (!empty($flashMessage)): ?>
-                    <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
-                        <?= $flashMessage ?>
-                    </div>
-                <?php endif; ?>
-
-                <?= $this->fetch('content') ?>
-            </div>
-
-            <!-- Form -->
-            <?= $this->Form->create($package) ?>
+            <?= $this->Form->create() ?>
 
             <table class="table table-bordered table-striped mt-3">
                 <thead class="table-dark">
@@ -41,7 +16,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <?php foreach ($allEvents as $eventId => $eventName): ?>
+                <?php foreach ($events as $eventId => $eventName): ?>
                     <tr>
                         <td><?= h($eventName) ?></td>
                         <td class="text-center">
@@ -67,21 +42,13 @@
                 </tbody>
             </table>
 
-            <!-- Buttons -->
-            <div class="d-flex flex-column flex-md-row gap-2 mt-4">
-                <?= $this->Form->button('Save Changes', [
-                    'class' => 'btn btn-success',
-                    'onclick' => 'this.disabled=true; this.form.submit();'
-                ]) ?>
-
-                <?= $this->Html->link(
-                    '<i class="bi bi-arrow-left"></i> Back to Package List',
-                    ['action' => 'index'],
-                    ['class' => 'btn btn-secondary', 'escape' => false]
-                ) ?>
+            <div class="d-flex gap-2 mt-4">
+                <?= $this->Form->button('Save Changes', ['class' => 'btn btn-success']) ?>
+                <?= $this->Html->link('Back to Package List', ['controller' => 'Packages', 'action' => 'index'], ['class' => 'btn btn-secondary']) ?>
             </div>
 
             <?= $this->Form->end() ?>
         </main>
     </div>
 </div>
+

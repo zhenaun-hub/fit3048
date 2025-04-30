@@ -99,10 +99,11 @@ return function (RouteBuilder $routes): void {
             ['controller' => 'Packages', 'action' => 'index']);
 
         $builder->connect(
-            '/packages/manage-events/{id}',
-            ['controller' => 'Packages', 'action' => 'manageEvents'],
-            ['pass' => ['id'], 'id' => '\d+']
+            '/eventpackages/manage/{packageId}',
+            ['controller' => 'Eventpackages', 'action' => 'manage'],
+            ['pass' => ['packageId'], 'packageId' => '\d+']
         );
+
 
 
 

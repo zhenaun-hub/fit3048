@@ -53,12 +53,11 @@
                         <td class="d-flex flex-wrap gap-2">
                             <?= $this->Html->link('View', ['action' => 'view', $package->id], ['class' => 'btn btn-danger btn-sm', 'style' => 'font-weight: bold;']) ?>
                             <?= $this->Html->link('Edit', ['action' => 'edit', $package->id], ['class' => 'btn btn-success btn-sm', 'style' => 'font-weight: bold;']) ?>
-<!--                            <small>Debug ID: --><?php //= h($package->id) ?><!--</small>-->
-<!--                            --><?php //= $this->Html->link(
-//                                'Manage Events',
-//                                ['controller' => 'Packages', 'action' => 'manageEvents', $package->id],
-//                                ['class' => 'btn btn-primary btn-sm']
-//                            ) ?>
+                            <?= $this->Html->link(
+                                'Manage Events',
+                                ['controller' => 'Eventpackages', 'action' => 'manage', $package->id],
+                                ['class' => 'btn btn-primary btn-sm', 'style' => 'font-weight: bold;']
+                            ) ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
