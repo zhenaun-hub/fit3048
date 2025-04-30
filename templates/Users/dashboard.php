@@ -81,7 +81,7 @@
                                 </p>
 
                                 <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Package Management >',
-                                    ['controller' => 'Package', 'action' => 'index'],
+                                    ['controller' => 'Packages', 'action' => 'index'],
                                     ['class' => 'dashboard-button', 'escape' => false]) ?>
                             </div>
                         </div>
