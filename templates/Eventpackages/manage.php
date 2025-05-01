@@ -13,6 +13,7 @@
                     <th>Event</th>
                     <th class="text-center">Assign</th>
                     <th>Price per person ($)</th>
+                    <th>Extra hour price per person ($)</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -35,6 +36,16 @@
                                 'min' => '0',
                                 'class' => 'form-control',
                                 'value' => $existingLinks[$eventId]->price ?? ''
+                            ]) ?>
+                        </td>
+                        <td>
+                            <?= $this->Form->control("events.$eventId.extra_price", [
+                                'type' => 'number',
+                                'label' => false,
+                                'step' => '0.01',
+                                'min' => '0',
+                                'class' => 'form-control',
+                                'value' => $existingLinks[$eventId]->extra_price ?? ''
                             ]) ?>
                         </td>
                     </tr>

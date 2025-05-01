@@ -67,6 +67,10 @@ class EventpackagesTable extends Table
             ->requirePresence('price', 'create')
             ->notEmptyString('price');
 
+        $validator
+            ->decimal('extra_price')
+            ->allowEmptyString('extra_price');
+
         return $validator;
     }
 

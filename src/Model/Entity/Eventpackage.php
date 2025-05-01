@@ -28,6 +28,7 @@ class Eventpackage extends Entity
      */
     protected array $_accessible = [
         'price' => true,
+        'extra_price' => true,
         'event' => true,
         'package' => true,
     ];

@@ -130,6 +130,7 @@ class EventpackagesController extends AppController
                     $entity->event_id = (int)$eventId;
                     $entity->package_id = (int)$packageId;
                     $entity->price = (float)($eventData['price'] ?? 0);
+                    $entity->extra_price = (float)($eventData['extra_price'] ?? 0);
 
                     if (!$Eventpackages->save($entity)) {
                         $this->Flash->error("Failed to save event ID $eventId");

@@ -61,3 +61,4 @@ CREATE TABLE `quotes` (
                           FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+ALTER TABLE eventpackages ADD COLUMN extra_price DECIMAL(10,2) DEFAULT 0;
