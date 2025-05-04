@@ -45,7 +45,7 @@ span.round-tab {
     border: 2px solid #e0e0e0;
     z-index: 2;
     position: absolute;
-    left: 0;
+    left: -7px;
     text-align: center;
     font-size: 18px;
 }
@@ -128,12 +128,32 @@ span.round-tab:hover {
     background-color: rgba(255, 255, 255, 0.95);
     border-radius: 15px;
     padding: 30px;
-    max-width: 1100px;
+    max-width: 1300px;
     width: 100%;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
 }
 
+.card {
+    border-radius: .5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+/* Only apply hover effect to event cards */
+.card.hoverable:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
 
+/* Prevent main quote-card from animating */
+.quote-card:hover {
+    transform: none !important;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2); /* keep consistent */
+}
+.card-img-top {
+    height: 150px;
+    object-fit: cover;
+}
 
 
 

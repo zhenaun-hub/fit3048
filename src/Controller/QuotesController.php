@@ -114,14 +114,36 @@ class QuotesController extends AppController
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
 
-            // add validation here or use a Form class
-
-            // Store in session
+            // Store customer info in session
             $this->getRequest()->getSession()->write('Quote.customer', $data);
 
+            // ✅ Redirect to step2
             return $this->redirect(['action' => 'step2']);
         }
     }
+
+
+    public function step2()
+    {
+        $this->viewBuilder()->setLayout('public');
+
+        // Load all events with images and event_type
+        $events = $this->fetchTable('Events')->find('all')->all();
+
+        // Handle event selection submission
+        if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+
+            // Store selected event ID in session
+            $this->getRequest()->getSession()->write('Quote.event_id', $data['event_id']);
+
+            return $this->redirect(['action' => 'step3']);
+        }
+
+        $this->set(compact('events'));
+    }
+
+
 
 
     public function beforeFilter(\Cake\Event\EventInterface $event)

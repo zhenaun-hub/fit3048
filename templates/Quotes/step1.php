@@ -1,6 +1,6 @@
 <div class="quote-background">
-    <div class="container d-flex justify-content-center align-items-center min-vh-100">
-        <div class="card quote-card p-4 w-100" style="max-width: 900px;">
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="card quote-card p-4 w-100">
         <section>
             <div class="wizard">
                 <div class="wizard-inner">
