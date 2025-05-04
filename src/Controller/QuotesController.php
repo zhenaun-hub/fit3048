@@ -107,6 +107,10 @@ class QuotesController extends AppController
 
     public function step1()
     {
+        // tells CakePHP to use the templates/layout/public.php file as the page layout
+        // instead of the default templates/layout/default.php.
+        $this->viewBuilder()->setLayout('public');
+
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
 
