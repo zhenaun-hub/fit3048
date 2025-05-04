@@ -112,6 +112,11 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/reset-password/*', ['controller' => 'Users', 'action' => 'resetPassword']);
 
 
+        $builder->connect(
+            '/request-quote',
+            ['controller' => 'Quotes', 'action' => 'step1']
+        );
+
 
         /*
          * Connect catchall routes for all controllers.

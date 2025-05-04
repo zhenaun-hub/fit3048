@@ -104,4 +104,29 @@ class QuotesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    public function step1()
+    {
+        if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+
+            // add validation here or use a Form class
+
+            // Store in session
+            $this->getRequest()->getSession()->write('Quote.customer', $data);
+
+            return $this->redirect(['action' => 'step2']);
+        }
+    }
+
+
+    public function beforeFilter(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeFilter($event);
+
+        // Allow unauthenticated access to the quote steps
+        $this->Authentication->addUnauthenticatedActions(['step1', 'step2', 'step3', 'step4', 'step5']);
+    }
+
+
 }
