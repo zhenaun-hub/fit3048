@@ -51,14 +51,15 @@
                                 'label' => 'Duration (hours)', 'type' => 'number',
                                 'step' => '0.5', 'min' => 0.5, 'class' => 'form-control']) ?>
 
+                            <br>
                             <div class="mt-3">
                                 <?= $this->Form->button('Continue', ['class' => 'btn btn-primary']) ?>
-                                <?= $this->Html->link('Back', ['action' => 'step2'], ['class' => 'btn btn-secondary']) ?>
+
                             </div>
                             <?= $this->Form->end() ?>
 
-                            <div class="mt-4 text-end">
-                                <?= $this->Html->link('Back', ['action' => 'step1'], ['class' => 'btn btn-secondary']) ?>
+                            <div class="mt-4">
+                                <?= $this->Html->link('Back', ['action' => 'step2'], ['class' => 'btn btn-secondary fw-semibold']) ?>
                             </div>
                         </div>
                     </div>

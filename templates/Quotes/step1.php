@@ -46,7 +46,7 @@
 
                 <div class="tab-content">
                     <div class="tab-pane active" role="tabpanel" id="step1">
-                        <h3>Enter Your Details</h3>
+                        <h3 class="text-center">Enter Your Details</h3>
                         <br>
 
                         <?= $this->Form->create($customer) ?>
@@ -62,7 +62,8 @@
                         <div class="form-group">
                             <?= $this->Form->control('customer_contact_number', ['label' => 'Phone (optional)', 'class' => 'form-control']) ?>
                         </div>
-                        <?= $this->Form->button('Continue', ['class' => 'btn btn-primary']) ?>
+                        <br>
+                        <?= $this->Form->button('Continue', ['class' => 'btn btn-primary fw-semibold']) ?>
                         <?= $this->Form->end() ?>
                     </div>
                 </div>
