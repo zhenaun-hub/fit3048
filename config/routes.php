@@ -63,7 +63,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/pages/*', 'Pages::display');
 
         // User authentication routes
-        $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
+        $builder->connect('/login', ['controller' => 'Users', 'action' => 'login']);
         $builder->connect('/dashboard', ['controller' => 'Users', 'action' => 'dashboard']);
         $builder->connect('/logout', ['controller' => 'Users', 'action' => 'logout']);
         $builder->connect('/categories', ['controller' => 'Categories', 'action' => 'index']);
@@ -113,10 +113,19 @@ return function (RouteBuilder $routes): void {
 
 
         $builder->connect(
+            '/',
+            ['controller' => 'Quotes', 'action' => 'step1']
+        );
+        $builder->connect(
             '/request-quote',
             ['controller' => 'Quotes', 'action' => 'step1']
         );
-        $builder->connect('/quote/step3', ['controller' => 'Quotes', 'action' => 'step3']);
+        $builder->connect(
+            '/request-quote/step1',
+            ['controller' => 'Quotes', 'action' => 'step1']
+        );
+        $builder->connect('/request-quote/step2', ['controller' => 'Quotes', 'action' => 'step2']);
+        $builder->connect('/request-quote/step3', ['controller' => 'Quotes', 'action' => 'step3']);
 
 
         /*

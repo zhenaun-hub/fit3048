@@ -36,24 +36,39 @@
 
                     <div class="tab-content">
                         <div class="tab-pane active" id="step3" role="tabpanel">
-                            <h3>Select Your Event</h3>
-                            <h3>Event Details</h3><br>
+                            <h3 class="text-center">Enter your Preferences and Event Details</h3>
 
                             <?= $this->Form->create() ?>
-                            <?= $this->Form->control('date_of_event', [
-                                'label' => 'Event Date', 'type' => 'date', 'class' => 'form-control']) ?>
-                            <?= $this->Form->control('event_suburb', [
-                                'label' => 'Suburb', 'class' => 'form-control']) ?>
-                            <?= $this->Form->control('number_of_guest', [
-                                'label' => 'Number of Guests', 'type' => 'number',
-                                'min' => 1, 'class' => 'form-control']) ?>
-                            <?= $this->Form->control('duration', [
-                                'label' => 'Duration (hours)', 'type' => 'number',
-                                'step' => '0.5', 'min' => 0.5, 'class' => 'form-control']) ?>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <?= $this->Form->control('date_of_event', [
+                                        'label' => ['text' => 'Event Date', 'class' => 'form-label fw-bold'],
+                                        'type' => 'date',
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <?= $this->Form->control('event_suburb', [
+                                        'label' => ['text' => 'Suburb', 'class' => 'form-label fw-bold'],
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                            </div>
+                            <!-- Number of Guests Range Slider -->
+                            <div class="mb-4">
+                                <label for="guestRange" class="form-label fw-bold">Number of Guests: <span id="guestValue">50</span></label>
+                                <input type="range" min="1" max="200" value="50" class="slider" name="number_of_guest" id="guestRange">
+                            </div>
+
+                            <!-- Duration Range Slider -->
+                            <div class="mb-4">
+                                <label for="durationRange" class="form-label fw-bold">Duration (Hours): <span id="durationValue">2</span></label>
+                                <input type="range" min="2" max="12" value="2" class="slider" name="duration" id="durationRange" step="0.5">
+                            </div>
 
                             <br>
                             <div class="mt-3">
-                                <?= $this->Form->button('Continue', ['class' => 'btn btn-primary']) ?>
+                                <?= $this->Form->button('Continue', ['class' => 'btn btn-primary fw-semibold']) ?>
 
                             </div>
                             <?= $this->Form->end() ?>
@@ -68,3 +83,21 @@
         </div>
     </div>
 </div>
+
+
+<script>
+    const guestSlider = document.getElementById("guestRange");
+    const guestOutput = document.getElementById("guestValue");
+    guestOutput.innerText = guestSlider.value;
+    guestSlider.oninput = function () {
+        guestOutput.innerText = this.value;
+    }
+
+    const durationSlider = document.getElementById("durationRange");
+    const durationOutput = document.getElementById("durationValue");
+    durationOutput.innerText = durationSlider.value;
+    durationSlider.oninput = function () {
+        durationOutput.innerText = this.value;
+    }
+</script>
+
