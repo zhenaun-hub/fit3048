@@ -49,8 +49,10 @@
                                                 <h5 class="card-title text-center"><?= h($event->event_type) ?></h5>
                                             </div>
                                             <div class="card-footer text-center">
-                                                <?= $this->Html->link('Select', ['action' => 'step3', $event->id], ['class' => 'btn btn-primary btn-sm']) ?>
-                                            </div>
+                                                <?= $this->Form->create(null, ['url' => ['action' => 'step2']]) ?>
+                                                <?= $this->Form->hidden('event_id', ['value' => $event->id]) ?>
+                                                <?= $this->Form->button('Select', ['class' => 'btn btn-primary btn-sm']) ?>
+                                                <?= $this->Form->end() ?>                                            </div>
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
