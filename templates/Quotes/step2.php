@@ -41,7 +41,10 @@
                                 <?php foreach ($events as $event): ?>
                                     <div class="col-sm-6 col-md-4 col-lg-3 mt-4">
                                         <div class="card hoverable h-100">
-                                            <img class="card-img-top" src="<?= $this->Url->image('events/' . h($event->image)) ?>" alt="<?= h($event->event_type) ?>">
+                                            <?php
+                                            $imageFile = $event->image ? 'events/' . h($event->image) : 'no-image.png';
+                                            ?>
+                                            <img class="card-img-top" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($event->event_type) ?>">
                                             <div class="card-block p-3">
                                                 <h5 class="card-title text-center"><?= h($event->event_type) ?></h5>
                                             </div>

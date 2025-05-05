@@ -57,7 +57,7 @@
                             <?= $this->Form->control('customer_last_name', ['label' => 'Last Name', 'class' => 'form-control']) ?>
                         </div>
                         <div class="form-group">
-                            <?= $this->Form->control('customer_email', ['label' => 'Email (optional)', 'class' => 'form-control']) ?>
+                            <?= $this->Form->control('customer_email', ['label' => 'Email', 'class' => 'form-control']) ?>
                         </div>
                         <div class="form-group">
                             <?= $this->Form->control('customer_contact_number', ['label' => 'Phone (optional)', 'class' => 'form-control']) ?>
