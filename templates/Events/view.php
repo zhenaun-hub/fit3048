@@ -25,7 +25,7 @@
                 <td><?= h($event->description) ?></td>
             </tr>
             <tr>
-                <th>Typical Duration</th>
+                <th>Minimum Duration</th>
                 <td><?= $event->time_duration !== null ? number_format($event->time_duration, 2) : 'N/A' ?> hours</td>
             </tr>
             </tbody>

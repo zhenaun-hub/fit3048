@@ -23,9 +23,9 @@
             ]) ?>
         </div>
 
-        <!-- Time Duration -->
+        <!-- Minimum Duration -->
         <div class="mb-3">
-            <?= $this->Form->label('time_duration', 'Time Duration (hours)', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->label('time_duration', 'Minimum Duration (hours)', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->control('time_duration', [
                 'label' => false,
                 'type' => 'number',

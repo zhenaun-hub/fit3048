@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use App\Controller\AppController;
 
 /**
  * Eventpackages Controller
@@ -102,4 +103,47 @@ class EventpackagesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    public function manage($packageId)
+    {
+        $Packages = $this->fetchTable('Packages');
+        $Events = $this->fetchTable('Events');
+        $Eventpackages = $this->fetchTable('Eventpackages');
+
+        $package = $Packages->get($packageId);
+        $events = $Events->find('list', ['keyField' => 'id', 'valueField' => 'event_type'])->toArray();
+
+        $existingLinks = $Eventpackages
+            ->find()
+            ->where(['package_id' => $packageId])
+            ->all()
+            ->combine('event_id', fn($row) => $row)
+            ->toArray();
+
+        if ($this->request->is(['post', 'put'])) {
+            $submitted = $this->request->getData('events');
+            $Eventpackages->deleteAll(['package_id' => $packageId]);
+
+            foreach ($submitted as $eventId => $eventData) {
+                if (!empty($eventData['assigned']) && is_numeric($eventId)) {
+                    $entity = $Eventpackages->newEntity([]);
+                    $entity->event_id = (int)$eventId;
+                    $entity->package_id = (int)$packageId;
+                    $entity->price = (float)($eventData['price'] ?? 0);
+                    $entity->extra_price = (float)($eventData['extra_price'] ?? 0);
+
+                    if (!$Eventpackages->save($entity)) {
+                        $this->Flash->error("Failed to save event ID $eventId");
+                    }
+                }
+            }
+
+            $this->Flash->success('Event assignments updated.');
+            return $this->redirect(['controller' => 'Packages', 'action' => 'index']);
+        }
+
+        $this->set(compact('package', 'events', 'existingLinks'));
+    }
+
+
 }

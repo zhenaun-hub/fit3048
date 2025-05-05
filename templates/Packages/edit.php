@@ -85,5 +85,19 @@
         </div>
 
         <?= $this->Form->end() ?>
+
+        <!-- Delete Button -->
+        <div class="mt-3">
+            <?= $this->Form->postLink(
+                'Delete Package',
+                ['action' => 'delete', $package->id],
+                [
+                    'class' => 'btn btn-danger',
+                    'confirm' => 'Are you sure you want to delete this package? This action cannot be undone.'
+                ]
+            ) ?>
+        </div>
+
+        
     </main>
 </div>

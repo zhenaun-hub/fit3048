@@ -104,4 +104,55 @@ class QuotesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    public function step1()
+    {
+        // tells CakePHP to use the templates/layout/public.php file as the page layout
+        // instead of the default templates/layout/default.php.
+        $this->viewBuilder()->setLayout('public');
+
+        if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+
+            // Store customer info in session
+            $this->getRequest()->getSession()->write('Quote.customer', $data);
+
+            // ✅ Redirect to step2
+            return $this->redirect(['action' => 'step2']);
+        }
+    }
+
+
+    public function step2()
+    {
+        $this->viewBuilder()->setLayout('public');
+
+        // Load all events with images and event_type
+        $events = $this->fetchTable('Events')->find('all')->all();
+
+        // Handle event selection submission
+        if ($this->request->is(['post', 'put'])) {
+            $data = $this->request->getData();
+
+            // Store selected event ID in session
+            $this->getRequest()->getSession()->write('Quote.event_id', $data['event_id']);
+
+            return $this->redirect(['action' => 'step3']);
+        }
+
+        $this->set(compact('events'));
+    }
+
+
+
+
+    public function beforeFilter(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeFilter($event);
+
+        // Allow unauthenticated access to the quote steps
+        $this->Authentication->addUnauthenticatedActions(['step1', 'step2', 'step3', 'step4', 'step5']);
+    }
+
+
 }
