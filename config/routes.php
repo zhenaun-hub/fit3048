@@ -116,6 +116,7 @@ return function (RouteBuilder $routes): void {
             '/request-quote',
             ['controller' => 'Quotes', 'action' => 'step1']
         );
+        $builder->connect('/quote/step3', ['controller' => 'Quotes', 'action' => 'step3']);
 
 
         /*

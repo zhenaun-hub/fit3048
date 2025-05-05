@@ -127,20 +127,72 @@ class QuotesController extends AppController
     {
         $this->viewBuilder()->setLayout('public');
 
-        // Load all events with images and event_type
-        $events = $this->fetchTable('Events')->find('all')->all();
+        // ① fetch events for card grid
+        $events = $this->fetchTable('Events')
+            ->find('all')
+            ->select(['id', 'event_type', 'image'])
+            ->all();
 
-        // Handle event selection submission
+        // ② handle the small POST form anchored to each card
         if ($this->request->is(['post', 'put'])) {
-            $data = $this->request->getData();
+            $eventId = (int)$this->request->getData('event_id');
 
-            // Store selected event ID in session
-            $this->getRequest()->getSession()->write('Quote.event_id', $data['event_id']);
+            // safety‑check: ensure the ID exists in the DB
+            if (!$this->fetchTable('Events')->exists(['id' => $eventId])) {
+                $this->Flash->error('Please select a valid event type.');
+                return $this->redirect($this->request->getRequestTarget());
+            }
+
+            $this->getRequest()
+                ->getSession()
+                ->write('Quote.event_id', $eventId);
 
             return $this->redirect(['action' => 'step3']);
         }
 
         $this->set(compact('events'));
+    }
+
+
+    public function step3()
+    {
+        $this->viewBuilder()->setLayout('public');
+        $session = $this->getRequest()->getSession();
+
+        // guard: user must have completed step2
+        if (!$session->check('Quote.event_id')) {
+            return $this->redirect(['action' => 'step2']);
+        }
+
+        if ($this->request->is(['post', 'put'])) {
+            // basic server‑side validation
+            $data = $this->request->getData();
+            $errors = [];
+
+            if (empty($data['date_of_event'])) {
+                $errors[] = 'Please choose a date for the event.';
+            }
+            if (empty($data['event_suburb'])) {
+                $errors[] = 'Suburb is required.';
+            }
+            if (empty($data['number_of_guest']) || $data['number_of_guest'] < 1) {
+                $errors[] = 'Guests must be at least 1.';
+            }
+            if (empty($data['duration']) || $data['duration'] <= 0) {
+                $errors[] = 'Duration must be positive.';
+            }
+
+            if ($errors) {
+                foreach ($errors as $msg) {
+                    $this->Flash->error($msg);
+                }
+            } else {
+                $session->write('Quote.eventDetails', $data);
+                return $this->redirect(['action' => 'confirm']);
+            }
+        }
+
+        // no variables needed in the template, but keep method symmetrical
     }
 
 
