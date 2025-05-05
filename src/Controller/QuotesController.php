@@ -161,7 +161,11 @@ class QuotesController extends AppController
 
         // guard: user must have completed step2
         if (!$session->check('Quote.event_id')) {
-            return $this->redirect(['action' => 'step2']);
+            if ($eventId) {
+                $session->write('Quote.event_id', $eventId);
+            } else {
+                return $this->redirect(['action' => 'step2']);
+            }
         }
 
         if ($this->request->is(['post', 'put'])) {
@@ -188,16 +192,58 @@ class QuotesController extends AppController
                 }
             } else {
                 $session->write('Quote.eventDetails', $data);
-                return $this->redirect(['action' => 'confirm']);
             }
+            // ① Compile payload for HubSpot
+            $payload = [
+                'customer'     => $session->read('Quote.customer'),
+                'event'        => [
+                    'id'   => $session->read('Quote.event_id'),
+                    'type' => $this->fetchTable('Events')
+                        ->get($session->read('Quote.event_id'))
+                        ->event_type,
+                ],
+                'eventDetails' => $data,
+            ];
+            // Send to HubSpot (synchronously here; queue for prod)
+            $hubspot = new HubSpotService();
+            if (!$hubspot->sendDraftQuote($payload)) {
+                $this->Flash->error(
+                    'We could not sync your request to our booking system. '
+                    . 'Please try again, or contact us directly.'
+                );
+                return $this->redirect(['action' => 'step3']);
+            }
+
+            // ③ Redirect to STEP4  – package selection
+            return $this->redirect(['action' => 'step4']);
+
         }
 
         // no variables needed in the template, but keep method symmetrical
     }
 
+    public function step4()
+    {
+        $this->viewBuilder()->setLayout('public');
+        $session = $this->getRequest()->getSession();
 
+        // Ensure step3 completed
+        if (!$session->check('Quote.eventDetails')) {
+            return $this->redirect(['action' => 'step3']);
+        }
 
+        // Pull packages relevant to the chosen event, or all
+        $packages = $this->fetchTable('Packages')->find('all')->all();
 
+        // Handle package selection
+        if ($this->request->is(['post', 'put'])) {
+            $packageId = (int)$this->request->getData('package_id');
+            $session->write('Quote.package_id', $packageId);
+            return $this->redirect(['action' => 'confirm']);
+        }
+
+        $this->set(compact('packages'));
+    }
     public function beforeFilter(\Cake\Event\EventInterface $event)
     {
         parent::beforeFilter($event);
