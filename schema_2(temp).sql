@@ -43,7 +43,6 @@ CREATE TABLE `eventpackages` (
                                  FOREIGN KEY (`package_id`) REFERENCES `packages`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-ALTER TABLE eventpackages ADD COLUMN image VARCHAR(255) DEFAULT NULL;
 
 -- Create QUOTES table
 CREATE TABLE `quotes` (
