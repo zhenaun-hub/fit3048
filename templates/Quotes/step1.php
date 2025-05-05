@@ -21,16 +21,16 @@
                             </a>
                         </li>
                         <li role="presentation" class="disabled">
-                            <a href="#" data-toggle="tab" title="Select Package">
+                            <a href="#" data-toggle="tab" title="Event preferences">
                                 <span class="round-tab">
-                                    <i class="glyphicon glyphicon-list-alt"></i>
+                                    <i class="glyphicon glyphicon-pencil"></i>
                                 </span>
                             </a>
                         </li>
                         <li role="presentation" class="disabled">
-                            <a href="#" data-toggle="tab" title="Event preferences">
+                            <a href="#" data-toggle="tab" title="Select Package">
                                 <span class="round-tab">
-                                    <i class="glyphicon glyphicon-pencil"></i>
+                                    <i class="glyphicon glyphicon-list-alt"></i>
                                 </span>
                             </a>
                         </li>

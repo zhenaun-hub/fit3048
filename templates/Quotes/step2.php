@@ -17,13 +17,13 @@
                                 </a>
                             </li>
                             <li class="disabled">
-                                <a href="#" title="Select Package">
-                                    <span class="round-tab"><i class="glyphicon glyphicon-list-alt"></i></span>
+                                <a href="#" title="Event preferences">
+                                    <span class="round-tab"><i class="glyphicon glyphicon-pencil"></i></span>
                                 </a>
                             </li>
                             <li class="disabled">
-                                <a href="#" title="Event preferences">
-                                    <span class="round-tab"><i class="glyphicon glyphicon-pencil"></i></span>
+                                <a href="#" title="Select Package">
+                                    <span class="round-tab"><i class="glyphicon glyphicon-list-alt"></i></span>
                                 </a>
                             </li>
                             <li class="disabled">
