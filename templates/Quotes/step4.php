@@ -3,7 +3,7 @@
         <div class="card quote-card p-4 w-100">
             <section>
                 <div class="wizard">
-                    <div class="wizard-inner">
+                    <div class="wizard-inner mb-4">
                         <div class="connecting-line"></div>
                         <ul class="nav nav-tabs" role="tablist">
                             <li class="completed">
@@ -17,7 +17,7 @@
                                 </a>
                             </li>
                             <li class="completed">
-                                <a href="#" title="Event preferences">
+                                <a href="#" title="Event Preferences">
                                     <span class="round-tab"><i class="glyphicon glyphicon-pencil"></i></span>
                                 </a>
                             </li>
@@ -35,35 +35,47 @@
                     </div>
 
                     <div class="tab-content">
-                        <div class="tab-pane active" id="step4" role="tabpanel">
-                            <h3 class="text-center">Select a Package</h3>
+                        <div class="tab-pane active" role="tabpanel" id="step4">
+                            <h3 class="text-center fw-bold">Package Selection</h3>
+                            <p class="text-center">Find the Right Package for You</p>
 
-                            <div class="row mt-4">
-                                <?php foreach ($packages as $package): ?>
-                                    <div class="col-sm-6 col-md-4 col-lg-3 mt-4">
-                                        <?= $this->Form->create(null, ['url' => ['action' => 'step4']]) ?>
-                                        <?= $this->Form->hidden('package_id', ['value' => $package->id]) ?>
-
-                                        <button type="submit" class="card hoverable h-100 border-0 p-0 text-start w-100" style="background: none; box-shadow: none;">
-                                            <?php
-                                            $imageFile = $package->image ? 'packages/' . h($package->image) : 'no-image.png';
-                                            ?>
-                                            <img class="card-img-top" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($package->package_name) ?>">
-
-                                            <div class="card-body p-3">
-                                                <h5 class="card-title fw-bold"><?= h($package->package_name) ?></h5>
-                                                <p class="card-text small"><?= h($package->description) ?></p>
-                                                <p class="card-text fw-semibold text-primary">From $<?= number_format($package->min_price, 2) ?></p>
+                            <div class="row text-center">
+                                <?php foreach ($packageList as $ep): ?>
+                                    <?php
+                                    $formId = 'form_' . h($ep->id);
+                                    $imageFile = $ep->image ? 'eventpackages/' . h($ep->image) : 'no-image.png';
+                                    ?>
+                                    <?= $this->Form->create(null, ['url' => ['action' => 'step4'], 'id' => $formId]) ?>
+                                    <?= $this->Form->hidden('package_id', ['value' => $ep->package_id]) ?>
+                                    <div class="col-md-4 mt-4">
+                                        <div class="card h-100 hoverable clickable-card" data-form-id="<?= $formId ?>">
+                                            <img class="card-img-top" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($ep->package->package_name) ?>">
+                                            <div class="card-body">
+                                                <h4 class="card-title fs-3 fw-bold"><?= h($ep->package->package_name) ?></h4>
+                                                <p class="card-text small"><?= nl2br(h($ep->package->description)) ?></p>
+                                                <p class="fs-5 fw-bold">
+                                                    Starting from $<?= h($ep->price) ?> per person
+                                                </p>
+                                                <button type="submit" class="btn btn-outline-primary mt-2 fw-semibold">Select</button>
                                             </div>
-                                        </button>
-
-                                        <?= $this->Form->end() ?>
+                                        </div>
                                     </div>
+                                    <?= $this->Form->end() ?>
                                 <?php endforeach; ?>
                             </div>
 
-                            <div class="mt-4 text-end">
-                                <?= $this->Html->link('Back', ['action' => 'step3'], ['class' => 'btn btn-secondary fw-semibold']) ?>
+                            <div class="mt-5 p-3 bg-light rounded border">
+                                <p class="mb-0 fw-semibold">✨ NOTICE</p>
+                                <p class="mb-0 small">
+                                    Each package includes RSA-qualified bar staff, glassware hire, ice, bartending tools,
+                                    equipment, and ice tubs for chilling drinks
+                                    <br>We can customise our packages to feature your favorite drinks, ensuring a personalised
+                                    touch that makes your birthday celebration truly your own.
+                                </p>
+                            </div>
+
+                            <div class="mt-4">
+                                <?= $this->Html->link('Back', ['action' => 'step3'], ['class' => 'btn btn-secondary']) ?>
                             </div>
                         </div>
                     </div>
@@ -73,3 +85,11 @@
     </div>
 </div>
 
+<script>
+    document.querySelectorAll('.clickable-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const formId = card.getAttribute('data-form-id');
+            document.getElementById(formId).submit();
+        });
+    });
+</script>

@@ -188,11 +188,46 @@ class QuotesController extends AppController
                 }
             } else {
                 $session->write('Quote.eventDetails', $data);
-                return $this->redirect(['action' => 'confirm']);
+                return $this->redirect(['action' => 'step4']);
             }
         }
 
         // no variables needed in the template, but keep method symmetrical
+    }
+
+
+
+    public function step4()
+    {
+        $this->viewBuilder()->setLayout('public');
+        $session = $this->getRequest()->getSession();
+
+        // Guard clause
+        if (!$session->check('Quote.event_id')) {
+            return $this->redirect(['action' => 'step2']);
+        }
+
+        $eventId = $session->read('Quote.event_id');
+
+        // Fetch event packages linked to the selected event
+        $eventPackagesTable = $this->fetchTable('Eventpackages');
+        $packageList = $eventPackagesTable->find()
+            ->where(['event_id' => $eventId])
+            ->contain(['Packages'])
+            ->all();
+
+        $this->set(compact('packageList'));
+
+        if ($this->request->is(['post', 'put'])) {
+            $selectedPackageId = $this->request->getData('package_id');
+            if (!$selectedPackageId) {
+                $this->Flash->error('Please select a package.');
+                return;
+            }
+
+            $session->write('Quote.package_id', $selectedPackageId);
+            return $this->redirect(['action' => 'step5']);
+        }
     }
 
 
