@@ -21,16 +21,16 @@
                             </a>
                         </li>
                         <li role="presentation" class="disabled">
-                            <a href="#" data-toggle="tab" title="Select Package">
+                            <a href="#" data-toggle="tab" title="Event preferences">
                                 <span class="round-tab">
-                                    <i class="glyphicon glyphicon-list-alt"></i>
+                                    <i class="glyphicon glyphicon-pencil"></i>
                                 </span>
                             </a>
                         </li>
                         <li role="presentation" class="disabled">
-                            <a href="#" data-toggle="tab" title="Event preferences">
+                            <a href="#" data-toggle="tab" title="Select Package">
                                 <span class="round-tab">
-                                    <i class="glyphicon glyphicon-pencil"></i>
+                                    <i class="glyphicon glyphicon-list-alt"></i>
                                 </span>
                             </a>
                         </li>
@@ -46,7 +46,7 @@
 
                 <div class="tab-content">
                     <div class="tab-pane active" role="tabpanel" id="step1">
-                        <h3>Enter Your Details</h3>
+                        <h3 class="text-center">Enter Your Details</h3>
                         <br>
 
                         <?= $this->Form->create($customer) ?>
@@ -57,12 +57,13 @@
                             <?= $this->Form->control('customer_last_name', ['label' => 'Last Name', 'class' => 'form-control']) ?>
                         </div>
                         <div class="form-group">
-                            <?= $this->Form->control('customer_email', ['label' => 'Email (optional)', 'class' => 'form-control']) ?>
+                            <?= $this->Form->control('customer_email', ['label' => 'Email', 'class' => 'form-control']) ?>
                         </div>
                         <div class="form-group">
                             <?= $this->Form->control('customer_contact_number', ['label' => 'Phone (optional)', 'class' => 'form-control']) ?>
                         </div>
-                        <?= $this->Form->button('Continue', ['class' => 'btn btn-primary']) ?>
+                        <br>
+                        <?= $this->Form->button('Continue', ['class' => 'btn btn-primary fw-semibold']) ?>
                         <?= $this->Form->end() ?>
                     </div>
                 </div>

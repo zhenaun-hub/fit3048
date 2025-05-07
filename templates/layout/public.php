@@ -39,6 +39,9 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+
     <?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css') ?>
     <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
 
@@ -58,7 +61,14 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
 <main class="main">
     <div class="container">
-        <?= $this->Flash->render() ?>
+        <!-- Centered Flash Message -->
+        <?php $flashMessage = $this->Flash->render(); ?>
+        <?php if (!empty($flashMessage)): ?>
+            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                <?= $flashMessage ?>
+            </div>
+        <?php endif; ?>
+
         <?= $this->fetch('content') ?>
     </div>
 </main>
@@ -100,7 +110,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <!-- Bootstrap JS (Must be loaded after content) -->
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
 
-<?php //= $this->Html->script('sidebar') ?>
+<?= $this->Html->script('timeoutMsg') ?>
 
 </body>
 </html>

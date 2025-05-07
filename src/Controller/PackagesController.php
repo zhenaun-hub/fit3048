@@ -36,7 +36,7 @@ class PackagesController extends AppController
     public function view($id = null)
     {
         $package = $this->Packages->get($id, [
-            'contain' => ['Events']
+            'contain' => ['Eventpackages' => ['Events']]
         ]);
 
         $this->set(compact('package'));
@@ -55,25 +55,24 @@ class PackagesController extends AppController
             $data = $this->request->getData();
 
             // Handle image upload
-            /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
-            $uploadedFile = $data['image'] ?? null;
-            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
-                $originalName = $uploadedFile->getClientFilename();
-                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
-                $filename = uniqid('package_') . '.' . $ext;
-
-                $dir = WWW_ROOT . 'img' . DS . 'packages';
-                if (!file_exists($dir)) {
-                    mkdir($dir, 0775, true);
-                }
-
-                $targetPath = $dir . DS . $filename;
-                $uploadedFile->moveTo($targetPath);
-
-                $data['image'] = $filename;
-            } else {
-                unset($data['image']);
-            }
+//            $uploadedFile = $data['image'] ?? null;
+//            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+//                $originalName = $uploadedFile->getClientFilename();
+//                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+//                $filename = uniqid('package_') . '.' . $ext;
+//
+//                $dir = WWW_ROOT . 'img' . DS . 'packages';
+//                if (!file_exists($dir)) {
+//                    mkdir($dir, 0775, true);
+//                }
+//
+//                $targetPath = $dir . DS . $filename;
+//                $uploadedFile->moveTo($targetPath);
+//
+//                $data['image'] = $filename;
+//            } else {
+//                unset($data['image']);
+//            }
 
             $package = $this->Packages->patchEntity($package, $data);
 
@@ -96,23 +95,22 @@ class PackagesController extends AppController
             $data = $this->request->getData();
 
             // Handle image upload
-            /** @var \Psr\Http\Message\UploadedFileInterface $uploadedFile */
-            $uploadedFile = $data['image'] ?? null;
-            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
-                $originalName = $uploadedFile->getClientFilename();
-                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
-                $filename = uniqid('package_') . '.' . $ext;
-
-                $dir = WWW_ROOT . 'img' . DS . 'packages';
-                if (!file_exists($dir)) {
-                    mkdir($dir, 0775, true);
-                }
-
-                $uploadedFile->moveTo($dir . DS . $filename);
-                $data['image'] = $filename;
-            } else {
-                unset($data['image']); // keep existing image if none uploaded
-            }
+//            $uploadedFile = $data['image'] ?? null;
+//            if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+//                $originalName = $uploadedFile->getClientFilename();
+//                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+//                $filename = uniqid('package_') . '.' . $ext;
+//
+//                $dir = WWW_ROOT . 'img' . DS . 'packages';
+//                if (!file_exists($dir)) {
+//                    mkdir($dir, 0775, true);
+//                }
+//
+//                $uploadedFile->moveTo($dir . DS . $filename);
+//                $data['image'] = $filename;
+//            } else {
+//                unset($data['image']); // keep existing image if none uploaded
+//            }
 
             $package = $this->Packages->patchEntity($package, $data);
 
