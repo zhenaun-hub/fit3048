@@ -61,7 +61,14 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
 <main class="main">
     <div class="container">
-        <?= $this->Flash->render() ?>
+        <!-- Centered Flash Message -->
+        <?php $flashMessage = $this->Flash->render(); ?>
+        <?php if (!empty($flashMessage)): ?>
+            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                <?= $flashMessage ?>
+            </div>
+        <?php endif; ?>
+
         <?= $this->fetch('content') ?>
     </div>
 </main>
@@ -103,7 +110,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <!-- Bootstrap JS (Must be loaded after content) -->
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
 
-<?php //= $this->Html->script('sidebar') ?>
+<?= $this->Html->script('timeoutMsg') ?>
 
 </body>
 </html>

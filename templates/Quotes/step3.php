@@ -38,6 +38,14 @@
                         <div class="tab-pane active" id="step3" role="tabpanel">
                             <h3 class="text-center">Enter your Preferences and Event Details</h3>
 
+                            <!--Centered error message-->
+                            <?php $flashMessage = $this->Flash->render(); ?>
+                            <?php if (!empty($flashMessage)): ?>
+                                <div id="flash-message" class="d-flex justify-content-center alert alert-danger text-center flex-column" role="alert">
+                                    <?= nl2br(str_replace('.', ".", h(strip_tags($flashMessage)))) ?>
+                                </div>
+                            <?php endif; ?>
+
                             <?= $this->Form->create() ?>
                             <div class="row mb-4">
                                 <div class="col-md-6 mb-3">
