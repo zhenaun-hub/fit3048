@@ -9,17 +9,30 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="mb-4">Package Details: <?= h($package->package_name) ?></h2>
 
-        <?php if (!empty($package->image)): ?>
-            <div class="text-start mb-4">
-                <?= $this->Html->image('packages/' . $package->image, [
-                    'alt' => h($package->package_name),
-                    'class' => 'img-fluid rounded shadow-sm',
-                    'style' => 'max-width:300px; height:auto;'
-                ]) ?>
+        <?php if (!empty($package->eventpackages)): ?>
+            <div class="mb-4">
+                <h5 class="fw-bold">Event-Specific Images</h5>
+                <div class="row">
+                    <?php foreach ($package->eventpackages as $eventpackage): ?>
+                        <div class="col-md-4 text-center mb-3">
+                            <strong><?= h($eventpackage->event->event_type ?? 'Unknown Event') ?></strong><br>
+                            <?php if (!empty($eventpackage->image)): ?>
+                                <?= $this->Html->image('eventpackages/' . $eventpackage->image, [
+                                    'alt' => 'Package for Event',
+                                    'class' => 'img-thumbnail mt-2',
+                                    'style' => 'max-height: 120px;'
+                                ]) ?>
+                            <?php else: ?>
+                                <div class="text-muted">No image</div>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
             </div>
         <?php else: ?>
-            <p class="text-muted">No image uploaded for this package.</p>
+            <p class="text-muted">No events or images assigned to this package.</p>
         <?php endif; ?>
+
 
         <table class="table table-bordered table-striped">
             <tbody>

@@ -7,9 +7,11 @@
 
 <div class="container mt-5">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-        <h2 class="mb-4">Edit Package: <?= h($package->package_name) ?></h2>
 
         <?= $this->Form->create($package, ['type' => 'file']) ?>
+
+        <h2 class="mb-4">Edit Package: <?= h($package->package_name) ?></h2>
+
 
         <!-- Package Name -->
         <div class="mb-3">
@@ -53,23 +55,6 @@
             ]) ?>
         </div>
 
-        <!-- Image Upload -->
-        <div class="mb-3">
-            <?= $this->Form->label('image', 'Package Image', ['class' => 'form-label fw-bold']) ?>
-            <?= $this->Form->file('image', ['class' => 'form-control']) ?>
-
-            <?php if (!empty($package->image)): ?>
-                <div class="mt-2">
-                    <p>Current Image:</p>
-                    <?= $this->Html->image('packages/' . h($package->image), [
-                        'alt' => h($package->package_name),
-                        'class' => 'img-thumbnail',
-                        'style' => 'max-width: 200px; height: auto;'
-                    ]) ?>
-                </div>
-            <?php endif; ?>
-        </div>
-
         <!-- Buttons -->
         <div class="d-flex flex-column flex-md-row gap-2 mt-4">
             <?= $this->Form->button('Update Package', [
@@ -98,6 +83,6 @@
             ) ?>
         </div>
 
-        
+
     </main>
 </div>

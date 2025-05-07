@@ -122,19 +122,46 @@ class EventpackagesController extends AppController
 
         if ($this->request->is(['post', 'put'])) {
             $submitted = $this->request->getData('events');
-            $Eventpackages->deleteAll(['package_id' => $packageId]);
 
-            foreach ($submitted as $eventId => $eventData) {
-                if (!empty($eventData['assigned']) && is_numeric($eventId)) {
-                    $entity = $Eventpackages->newEntity([]);
+            foreach ($events as $eventId => $eventName) {
+                $eventData = $submitted[$eventId] ?? [];
+                $assigned = !empty($eventData['assigned']);
+                $existing = $existingLinks[$eventId] ?? null;
+
+                if ($assigned) {
+                    // Create or update
+                    $entity = $existing ? $Eventpackages->patchEntity($existing, []) : $Eventpackages->newEntity([]);
+
                     $entity->event_id = (int)$eventId;
                     $entity->package_id = (int)$packageId;
                     $entity->price = (float)($eventData['price'] ?? 0);
                     $entity->extra_price = (float)($eventData['extra_price'] ?? 0);
 
+                    // Handle image
+                    $uploadedFile = $eventData['image'] ?? null;
+                    if ($uploadedFile instanceof \Psr\Http\Message\UploadedFileInterface && $uploadedFile->getError() === UPLOAD_ERR_OK) {
+                        $originalName = $uploadedFile->getClientFilename();
+                        $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+                        $filename = uniqid('eventpkg_') . '.' . $ext;
+
+                        $dir = WWW_ROOT . 'img' . DS . 'eventpackages';
+                        if (!file_exists($dir)) {
+                            mkdir($dir, 0775, true);
+                        }
+
+                        $uploadedFile->moveTo($dir . DS . $filename);
+                        $entity->image = $filename;
+                    } elseif ($existing && !empty($existing->image)) {
+                        $entity->image = $existing->image; // Retain old image
+                    }
+
                     if (!$Eventpackages->save($entity)) {
                         $this->Flash->error("Failed to save event ID $eventId");
                     }
+
+                } elseif ($existing) {
+                    // Unchecked but exists → delete
+                    $Eventpackages->delete($existing);
                 }
             }
 

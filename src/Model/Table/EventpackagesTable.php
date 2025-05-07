@@ -71,6 +71,11 @@ class EventpackagesTable extends Table
             ->decimal('extra_price')
             ->allowEmptyString('extra_price');
 
+        $validator
+            ->scalar('image')
+            ->maxLength('image', 255)
+            ->allowEmptyFile('image');
+
         return $validator;
     }
 

@@ -1,8 +1,9 @@
 <div class="container mt-5">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-        <h2 class="mb-4">Add New Package</h2>
 
         <?= $this->Form->create($package, ['type' => 'file']) ?>
+
+        <h2 class="mb-4">Add New Package</h2>
 
         <!-- Package Name -->
         <div class="mb-3">
@@ -44,14 +45,6 @@
                 'step' => '0.01',
                 'class' => 'form-control',
                 'min' => '0'
-            ]) ?>
-        </div>
-
-        <!-- Image Upload -->
-        <div class="mb-3">
-            <?= $this->Form->label('image', 'Package Image', ['class' => 'form-label fw-bold']) ?>
-            <?= $this->Form->file('image', [
-                'class' => 'form-control'
             ]) ?>
         </div>
 

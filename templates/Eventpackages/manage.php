@@ -5,7 +5,7 @@
                 <h2 class="fw-bold">Manage Events for Package: <?= h($package->package_name) ?></h2>
             </div>
 
-            <?= $this->Form->create() ?>
+            <?= $this->Form->create(null, ['type' => 'file']) ?>
 
             <table class="table table-bordered table-striped mt-3">
                 <thead class="table-dark">
@@ -14,6 +14,7 @@
                     <th class="text-center">Assign</th>
                     <th>Price per person ($)</th>
                     <th>Extra hour price per person ($)</th>
+                    <th>Upload Image</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -47,6 +48,22 @@
                                 'class' => 'form-control',
                                 'value' => $existingLinks[$eventId]->extra_price ?? ''
                             ]) ?>
+                        </td>
+                        <td>
+                            <?= $this->Form->control("events.$eventId.image", [
+                                'type' => 'file',
+                                'label' => false,
+                                'class' => 'form-control'
+                            ]) ?>
+
+                            <?php if (!empty($existingLinks[$eventId]->image)): ?>
+                                <div class="mt-2">
+                                    <?= $this->Html->image('eventpackages/' . h($existingLinks[$eventId]->image), [
+                                        'alt' => 'Image',
+                                        'style' => 'max-width: 100px; height: auto;'
+                                    ]) ?>
+                                </div>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
