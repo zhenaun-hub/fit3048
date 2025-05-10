@@ -25,6 +25,11 @@
                 </div>
 
                 <!-- Main Menu -->
+                <!-- Section 1: Stock and Cocktail Management -->
+                <div class="mb-3 mt-5">
+                    <h4 class="text-start fw-bold border-bottom pb-2">Stocks and Cocktails</h4>
+                </div>
+
                 <div class="row mt-5 text-center justify-content-center">
                     <div class="col-md-4 mb-4">
                         <div class="card card-thick shadow-sm border-0">
@@ -57,6 +62,11 @@
                         </div>
                     </div>
 
+                    <!-- Section 2: Quote and Event Management -->
+                    <div class="mb-3 mt-5">
+                        <h4 class="text-start fw-bold border-bottom pb-2">Quote Management</h4>
+                    </div>
+
                     <div class="col-md-4 mb-4">
                         <div class="card card-thick shadow-sm border-0">
                             <div class="card-body">
@@ -87,26 +97,36 @@
                         </div>
                     </div>
 
+                    <!-- Section 3: Reports -->
+                    <div class="mb-3 mt-5">
+                        <h4 class="text-start fw-bold border-bottom pb-2">Reports</h4>
+                    </div>
+
+
                     <?php
                     $loggedInUser = $this->request->getAttribute('identity');
                     $role = $loggedInUser ? $loggedInUser->role : null;
                     ?>
 
+                    <!-- Section 4: Accounts -->
                     <?php if ($role === 'super'): ?>
-                    <div class="col-md-4 mb-4">
-                        <div class="card card-thick shadow-sm border-0">
-                            <div class="card-body">
-                                <p class="dashboard-section-title">
-                                    <i class="fa-solid fa-user-cog fa-2x mb-2 icon-above"></i><br>
-                                    User Management
-                                </p>
+                        <div class="mb-3 mt-5">
+                            <h4 class="text-start fw-bold border-bottom pb-2">Accounts and Administration</h4>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card card-thick shadow-sm border-0">
+                                <div class="card-body">
+                                    <p class="dashboard-section-title">
+                                        <i class="fa-solid fa-user-cog fa-2x mb-2 icon-above"></i><br>
+                                        User Management
+                                    </p>
 
-                                <?= $this->Html->link('<i class="bi bi-people me-1"></i> Go to User Management >',
-                                    ['controller' => 'Users', 'action' => 'index'],
-                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                                    <?= $this->Html->link('<i class="bi bi-people me-1"></i> Go to User Management >',
+                                        ['controller' => 'Users', 'action' => 'index'],
+                                        ['class' => 'dashboard-button', 'escape' => false]) ?>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     <?php endif; ?>
 
                 </div>
