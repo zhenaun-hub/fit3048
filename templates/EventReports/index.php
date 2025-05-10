@@ -1,55 +1,82 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\EventReport> $eventReports
- */
-?>
-<div class="eventReports index content">
-    <?= $this->Html->link(__('New Event Report'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Event Reports') ?></h3>
-    <div class="table-responsive">
-        <table>
+<?= $this->Html->css('cocktails') ?>
+<?= $this->Html->script('autoSubmit') ?>
+
+<div class="container mt-4">
+    <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h2 class="text-center mb-3">Event Reports</h2>
+
+        <!-- Search & Add -->
+        <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+            <div class="col-md-6">
+                <?= $this->Form->create(null, ['type' => 'get', 'id' => 'filterForm']) ?>
+                <div class="input-group">
+                    <?= $this->Form->control('search', [
+                        'type' => 'text',
+                        'id' => 'searchName',
+                        'value' => $this->request->getQuery('search'),
+                        'class' => 'form-control',
+                        'placeholder' => 'Search Name or Type',
+                        'label' => false
+                    ]) ?>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
+
+            <div>
+                <?= $this->Html->link(
+                    '<i class="bi bi-plus-circle"></i> Add Report',
+                    ['action' => 'add'],
+                    ['class' => 'btn btn-warning', 'escape' => false]
+                ) ?>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table class="table table-striped table-bordered">
             <thead>
-                <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('event_id') ?></th>
-                    <th><?= $this->Paginator->sort('event_date') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
-                </tr>
+            <tr>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Event Type</th>
+                <th>Total Cost</th>
+                <th>Actions</th>
+            </tr>
             </thead>
             <tbody>
-                <?php foreach ($eventReports as $eventReport): ?>
+            <?php foreach ($eventReports as $report): ?>
+                <?php
+                $totalCost = 0.0;
+                foreach ($report->event_report_items as $item) {
+                    $totalCost += $item->cost;
+                }
+                ?>
                 <tr>
-                    <td><?= $this->Number->format($eventReport->id) ?></td>
-                    <td><?= $eventReport->hasValue('event') ? $this->Html->link($eventReport->event->event_type, ['controller' => 'Events', 'action' => 'view', $eventReport->event->id]) : '' ?></td>
-                    <td><?= h($eventReport->event_date) ?></td>
-                    <td><?= h($eventReport->created) ?></td>
-                    <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $eventReport->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $eventReport->id]) ?>
-                        <?= $this->Form->postLink(
-                            __('Delete'),
-                            ['action' => 'delete', $eventReport->id],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Are you sure you want to delete # {0}?', $eventReport->id),
-                            ]
-                        ) ?>
+                    <td><?= h($report->customer_event) ?></td>
+                    <td><?= h($report->event_date->format('d/m/Y')) ?></td>
+                    <td><?= h($report->event->event_type ?? 'N/A') ?></td>
+                    <td>$<?= number_format($totalCost, 2) ?></td>
+                    <td class="d-flex gap-2">
+                        <?= $this->Html->link('View Consumed Products', ['action' => 'view', $report->id], ['class' => 'btn btn-info btn-sm']) ?>
+                        <?= $this->Html->link('Edit', ['action' => 'edit', $report->id], ['class' => 'btn btn-success btn-sm']) ?>
                     </td>
                 </tr>
-                <?php endforeach; ?>
+            <?php endforeach; ?>
             </tbody>
         </table>
-    </div>
-    <div class="paginator">
-        <ul class="pagination">
-            <?= $this->Paginator->first('<< ' . __('first')) ?>
-            <?= $this->Paginator->prev('< ' . __('previous')) ?>
-            <?= $this->Paginator->numbers() ?>
-            <?= $this->Paginator->next(__('next') . ' >') ?>
-            <?= $this->Paginator->last(__('last') . ' >>') ?>
-        </ul>
-        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
-    </div>
+
+        <?= $this->Paginator->numbers() ?>
+
+        <!-- Back to Dashboard -->
+        <div class="mt-4">
+            <?= $this->Html->link('Back to Dashboard', ['controller' => 'Dashboard', 'action' => 'index'], [
+                'class' => 'btn btn-light',
+                'style' => 'border: 2px solid black; font-weight: bold;'
+            ]) ?>
+        </div>
+    </main>
 </div>
+
+<script>
+    // Enable auto-submit for search
+    setupAutoSubmit('searchName', 'filterForm');
+</script>

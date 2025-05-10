@@ -89,7 +89,8 @@ CREATE TABLE stock_reports (
 
 CREATE TABLE event_reports (
                                id INT AUTO_INCREMENT PRIMARY KEY,
-                               event_id INT NOT NULL, -- FK to events.id
+                               customer_event VARCHAR(100) NOT NULL,
+                               event_id INT NOT NULL,
                                event_date DATE NOT NULL,
                                notes TEXT NULL,
                                created DATETIME DEFAULT CURRENT_TIMESTAMP,

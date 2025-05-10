@@ -80,6 +80,12 @@ class EventReportsTable extends Table
             ->scalar('notes')
             ->allowEmptyString('notes');
 
+        $validator
+            ->scalar('customer_event')
+            ->maxLength('customer_event', 100)
+            ->requirePresence('customer_event', 'create')
+            ->notEmptyString('customer_event', 'Please enter a name for the event.');
+
         return $validator;
     }
 

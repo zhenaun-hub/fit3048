@@ -102,6 +102,21 @@
                         <h4 class="text-start fw-bold border-bottom pb-2">Reports</h4>
                     </div>
 
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-file-invoice-dollar fa-2x mb-2 icon-above"></i><br>
+                                    Event Reports
+                                </p>
+
+                                <?= $this->Html->link('<i class="bi bi-bar-chart me-1"></i> Go to Event Reports >',
+                                    ['controller' => 'EventReports', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
+                        </div>
+                    </div>
+
 
                     <?php
                     $loggedInUser = $this->request->getAttribute('identity');

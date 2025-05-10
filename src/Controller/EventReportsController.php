@@ -17,10 +17,22 @@ class EventReportsController extends AppController
      */
     public function index()
     {
-        $query = $this->EventReports->find()
-            ->contain(['Events']);
-        $eventReports = $this->paginate($query);
+        $search = $this->request->getQuery('search');
 
+        $query = $this->EventReports->find('all', [
+            'contain' => ['Events', 'EventReportItems']
+        ]);
+
+        if ($search) {
+            $query->where([
+                'OR' => [
+                    'LOWER(EventReports.customer_event) LIKE' => '%' . strtolower($search) . '%',
+                    'LOWER(Events.event_type) LIKE' => '%' . strtolower($search) . '%',
+                ]
+            ]);
+        }
+
+        $eventReports = $this->paginate($query);
         $this->set(compact('eventReports'));
     }
 
@@ -33,7 +45,9 @@ class EventReportsController extends AppController
      */
     public function view($id = null)
     {
-        $eventReport = $this->EventReports->get($id, contain: ['Events', 'EventReportItems']);
+        $eventReport = $this->EventReports->get($id, [
+            'contain' => ['Events', 'EventReportItems' => ['Cocktails']],
+        ]);
         $this->set(compact('eventReport'));
     }
 
@@ -45,17 +59,27 @@ class EventReportsController extends AppController
     public function add()
     {
         $eventReport = $this->EventReports->newEmptyEntity();
+        $events = $this->EventReports->Events->find('list')->toArray();
+        $cocktails = $this->EventReports->EventReportItems->Cocktails->find('list')->toArray();
+
         if ($this->request->is('post')) {
-            $eventReport = $this->EventReports->patchEntity($eventReport, $this->request->getData());
+            $data = $this->request->getData();
+
+            $eventReport = $this->EventReports->patchEntity(
+                $eventReport,
+                $data,
+                ['associated' => ['EventReportItems']]
+            );
+
             if ($this->EventReports->save($eventReport)) {
                 $this->Flash->success(__('The event report has been saved.'));
-
                 return $this->redirect(['action' => 'index']);
             }
+
             $this->Flash->error(__('The event report could not be saved. Please, try again.'));
         }
-        $events = $this->EventReports->Events->find('list', limit: 200)->all();
-        $this->set(compact('eventReport', 'events'));
+
+        $this->set(compact('eventReport', 'events', 'cocktails'));
     }
 
     /**
@@ -67,18 +91,28 @@ class EventReportsController extends AppController
      */
     public function edit($id = null)
     {
-        $eventReport = $this->EventReports->get($id, contain: []);
+        $eventReport = $this->EventReports->get($id, [
+            'contain' => ['EventReportItems']
+        ]);
+
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $eventReport = $this->EventReports->patchEntity($eventReport, $this->request->getData());
+            $eventReport = $this->EventReports->patchEntity(
+                $eventReport,
+                $this->request->getData(),
+                ['associated' => ['EventReportItems']]
+            );
+
             if ($this->EventReports->save($eventReport)) {
                 $this->Flash->success(__('The event report has been saved.'));
-
                 return $this->redirect(['action' => 'index']);
             }
+
             $this->Flash->error(__('The event report could not be saved. Please, try again.'));
         }
-        $events = $this->EventReports->Events->find('list', limit: 200)->all();
-        $this->set(compact('eventReport', 'events'));
+
+        $events = $this->EventReports->Events->find('list')->toArray();
+        $cocktails = $this->EventReports->EventReportItems->Cocktails->find('list')->toArray();
+        $this->set(compact('eventReport', 'events', 'cocktails'));
     }
 
     /**

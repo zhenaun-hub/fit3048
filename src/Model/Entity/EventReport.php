@@ -16,6 +16,7 @@ use Cake\ORM\Entity;
  *
  * @property \App\Model\Entity\Event $event
  * @property \App\Model\Entity\EventReportItem[] $event_report_items
+ * @property string $customer_event
  */
 class EventReport extends Entity
 {
@@ -29,6 +30,7 @@ class EventReport extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
+        'customer_event' => true,
         'event_id' => true,
         'event_date' => true,
         'notes' => true,
