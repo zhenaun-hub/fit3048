@@ -27,6 +27,12 @@
                     ['action' => 'add'],
                     ['class' => 'btn btn-warning', 'escape' => false]
                 ) ?>
+
+                <?= $this->Html->link(
+                    '<i class="bi bi-file-earmark-pdf"></i> Export as PDF',
+                    ['action' => 'downloadForm'],
+                    ['class' => 'btn btn-outline-dark', 'escape' => false]
+                ) ?>
             </div>
         </div>
 

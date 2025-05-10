@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
 /**
  * EventReports Controller
  *
@@ -149,4 +152,50 @@ class EventReportsController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    public function downloadForm()
+    {
+        // Just render the form view (download_form.php)
+    }
+
+    public function downloadPdf()
+    {
+        $from = $this->request->getQuery('from');
+        $to = $this->request->getQuery('to');
+
+        if (!$from || !$to) {
+            $this->Flash->error('Please provide a valid date range.');
+            return $this->redirect(['action' => 'downloadForm']);
+        }
+
+        $eventReports = $this->EventReports->find('all', [
+            'contain' => ['Events', 'EventReportItems' => ['Cocktails']],
+            'conditions' => [
+                'EventReports.event_date >=' => $from,
+                'EventReports.event_date <=' => $to
+            ]
+        ])->all();
+
+        // Load the PDF view
+        $this->viewBuilder()->disableAutoLayout();
+        $this->viewBuilder()->setTemplate('pdf');
+        $this->set(compact('eventReports', 'from', 'to'));
+
+        // Render view as HTML
+        $html = $this->render()->getBody();
+
+        // Generate PDF
+        $options = new Options();
+        $options->set('defaultFont', 'DejaVu Sans');
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+        $dompdf->stream('EventReports_' . date('Ymd_His') . '.pdf', ['Attachment' => true]);
+
+        return null;
+    }
+
+
+
 }
