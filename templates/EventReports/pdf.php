@@ -5,8 +5,8 @@
     }
 
     h3 {
-        font-size: 14px;
-        margin-bottom: 10px;
+        font-size: 18px; /* Increased from 14px to 18px */
+        margin-bottom: 12px;
     }
 
     .report-block {
@@ -37,10 +37,66 @@
     th {
         background-color: #f0f0f0;
     }
+
+    .summary-title {
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #aaa;
+        margin: 15px 0;
+    }
 </style>
+
 
 <h3>Event Reports from <?= h($from) ?> to <?= h($to) ?></h3>
 
+<?php
+$totalCost = 0;
+$cocktailSummary = [];
+
+// Aggregate data
+foreach ($eventReports as $report) {
+    foreach ($report->event_report_items as $item) {
+        $cocktailName = $item->cocktail->name ?? 'Unknown';
+        $cocktailSummary[$cocktailName]['qty'] = ($cocktailSummary[$cocktailName]['qty'] ?? 0) + $item->quantity;
+        $cocktailSummary[$cocktailName]['cost'] = ($cocktailSummary[$cocktailName]['cost'] ?? 0) + $item->cost;
+        $totalCost += $item->cost;
+    }
+}
+?>
+
+<!-- Total and Cocktail Summary -->
+<div class="summary-title">Total Cost for All Events: $<?= number_format($totalCost, 2) ?></div>
+
+<?php if (!empty($cocktailSummary)): ?>
+    <table>
+        <thead>
+        <tr>
+            <th>Cocktail</th>
+            <th>Total Quantity</th>
+            <th>Total Cost ($)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($cocktailSummary as $cocktail => $data): ?>
+            <tr>
+                <td><?= h($cocktail) ?></td>
+                <td><?= $data['qty'] ?></td>
+                <td><?= number_format($data['cost'], 2) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+<hr>
+
+<!-- Detailed Event Reports -->
 <?php foreach ($eventReports as $report): ?>
     <div class="report-block">
         <p><strong>Event:</strong> <?= h($report->customer_event) ?> (<?= h($report->event_date->format('d M Y')) ?>)</p>
