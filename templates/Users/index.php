@@ -12,7 +12,7 @@
 
             <!-- Page Header -->
             <div class="text-center my-4">
-                <h2 class="fw-bold">User Management</h2>
+                <h2 class="fw-bold">Users Settings</h2>
             </div>
 
             <!-- Add New User Button -->
