@@ -1,4 +1,7 @@
 -- Drop tables if exist to avoid conflicts
+DROP TABLE IF EXISTS stock_reports;
+DROP TABLE IF EXISTS event_report_items;
+DROP TABLE IF EXISTS event_reports;
 DROP TABLE IF EXISTS `quotes`;
 DROP TABLE IF EXISTS `eventpackages`;
 DROP TABLE IF EXISTS `customers`;
@@ -64,3 +67,45 @@ CREATE TABLE `quotes` (
 );
 
 ALTER TABLE eventpackages ADD COLUMN extra_price DECIMAL(10,2) DEFAULT 0;
+
+
+
+CREATE TABLE stock_reports (
+                               id                INT AUTO_INCREMENT PRIMARY KEY,
+                               stock_id          INT NOT NULL,
+                               action            ENUM('add','deplete','edit') NOT NULL,
+                               qty_before        DECIMAL(12,3) NULL,
+                               qty_after         DECIMAL(12,3) NULL,
+                               qty_change        DECIMAL(12,3) NULL,
+                               cost_before       DECIMAL(10,2) NULL,
+                               cost_after        DECIMAL(10,2) NULL,
+                               moved_by          INT NULL, -- users.id
+                               note              TEXT NULL,
+                               created           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                               FOREIGN KEY (stock_id) REFERENCES stocks(id) ON UPDATE CASCADE,
+                               FOREIGN KEY (moved_by) REFERENCES users(id) ON UPDATE CASCADE
+);
+
+
+CREATE TABLE event_reports (
+                               id INT AUTO_INCREMENT PRIMARY KEY,
+                               event_id INT NOT NULL, -- FK to events.id
+                               event_date DATE NOT NULL,
+                               notes TEXT NULL,
+                               created DATETIME DEFAULT CURRENT_TIMESTAMP,
+                               FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE event_report_items (
+                                    id INT AUTO_INCREMENT PRIMARY KEY,
+                                    event_report_id INT NOT NULL,
+                                    cocktail_id INT NOT NULL, -- FK to cocktails.id
+                                    quantity INT NOT NULL,
+                                    cost DECIMAL(10,2) NOT NULL,
+                                    created DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                    FOREIGN KEY (event_report_id) REFERENCES event_reports(id) ON DELETE CASCADE,
+                                    FOREIGN KEY (cocktail_id) REFERENCES cocktails(id) ON DELETE CASCADE
+);
+
+
