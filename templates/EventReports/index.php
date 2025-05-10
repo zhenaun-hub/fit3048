@@ -5,9 +5,9 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="text-center mb-3">Event Reports</h2>
 
-        <!-- Search & Add -->
-        <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-            <div class="col-md-6">
+        <!-- Search + Add Row -->
+        <div class="row g-3 mb-2">
+            <div class="col-md-8">
                 <?= $this->Form->create(null, ['type' => 'get', 'id' => 'filterForm']) ?>
                 <div class="input-group">
                     <?= $this->Form->control('search', [
@@ -18,11 +18,10 @@
                         'placeholder' => 'Search Name or Type',
                         'label' => false
                     ]) ?>
+<!--                    <button class="btn btn-primary" type="submit">Search</button>-->
                 </div>
-                <?= $this->Form->end() ?>
             </div>
-
-            <div>
+            <div class="col-md-4 text-end">
                 <?= $this->Html->link(
                     '<i class="bi bi-plus-circle"></i> Add Report',
                     ['action' => 'add'],
@@ -30,6 +29,30 @@
                 ) ?>
             </div>
         </div>
+
+        <!-- Date Range Row -->
+        <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-3">
+                <?= $this->Form->control('from', [
+                    'type' => 'text',
+                    'value' => $this->request->getQuery('from'),
+                    'label' => 'From Date',
+                    'templates' => ['input' => '<input type="date" name="{{name}}"{{attrs}}/>'],
+                    'class' => 'form-control',
+                ]) ?>
+            </div>
+            <div class="col-md-3">
+                <?= $this->Form->control('to', [
+                    'type' => 'text',
+                    'value' => $this->request->getQuery('to'),
+                    'label' => 'To Date',
+                    'templates' => ['input' => '<input type="date" name="{{name}}"{{attrs}}/>'],
+                    'class' => 'form-control',
+                ]) ?>
+            </div>
+        </div>
+        <?= $this->Form->end() ?>
+
 
         <!-- Table -->
         <table class="table table-striped table-bordered">
@@ -79,4 +102,20 @@
 <script>
     // Enable auto-submit for search
     setupAutoSubmit('searchName', 'filterForm');
+</script>
+
+<script>
+    // Auto-submit when both date fields are selected
+    const fromInput = document.querySelector('input[name="from"]');
+    const toInput = document.querySelector('input[name="to"]');
+    const form = document.getElementById('filterForm');
+
+    function checkAndSubmitDateFilter() {
+        if (fromInput.value && toInput.value) {
+            form.submit();
+        }
+    }
+
+    fromInput.addEventListener('change', checkAndSubmitDateFilter);
+    toInput.addEventListener('change', checkAndSubmitDateFilter);
 </script>

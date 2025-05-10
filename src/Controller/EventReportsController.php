@@ -18,6 +18,8 @@ class EventReportsController extends AppController
     public function index()
     {
         $search = $this->request->getQuery('search');
+        $from = $this->request->getQuery('from');
+        $to = $this->request->getQuery('to');
 
         $query = $this->EventReports->find('all', [
             'contain' => ['Events', 'EventReportItems']
@@ -30,6 +32,19 @@ class EventReportsController extends AppController
                     'LOWER(Events.event_type) LIKE' => '%' . strtolower($search) . '%',
                 ]
             ]);
+        }
+
+        if ($from && $to) {
+            // Ensure both dates are valid
+            try {
+                $fromDate = new \DateTime($from);
+                $toDate = new \DateTime($to);
+                $query->where(function ($exp, $q) use ($fromDate, $toDate) {
+                    return $exp->between('EventReports.event_date', $fromDate->format('Y-m-d'), $toDate->format('Y-m-d'));
+                });
+            } catch (\Exception $e) {
+                // Optionally log or handle invalid date formats
+            }
         }
 
         $eventReports = $this->paginate($query);
