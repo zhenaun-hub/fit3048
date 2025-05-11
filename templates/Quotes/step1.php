@@ -1,6 +1,6 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card p-4 w-100">
+        <div class="card quote-card p-4 w-100" style="min-height: 800px;">
         <section>
             <div class="wizard">
                 <div class="wizard-inner">
@@ -46,25 +46,46 @@
 
                 <div class="tab-content">
                     <div class="tab-pane active" role="tabpanel" id="step1">
-                        <h3 class="text-center">Enter Your Details</h3>
+                        <h3 class="text-center custom-step-title">
+                            Enter Your Details
+                        </h3>
                         <br>
-
                         <?= $this->Form->create($customer) ?>
-                        <div class="form-group">
-                            <?= $this->Form->control('customer_first_name', ['label' => 'First Name', 'class' => 'form-control']) ?>
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <?= $this->Form->control('customer_first_name', [
+                                        'label' => ['text' => 'First Name', 'class' => 'card-title'],
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                                <div class="form-group">
+                                    <?= $this->Form->control('customer_last_name', [
+                                        'label' => ['text' => 'Last Name', 'class' => 'card-title'],
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                                <div class="form-group">
+                                    <?= $this->Form->control('customer_email', [
+                                        'label' => ['text' => 'Email', 'class' => 'card-title'],
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                                <div class="form-group">
+                                    <?= $this->Form->control('customer_contact_number', [
+                                        'label' => ['text' => 'Phone (optional)', 'class' => 'card-title'],
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <?= $this->Form->button('Continue', ['class' => 'btn btn-black fw-semibold']) ?>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <?= $this->Form->control('customer_last_name', ['label' => 'Last Name', 'class' => 'form-control']) ?>
-                        </div>
-                        <div class="form-group">
-                            <?= $this->Form->control('customer_email', ['label' => 'Email', 'class' => 'form-control']) ?>
-                        </div>
-                        <div class="form-group">
-                            <?= $this->Form->control('customer_contact_number', ['label' => 'Phone (optional)', 'class' => 'form-control']) ?>
-                        </div>
-                        <br>
-                        <?= $this->Form->button('Continue', ['class' => 'btn btn-primary fw-semibold']) ?>
                         <?= $this->Form->end() ?>
+
+
+
                     </div>
                 </div>
             </div>

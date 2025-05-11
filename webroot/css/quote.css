@@ -115,7 +115,7 @@ span.round-tab:hover {
 
 .wizard .tab-pane {
     position: relative;
-    padding-top: 50px;
+    padding-top: 60px;
 }
 
 .wizard h3 {
@@ -124,11 +124,16 @@ span.round-tab:hover {
 
 /* Full-screen background image */
 .quote-background {
-    background: url('/webroot/img/background-image2.jpg') no-repeat center center fixed;
+    background: url('../img/background-image2.jpg') no-repeat center center fixed;
     background-size: cover;
+    /* 保持最小撑满一屏，再额外给上下留空间 */
     min-height: 100vh;
-    padding: 40px 0;
+    padding-top: 4rem;    /* 64px 上间距 */
+    padding-bottom: 4rem; /* 64px 下间距 */
 }
+
+
+
 
 /* Card container for the wizard */
 .quote-card {
@@ -155,7 +160,7 @@ span.round-tab:hover {
 
 /* Only apply hover effect to event cards */
 .card.hoverable:hover {
-    border-color: #007bff; /* blue highlight on hover */
+    border-color: #000000; /* blue highlight on hover */
     transform: translateY(-5px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     cursor: pointer;
@@ -236,3 +241,66 @@ span.round-tab:hover {
     }
 }
 
+.custom-step-title {
+    font-size: 4rem;
+    font-weight: 600;
+    color: black;
+    margin-bottom: 1rem;
+}
+.btn-black {
+    background-color: #212529; /* 黑灰色 */
+    color: #fff;               /* 白色文字 */
+    border: none;
+}
+
+.btn-black:hover {
+    background-color: #000;    /* 纯黑 hover 效果 */
+    color: #fff;
+}
+
+.card-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333; /* 或你喜欢的主题颜色 */
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* 用于卡片中灰色的小字体说明（如 "This package includes..."） */
+.card-description {
+    font-size: 1.5rem;
+    color: #555;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+}
+
+/* 用于 "Starting from $XX" 价格说明 */
+.card-price {
+    font-size: 1.4rem;
+    color: #333;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* 用于 NOTICE 标题 */
+.notice-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 0.3rem;
+}
+
+/* 用于 NOTICE 区块正文说明 */
+.notice-text {
+    font-size: 1.6rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 1.3rem;
+    text-align: center;
+}
