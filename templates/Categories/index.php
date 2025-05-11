@@ -13,6 +13,7 @@
             <!-- Page Header -->
             <div class="text-center my-4">
                 <h2 class="fw-bold">All Categories</h2>
+                <hr class="w-100 mx-auto mb-4" />
             </div>
 
             <!-- Centered Flash Message -->
