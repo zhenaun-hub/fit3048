@@ -27,8 +27,11 @@
                 <!-- Main Menu -->
                 <!-- Section 1: Stock and Cocktail Management -->
                 <div class="mb-3 mt-5">
-                    <h4 class="text-start fw-bold border-bottom pb-2">Stocks and Cocktails</h4>
+                    <h4 class="text-center fw-bold border-bottom pb-2">
+                        Stocks and Cocktails
+                    </h4>
                 </div>
+
 
                 <div class="row mt-5 text-center justify-content-center">
                     <div class="col-md-4 mb-4">
@@ -64,7 +67,7 @@
 
                     <!-- Section 2: Quote and Event Management -->
                     <div class="mb-3 mt-5">
-                        <h4 class="text-start fw-bold border-bottom pb-2">Quote Management</h4>
+                        <h4 class="text-center fw-bold border-bottom pb-2">Quote Management</h4>
                     </div>
 
                     <div class="col-md-4 mb-4">
@@ -99,7 +102,7 @@
 
                     <!-- Section 3: Reports -->
                     <div class="mb-3 mt-5">
-                        <h4 class="text-start fw-bold border-bottom pb-2">Reports</h4>
+                        <h4 class="text-center fw-bold border-bottom pb-2">Reports</h4>
                     </div>
 
                     <div class="col-md-4 mb-4">
@@ -126,7 +129,7 @@
                     <!-- Section 4: Accounts -->
                     <?php if ($role === 'super'): ?>
                         <div class="mb-3 mt-5">
-                            <h4 class="text-start fw-bold border-bottom pb-2">Accounts and Administration</h4>
+                            <h4 class="text-center fw-bold border-bottom pb-2">Accounts and Administration</h4>
                         </div>
                         <div class="col-md-4 mb-4">
                             <div class="card card-thick shadow-sm border-0">
