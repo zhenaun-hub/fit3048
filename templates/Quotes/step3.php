@@ -68,13 +68,29 @@
                                 <input type="range" min="1" max="200" value="50" class="slider" name="number_of_guest" id="guestRange">
                             </div>
 
+                            <?php
+                            $sliderMin = h($minDuration);
+                            $sliderValue = isset($this->request->getData()['duration'])
+                                ? h($this->request->getData()['duration'])
+                                : $sliderMin;
+                            ?>
                             <!-- Duration Range Slider -->
                             <div class="mb-4">
-                                <label for="durationRange" class="form-label fw-bold">Duration (Hours): <span id="durationValue">2</span></label>
-                                <input type="range" min="2" max="12" value="2" class="slider" name="duration" id="durationRange" step="0.5">
+                                <label for="durationRange" class="form-label fw-bold">
+                                    Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
+                                </label>
+                                <input
+                                    type="range"
+                                    min="<?= $sliderMin ?>"
+                                    max="12"
+                                    value="<?= $sliderValue ?>"
+                                    step="0.5"
+                                    class="slider"
+                                    name="duration"
+                                    id="durationRange"
+                                />
                             </div>
 
-                            <br>
                             <div class="d-flex justify-content-center gap-3 mt-4">
                                 <?= $this->Html->link('Back', ['action' => 'step2'], [
                                     'class' => 'btn btn-secondary fw-semibold'
@@ -106,5 +122,5 @@
     durationOutput.innerText = durationSlider.value;
     durationSlider.oninput = function () {
         durationOutput.innerText = this.value;
-    }
+    };
 </script>
