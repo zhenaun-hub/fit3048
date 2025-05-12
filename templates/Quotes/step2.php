@@ -68,8 +68,13 @@
                             </div>
 
                             <br>
+<!--                            <div class="mt-4 text-center">-->
+<!--                                --><?php //= $this->Html->link('Back', ['action' => 'step1'], ['class' => 'btn btn-secondary fw-semibold']) ?>
+<!--                            </div>-->
+
                             <div class="mt-4 text-center">
                                 <?= $this->Html->link('Back', ['action' => 'step1'], ['class' => 'btn btn-secondary fw-semibold']) ?>
+                                <?= $this->Html->link('Continue', ['action' => 'step3'], ['class' => 'btn btn-black fw-semibold', 'id' => 'next-button']) ?>
                             </div>
                         </div>
                     </div>
@@ -79,13 +84,29 @@
     </div>
 </div>
 
-
-
 <script>
     document.querySelectorAll('.clickable-card').forEach(card => {
         card.addEventListener('click', () => {
-            const formId = card.getAttribute('data-form-id');
-            document.getElementById(formId).submit();
+            document.querySelectorAll('.clickable-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            document.querySelector('#next-button').style.display = 'inline-block';
+            window.selectedFormId = card.getAttribute('data-form-id');
         });
     });
+
+    document.querySelector('#next-button').addEventListener('click', () => {
+        if (window.selectedFormId) {
+            document.getElementById(window.selectedFormId).submit();
+        }
+    });
+
 </script>
+
+<!--<script>-->
+<!--    document.querySelectorAll('.clickable-card').forEach(card => {-->
+<!--        card.addEventListener('click', () => {-->
+<!--            const formId = card.getAttribute('data-form-id');-->
+<!--            document.getElementById(formId).submit();-->
+<!--        });-->
+<!--    });-->
+<!--</script>-->
