@@ -43,7 +43,7 @@
             </div>
             <div class="text-center mt-4">
                 <?= $this->Html->link('Back', ['action' => 'step4'], ['class' => 'btn btn-secondary']) ?>
-                <?= $this->Html->link('Confirm & Submit', ['action' => 'submit'], ['class' => 'btn btn-black fw-semibold ms-2']) ?>
+                <?= $this->Html->link('Confirm & Submit', ['action' => 'step6'], ['class' => 'btn btn-black fw-semibold ms-2']) ?>
             </div>
         </div>
     </div>

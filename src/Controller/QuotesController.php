@@ -333,6 +333,11 @@ class QuotesController extends AppController
     }
 
 
+    public function step6()
+    {
+        $this->viewBuilder()->setLayout('public');
+    }
+
 
 
     public function beforeFilter(\Cake\Event\EventInterface $event)
