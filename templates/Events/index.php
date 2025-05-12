@@ -11,8 +11,10 @@
 
             <!-- Page Header -->
             <div class="text-center my-4">
-                <h2 class="fw-bold">All Events</h2>
+                <h2 class="fw-bold">All Event</h2>
+                <hr class="w-100 mx-auto mb-4" />
             </div>
+
 
             <!-- Centered Flash Message -->
             <div class="container">

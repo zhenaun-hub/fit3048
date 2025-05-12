@@ -3,7 +3,11 @@
 
 <div class="container mt-4">
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-        <h2 class="text-center mb-3">Event Reports</h2>
+        <div class="text-center my-4">
+            <h2 class="fw-bold">Event Reports</h2>
+            <hr class="w-100 mx-auto mb-4" />
+        </div>
+
 
         <!-- Search + Add Row -->
         <div class="row g-3 mb-2">
