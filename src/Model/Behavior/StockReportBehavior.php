@@ -28,10 +28,13 @@ class StockReportBehavior extends Behavior
             ? 'add'
             : (($delta === 0) ? 'edit' : ($delta > 0 ? 'add' : 'deplete'));
 
+        $finalAction = $options['action'] ?? $action;
+
+
         // --- write the report row ----------------------------------------
         $Reports->save($Reports->newEntity([
             'stock_id'    => $entity->id,
-            'action'      => $action,
+            'action'      => $finalAction,
             'qty_before'  => $before,
             'qty_after'   => $after,
             'qty_change'  => $delta,
@@ -39,6 +42,7 @@ class StockReportBehavior extends Behavior
             'cost_after'  => $entity->cost_per_ml,
             'moved_by'    => $options['userId'] ?? null,
             'note'        => $options['note']   ?? null,
+
         ]));
     }
 }
