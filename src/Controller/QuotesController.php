@@ -204,7 +204,8 @@ class QuotesController extends AppController
             if (empty($data['number_of_guest']) || $data['number_of_guest'] < 1) {
                 $errors[] = 'Guests must be at least 1.';
             }
-            if (empty($data['duration']) || $data['duration'] < $minDuration) {
+            $duration = isset($data['duration']) ? floatval($data['duration']) : 0;
+            if ($duration < $minDuration) {
                 $errors[] = "Duration must be at least {$minDuration} hours.";
             }
 

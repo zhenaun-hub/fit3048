@@ -82,7 +82,7 @@
                                     class="slider"
                                     name="duration"
                                     id="durationRange"
-                                >
+                                />
                             </div>
 
                             <br>
