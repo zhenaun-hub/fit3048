@@ -62,12 +62,12 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <main class="main">
     <div class="container">
         <!-- Centered Flash Message -->
-        <?php $flashMessage = $this->Flash->render(); ?>
-        <?php if (!empty($flashMessage)): ?>
-            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
-                <?= $flashMessage ?>
-            </div>
-        <?php endif; ?>
+<!--        --><?php //$flashMessage = $this->Flash->render(); ?>
+<!--        --><?php //if (!empty($flashMessage)): ?>
+<!--            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">-->
+<!--                --><?php //= $flashMessage ?>
+<!--            </div>-->
+<!--        --><?php //endif; ?>
 
         <?= $this->fetch('content') ?>
     </div>

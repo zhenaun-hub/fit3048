@@ -49,7 +49,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <?= $this->Html->script('hideAccordion') ?>
 
 
-    <!-- ✅ Load Categories CSS only on Categories pages -->
+    <!-- Load Categories CSS only on Categories pages -->
     <?php if ($this->request->getParam('controller') === 'Categories'): ?>
         <?= $this->Html->script('autoSubmit') ?>
         <script>
@@ -103,24 +103,31 @@ $cakeDescription = 'Cockatoo Cocktail System';
                     ]) ?>
                 </li>
 
-                <li class="nav-item">
-                    <?= $this->Html->link('Event', [
-                        'controller' => 'Events',
-                        'action' => 'index'
-                    ], [
-                        'class' => 'nav-link',
-                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
-                    ]) ?>
+                <!-- Quote Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="quoteDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px">
+                        Quote Management
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="quoteDropdown">
+                        <li>
+                            <?= $this->Html->link('Events', ['controller' => 'Events', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
+                        </li>
+                        <li>
+                            <?= $this->Html->link('Packages', ['controller' => 'Packages', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
+                        </li>
+                    </ul>
                 </li>
 
-                <li class="nav-item">
-                    <?= $this->Html->link('Package', [
-                        'controller' => 'Packages',
-                        'action' => 'index'
-                    ], [
-                        'class' => 'nav-link',
-                        'style' => 'font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px'
-                    ]) ?>
+                <!-- Reports Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 18px; padding-left: 15px; padding-right: 15px; margin-top: 10px">
+                        Reports
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                        <li>
+                            <?= $this->Html->link('Event Reports', ['controller' => 'EventReports', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
+                        </li>
+                    </ul>
                 </li>
 
                 <?php
@@ -130,7 +137,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
                 <?php if ($role === 'super'): ?>
                     <li class="nav-item">
-                        <?= $this->Html->link('User', [
+                        <?= $this->Html->link('Users Settings', [
                             'controller' => 'Users',
                             'action' => 'index'
                         ], [
@@ -240,15 +247,66 @@ $cakeDescription = 'Cockatoo Cocktail System';
                     <?= $this->Html->link('Cocktail Management', ['controller' => 'Cocktails', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
                 </li>
 
-                <!-- Event Management -->
-                <li class="nav-item">
-                    <?= $this->Html->link('Event Management', ['controller' => 'Events', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                <!-- Quote Management (Dropdown) -->
+                <li class="nav-item d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="nav-link text-white sidebar-item mb-0 flex-grow-1">Quote Management</span>
+                        <button class="btn btn-sm text-white dropdown-toggle-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#quoteManagementSubmenu"
+                                aria-expanded="false"
+                                aria-controls="quoteManagementSubmenu"
+                                style="border: none; background: none;">
+                            <span class="dropdown-icon">&#9660;</span>
+                        </button>
+                    </div>
+
+                    <ul class="collapse list-unstyled ms-3" id="quoteManagementSubmenu">
+                        <li>
+                            <?= $this->Html->link('Events',
+                                ['controller' => 'Events', 'action' => 'index'],
+                                ['class' => 'nav-link sidebar-subitem', 'style' => 'background-color: #A0A0A0; color: #fff;
+                                 margin-top: 5px; margin-bottom: 5px;']
+                            ) ?>
+                        </li>
+                        <li>
+                            <?= $this->Html->link('Packages',
+                                ['controller' => 'Packages', 'action' => 'index'],
+                                ['class' => 'nav-link sidebar-subitem', 'style' => 'background-color: #A0A0A0; color: #fff;']
+                            ) ?>
+                        </li>
+                    </ul>
                 </li>
 
-                <!-- Package Management -->
-                <li class="nav-item">
-                    <?= $this->Html->link('Package Management', ['controller' => 'Packages', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+
+                <!-- Reports (Dropdown) -->
+                <li class="nav-item d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="nav-link text-white sidebar-item mb-0 flex-grow-1">Reports</span>
+                        <button class="btn btn-sm text-white dropdown-toggle-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#reportsSubmenu"
+                                aria-expanded="false"
+                                aria-controls="reportsSubmenu"
+                                style="border: none; background: none;">
+                            <span class="dropdown-icon">&#9660;</span>
+                        </button>
+                    </div>
+
+                    <ul class="collapse list-unstyled ms-3" id="reportsSubmenu">
+                        <li>
+                            <?= $this->Html->link('Event Reports',
+                                ['controller' => 'EventReports', 'action' => 'index'],
+                                ['class' => 'nav-link sidebar-subitem', 'style' => 'background-color: #A0A0A0; color: #fff;
+                                margin-top: 5px; margin-bottom: 5px;']
+                            ) ?>
+                        </li>
+                    </ul>
                 </li>
+
+
 
                 <?php
                 $loggedInUser = $this->request->getAttribute('identity');
@@ -258,7 +316,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
                 <?php if ($role === 'super'): ?>
                 <!-- User Management -->
                     <li class="nav-item">
-                        <?= $this->Html->link('User Management', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
+                        <?= $this->Html->link('Users Settings', ['controller' => 'Users', 'action' => 'index'], ['class' => 'nav-link text-white sidebar-item']) ?>
                     </li>
                 <?php endif; ?>
 

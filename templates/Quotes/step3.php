@@ -1,6 +1,6 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card p-4 w-100">
+        <div class="card quote-card p-4 w-100" style="min-height: 800px;">
             <section>
                 <div class="wizard">
                     <div class="wizard-inner">
@@ -75,15 +75,15 @@
                             </div>
 
                             <br>
-                            <div class="mt-3">
-                                <?= $this->Form->button('Continue', ['class' => 'btn btn-primary fw-semibold']) ?>
-
+                            <div class="d-flex justify-content-center gap-3 mt-4">
+                                <?= $this->Html->link('Back', ['action' => 'step2'], [
+                                    'class' => 'btn btn-secondary fw-semibold'
+                                ]) ?>
+                                <?= $this->Form->button('Continue', ['class' => 'btn btn-black fw-semibold']) ?>
                             </div>
+
                             <?= $this->Form->end() ?>
 
-                            <div class="mt-4">
-                                <?= $this->Html->link('Back', ['action' => 'step2'], ['class' => 'btn btn-secondary fw-semibold']) ?>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -108,4 +108,3 @@
         durationOutput.innerText = this.value;
     }
 </script>
-

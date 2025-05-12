@@ -59,7 +59,8 @@ class CustomersTable extends Table
         $validator
             ->scalar('customer_email')
             ->maxLength('customer_email', 255)
-            ->allowEmptyString('customer_email');
+            ->requirePresence('customer_email', 'create')
+            ->notEmptyString('customer_email');
 
         $validator
             ->scalar('customer_first_name')

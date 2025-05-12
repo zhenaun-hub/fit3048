@@ -1,6 +1,6 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card p-4 w-100">
+        <div class="card quote-card p-4 w-100" style="min-height: 800px;">
             <section>
                 <div class="wizard">
                     <div class="wizard-inner">
@@ -36,7 +36,18 @@
 
                     <div class="tab-content">
                         <div class="tab-pane active" id="step2" role="tabpanel">
-                            <h3 class="text-center">Select Your Event</h3>
+
+                            <h3 class="text-center custom-step-title">
+                                Select Your Event
+                            </h3>
+                            <!-- Centered Flash Message -->
+                            <?php $flashMessage = $this->Flash->render(); ?>
+                            <?php if (!empty($flashMessage)): ?>
+                                <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                                    <?= $flashMessage ?>
+                                </div>
+                            <?php endif; ?>
+
                             <div class="row mt-4">
                                 <?php foreach ($events as $event): ?>
                                     <div class="col-sm-6 col-md-4 col-lg-3 mt-4">
@@ -57,7 +68,7 @@
                             </div>
 
                             <br>
-                            <div class="mt-4">
+                            <div class="mt-4 text-center">
                                 <?= $this->Html->link('Back', ['action' => 'step1'], ['class' => 'btn btn-secondary fw-semibold']) ?>
                             </div>
                         </div>
