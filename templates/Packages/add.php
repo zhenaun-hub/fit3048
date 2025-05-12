@@ -37,16 +37,16 @@
         </div>
 
         <!-- Extra Hour Price -->
-        <div class="mb-3">
-            <?= $this->Form->label('extra_hour_price', 'Extra Hour Price ($)', ['class' => 'form-label fw-bold']) ?>
-            <?= $this->Form->control('extra_hour_price', [
-                'label' => false,
-                'type' => 'number',
-                'step' => '0.01',
-                'class' => 'form-control',
-                'min' => '0'
-            ]) ?>
-        </div>
+<!--        <div class="mb-3">-->
+<!--            --><?php //= $this->Form->label('extra_hour_price', 'Extra Hour Price ($)', ['class' => 'form-label fw-bold']) ?>
+<!--            --><?php //= $this->Form->control('extra_hour_price', [
+//                'label' => false,
+//                'type' => 'number',
+//                'step' => '0.01',
+//                'class' => 'form-control',
+//                'min' => '0'
+//            ]) ?>
+<!--        </div>-->
 
         <!-- Buttons -->
         <div class="d-flex flex-column flex-md-row gap-2 mt-4">

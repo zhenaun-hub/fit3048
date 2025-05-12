@@ -77,14 +77,21 @@
                                 <div class="form-group">
                                     <?= $this->Form->control('customer_email', [
                                         'label' => ['text' => 'Email', 'class' => 'card-title'],
-                                        'class' => 'form-control'
+                                        'class' => 'form-control',
+                                        'type' => 'email',  // 必须是 email 才会触发 HTML5 自动验证
+                                        'required' => true
                                     ]) ?>
+
                                 </div>
                                 <div class="form-group">
                                     <?= $this->Form->control('customer_contact_number', [
                                         'label' => ['text' => 'Phone (optional)', 'class' => 'card-title'],
+                                        'type' => 'tel',
+                                        'pattern' => '\d{10,11}',
+                                        'title' => "Please enter a valid 10 or 11 digit phone number.",
                                         'class' => 'form-control'
                                     ]) ?>
+
                                 </div>
                                 <div class="text-center mt-4">
                                     <?= $this->Form->button('Continue', ['class' => 'btn btn-black fw-semibold']) ?>

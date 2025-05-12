@@ -48,12 +48,12 @@
                 <th>Minimum Price</th>
                 <td>$<?= number_format($package->min_price, 2) ?></td>
             </tr>
-            <tr>
-                <th>Extra Hour Price</th>
-                <td>
-                    <?= $package->extra_hour_price !== null ? '$' . number_format($package->extra_hour_price, 2) : '<span class="text-muted">Not specified</span>' ?>
-                </td>
-            </tr>
+<!--            <tr>-->
+<!--                <th>Extra Hour Price</th>-->
+<!--                <td>-->
+<!--                    --><?php //= $package->extra_hour_price !== null ? '$' . number_format($package->extra_hour_price, 2) : '<span class="text-muted">Not specified</span>' ?>
+<!--                </td>-->
+<!--            </tr>-->
             </tbody>
         </table>
 

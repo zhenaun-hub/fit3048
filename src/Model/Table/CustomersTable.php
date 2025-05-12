@@ -77,7 +77,12 @@ class CustomersTable extends Table
         $validator
             ->scalar('customer_contact_number')
             ->maxLength('customer_contact_number', 20)
-            ->allowEmptyString('customer_contact_number');
+            ->allowEmptyString('customer_contact_number')
+            ->add('customer_contact_number', 'validFormat', [
+                'rule' => ['custom', '/^\d*$/'],
+                'message' => 'Phone number must contain digits only.'
+            ]);
+
 
         return $validator;
     }
