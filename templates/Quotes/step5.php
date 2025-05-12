@@ -7,12 +7,10 @@
                 <h3 class="fw-bold mb-3">Package</h3>
                 <ul>
                     <li>Package: <?= h($eventPackage->package->package_name) ?></li>
-                    <li>Duration: <?= h($eventData['duration']) ?>h</li>
+                    <li>Duration: <?= $duration ?> hours</li>
                     <li>Guests: <?= h($eventData['number_of_guest']) ?></li>
                     <li>Hour Cost (per person): $<?= number_format($pricePerHour, 2) ?></li>
                     <li>Extra Hour Cost (per person): $<?= number_format($extraPricePerHour, 2) ?></li>
-                    <li>Guests: <?= $guests ?></li>
-                    <li>Duration: <?= $duration ?> hours</li>
                 </ul>
                 <strong>Total Price: $<?= number_format($totalPrice, 2) ?></strong>
             </div>
@@ -20,7 +18,7 @@
             <div class="mb-5 border p-3 bg-white">
                 <h3 class="fw-bold mb-3">Customer Details</h3>
                 <ul>
-                    <li><?= h($customerData['customer_first_name'] . ' ' . $customerData['customer_last_name']) ?></li>
+                    <li>Customer Name: <?= h($customerData['customer_first_name'] . ' ' . $customerData['customer_last_name']) ?></li>
                     <li>Email: <?= h($customerData['customer_email']) ?></li>
                     <li>Contact Number: <?= h($customerData['customer_contact_number'] ?? 'N/A') ?></li>
                     <li>Date of Event: <?= h($eventData['date_of_event']) ?></li>
