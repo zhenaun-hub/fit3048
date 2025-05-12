@@ -303,23 +303,28 @@ class QuotesController extends AppController
             ->firstOrFail();
 
         // Price calculations
-        $basePrice = $eventPackage->price; // base price includes standard duration
-        $extraHourPrice = $eventPackage->extra_price ?? 0;
-
+        $pricePerHour = floatval($eventPackage->price);
+        $extraPricePerHour = floatval($eventPackage->extra_price ?? 0);
         $duration = floatval($eventData['duration']);
-        $includedDuration = 4; // assume 4 hours included in base price
+        $guests = intval($eventData['number_of_guest']);
+        $includedDuration = 4;
         $extraHours = max($duration - $includedDuration, 0);
-        $extraCost = $extraHours * $extraHourPrice;
 
-        $totalPrice = $basePrice + $extraCost;
+        // Total cost per person
+        $perPersonCost = ($pricePerHour * $duration) + ($extraPricePerHour * $extraHours);
+
+        // Final total cost
+        $totalPrice = $perPersonCost * $guests;
 
         $this->set(compact(
             'customerData',
             'eventData',
             'eventPackage',
-            'basePrice',
-            'extraHourPrice',
-            'extraCost',
+            'pricePerHour',
+            'extraPricePerHour',
+            'extraHours',
+            'guests',
+            'duration',
             'totalPrice'
         ));
     }
