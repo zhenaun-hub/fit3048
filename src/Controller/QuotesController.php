@@ -111,21 +111,34 @@ class QuotesController extends AppController
         // instead of the default templates/layout/default.php.
         $this->viewBuilder()->setLayout('public');
 
+        $customer = $this->fetchTable('Customers')->newEmptyEntity();
+
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
 
-            // Store customer info in session
-            $this->getRequest()->getSession()->write('Quote.customer', $data);
+            $customer = $this->fetchTable('Customers')->patchEntity($customer, $data);
 
-            // ✅ Redirect to step2
-            return $this->redirect(['action' => 'step2']);
+            if ($customer->getErrors()) {
+                $this->Flash->error('Please correct the errors before continuing.');
+            }
+            else {
+                $this->getRequest()->getSession()->write('Quote.customer', $data);
+                return $this->redirect(['action' => 'step2']);
+            }
         }
+
+        $this->set(compact('customer'));
     }
 
 
     public function step2()
     {
         $this->viewBuilder()->setLayout('public');
+
+        if (!$this->getRequest()->getSession()->check('Quote.customer')) {
+            $this->Flash->error('Please enter your details first.');
+            return $this->redirect(['action' => 'step1']);
+        }
 
         // ① fetch events for card grid
         $events = $this->fetchTable('Events')
@@ -160,9 +173,17 @@ class QuotesController extends AppController
         $session = $this->getRequest()->getSession();
 
         // guard: user must have completed step2
+        if (!$session->check('Quote.customer')) {
+            $this->Flash->error('Please enter your details first.');
+            return $this->redirect(['action' => 'step1']);
+        }
+
         if (!$session->check('Quote.event_id')) {
+            $this->Flash->error('Please select an event first.');
             return $this->redirect(['action' => 'step2']);
         }
+
+
 
         if ($this->request->is(['post', 'put'])) {
             // basic server‑side validation
@@ -203,9 +224,21 @@ class QuotesController extends AppController
         $session = $this->getRequest()->getSession();
 
         // Guard clause
+        if (!$session->check('Quote.customer')) {
+            $this->Flash->error('Please enter your details first.');
+            return $this->redirect(['action' => 'step1']);
+        }
+
         if (!$session->check('Quote.event_id')) {
+            $this->Flash->error('Please select an event first.');
             return $this->redirect(['action' => 'step2']);
         }
+
+        if (!$session->check('Quote.eventDetails')) {
+            $this->Flash->error('Please enter your event preferences first.');
+            return $this->redirect(['action' => 'step3']);
+        }
+
 
         $eventId = $session->read('Quote.event_id');
 
@@ -228,6 +261,67 @@ class QuotesController extends AppController
             $session->write('Quote.package_id', $selectedPackageId);
             return $this->redirect(['action' => 'step5']);
         }
+    }
+
+
+    public function step5()
+    {
+        $this->viewBuilder()->setLayout('public');
+        $session = $this->getRequest()->getSession();
+
+        // Guard clauses
+        if (!$session->check('Quote.customer')) {
+            $this->Flash->error('Please enter your details first.');
+            return $this->redirect(['action' => 'step1']);
+        }
+
+        if (!$session->check('Quote.event_id')) {
+            $this->Flash->error('Please select an event first.');
+            return $this->redirect(['action' => 'step2']);
+        }
+
+        if (!$session->check('Quote.eventDetails')) {
+            $this->Flash->error('Please enter your event preferences first.');
+            return $this->redirect(['action' => 'step3']);
+        }
+
+        if (!$session->check('Quote.package_id')) {
+            $this->Flash->error('Please select a package first.');
+            return $this->redirect(['action' => 'step4']);
+        }
+
+        // Get session data
+        $customerData = $session->read('Quote.customer');
+        $eventData = $session->read('Quote.eventDetails');
+        $eventId = $session->read('Quote.event_id');
+        $packageId = $session->read('Quote.package_id');
+
+        // Fetch EventPackage details including price and extra_price
+        $eventPackage = $this->fetchTable('Eventpackages')->find()
+            ->where(['event_id' => $eventId, 'package_id' => $packageId])
+            ->contain(['Packages'])
+            ->firstOrFail();
+
+        // Price calculations
+        $basePrice = $eventPackage->price; // base price includes standard duration
+        $extraHourPrice = $eventPackage->extra_price ?? 0;
+
+        $duration = floatval($eventData['duration']);
+        $includedDuration = 4; // assume 4 hours included in base price
+        $extraHours = max($duration - $includedDuration, 0);
+        $extraCost = $extraHours * $extraHourPrice;
+
+        $totalPrice = $basePrice + $extraCost;
+
+        $this->set(compact(
+            'customerData',
+            'eventData',
+            'eventPackage',
+            'basePrice',
+            'extraHourPrice',
+            'extraCost',
+            'totalPrice'
+        ));
     }
 
 

@@ -40,6 +40,14 @@
                             <h3 class="text-center custom-step-title">
                                 Select Your Event
                             </h3>
+                            <!-- Centered Flash Message -->
+                            <?php $flashMessage = $this->Flash->render(); ?>
+                            <?php if (!empty($flashMessage)): ?>
+                                <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                                    <?= $flashMessage ?>
+                                </div>
+                            <?php endif; ?>
+
                             <div class="row mt-4">
                                 <?php foreach ($events as $event): ?>
                                     <div class="col-sm-6 col-md-4 col-lg-3 mt-4">

@@ -49,7 +49,16 @@
                         <h3 class="text-center custom-step-title">
                             Enter Your Details
                         </h3>
+                        <!-- Centered Flash Message -->
+                        <?php $flashMessage = $this->Flash->render(); ?>
+                        <?php if (!empty($flashMessage)): ?>
+                            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">
+                                <?= $flashMessage ?>
+                            </div>
+                        <?php endif; ?>
+
                         <br>
+
                         <?= $this->Form->create($customer) ?>
                         <div class="row justify-content-center">
                             <div class="col-md-6">
