@@ -83,7 +83,11 @@
                                 <div class="form-group">
                                     <?= $this->Form->control('customer_contact_number', [
                                         'label' => ['text' => 'Phone (optional)', 'class' => 'card-title'],
-                                        'class' => 'form-control'
+                                        'class' => 'form-control',
+                                        'type' => 'tel',
+                                        'pattern' => '[0-9]*',
+                                        'inputmode' => 'numeric',
+                                        'maxlength' => 20
                                     ]) ?>
                                 </div>
                                 <div class="text-center mt-4">
