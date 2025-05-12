@@ -70,8 +70,19 @@
 
                             <!-- Duration Range Slider -->
                             <div class="mb-4">
-                                <label for="durationRange" class="form-label fw-bold">Duration (Hours): <span id="durationValue">2</span></label>
-                                <input type="range" min="2" max="12" value="2" class="slider" name="duration" id="durationRange" step="0.5">
+                                <label for="durationRange" class="form-label fw-bold">
+                                    Duration (Hours): <span id="durationValue"><?= h($minDuration) ?></span>
+                                </label>
+                                <input
+                                    type="range"
+                                    min="<?= h($minDuration) ?>"
+                                    max="12"
+                                    value="<?= h($minDuration) ?>"
+                                    step="0.5"
+                                    class="slider"
+                                    name="duration"
+                                    id="durationRange"
+                                >
                             </div>
 
                             <br>
@@ -106,5 +117,5 @@
     durationOutput.innerText = durationSlider.value;
     durationSlider.oninput = function () {
         durationOutput.innerText = this.value;
-    }
+    };
 </script>
