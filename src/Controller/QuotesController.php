@@ -172,7 +172,7 @@ class QuotesController extends AppController
         $this->viewBuilder()->setLayout('public');
         $session = $this->getRequest()->getSession();
 
-        // Guard clauses
+        // guard: user must have completed step2
         if (!$session->check('Quote.customer')) {
             $this->Flash->error('Please enter your details first.');
             return $this->redirect(['action' => 'step1']);
@@ -183,15 +183,10 @@ class QuotesController extends AppController
             return $this->redirect(['action' => 'step2']);
         }
 
-        // ✅ Get the selected event's minimum duration
-        $eventId = $session->read('Quote.event_id');
-        $event = $this->fetchTable('Events')->get($eventId);
-        $minDuration = floatval($event->time_duration);
 
-        // Save this in view
-        $this->set(compact('minDuration'));
 
         if ($this->request->is(['post', 'put'])) {
+            // basic server‑side validation
             $data = $this->request->getData();
             $errors = [];
 
@@ -204,9 +199,8 @@ class QuotesController extends AppController
             if (empty($data['number_of_guest']) || $data['number_of_guest'] < 1) {
                 $errors[] = 'Guests must be at least 1.';
             }
-            $duration = isset($data['duration']) ? floatval($data['duration']) : 0;
-            if ($duration < $minDuration) {
-                $errors[] = "Duration must be at least {$minDuration} hours.";
+            if (empty($data['duration']) || $data['duration'] <= 0) {
+                $errors[] = 'Duration must be positive.';
             }
 
             if ($errors) {
@@ -218,6 +212,8 @@ class QuotesController extends AppController
                 return $this->redirect(['action' => 'step4']);
             }
         }
+
+        // no variables needed in the template, but keep method symmetrical
     }
 
 
@@ -333,11 +329,6 @@ class QuotesController extends AppController
         ));
     }
 
-
-    public function step6()
-    {
-        $this->viewBuilder()->setLayout('public');
-    }
 
 
 
