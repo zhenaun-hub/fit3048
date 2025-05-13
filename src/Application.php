@@ -35,15 +35,8 @@ use Authentication\Identifier\AbstractIdentifier;
 use Authentication\Identifier\IdentifierInterface;
 use Cake\Routing\Router;
 use Psr\Http\Message\ServerRequestInterface;
-use Cake\Http\Middleware\SessionCsrfProtectionMiddleware;
 use Cake\Http\Middleware\SecurityHeadersMiddleware;
-
-$securityHeaders = new SecurityHeadersMiddleware();
-$securityHeaders
-    ->setReferrerPolicy()
-    ->setXFrameOptions()
-    ->noOpen()
-    ->noSniff();
+use Cake\Http\Middleware\HttpsEnforcerMiddleware;
 
 /**
  * Application setup class.
@@ -84,7 +77,15 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
      */
     public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
     {
-        $middlewareQueue
+        $securityHeaders = new SecurityHeadersMiddleware();
+            $securityHeaders
+            ->setReferrerPolicy('same-origin')
+            ->setXFrameOptions('deny')
+            ->noSniff()
+            ->noOpen();
+
+            $middlewareQueue ->add($securityHeaders)
+
             // Catch any exceptions in the lower layers,
             // and make an error page/response
             ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
@@ -110,12 +111,14 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
 
             ->add(new SecurityHeadersMiddleware())
 
+            ->add($securityHeaders)
+
             // Cross Site Request Forgery (CSRF) Protection Middleware
             // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
             ->add(new CsrfProtectionMiddleware([
                 'httponly' => true,
             ]));
-
+            
 
         return $middlewareQueue;
     }
