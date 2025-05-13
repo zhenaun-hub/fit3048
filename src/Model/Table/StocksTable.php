@@ -51,6 +51,9 @@ class StocksTable extends Table
         $this->hasMany('Recipes', [
             'foreignKey' => 'stock_id',
         ]);
+
+        $this->addBehavior('StockReport');
+        $this->addBehavior('Timestamp');
     }
 
     /**

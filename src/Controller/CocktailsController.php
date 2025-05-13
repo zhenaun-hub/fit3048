@@ -169,8 +169,15 @@ class CocktailsController extends AppController
             foreach ($cocktail->recipes as $recipe) {
                 $needed = $recipe->quantity * $numCocktails;
                 $recipe->stock->quantity -= $needed;
-                $this->Cocktails->Recipes->Stocks->save($recipe->stock);
+                $this->Cocktails->Recipes->Stocks->save(    $recipe->stock,
+                    [
+                        'userId' => $this->Authentication->getIdentity()?->id,
+                        'action' => 'prebatch',
+                        'note'   => 'Pre‑batch ' . $cocktail->name
+                    ]);
             }
+
+
 
             // Increase the cocktail->quantity
             $cocktail->quantity += (int)round($numCocktails);
