@@ -25,17 +25,13 @@
                 </div>
             </div>
             <div class="col-md-4 text-end">
-                <!-- optional: if you’ll build an “add manual report” page -->
                 <?= $this->Html->link(
-                    '<i class="bi bi-plus-circle"></i> Add Manual Entry',
-                    ['action' => 'add'],
-                    ['class' => 'btn btn-warning', 'escape' => false]
-                ) ?>
-
-                <?= $this->Html->link(
-                    '<i class="bi bi-file-earmark-spreadsheet"></i> Export CSV',
-                    ['action' => 'export'],
-                    ['class' => 'btn btn-outline-dark', 'escape' => false]
+                    '<i class="bi bi-file-earmark-excel"></i> Export Excel',
+                    [
+                        'action' => 'exportExcel',
+                        '?'      => $this->request->getQueryParams()   // ← wrap in '?'!
+                    ],
+                    ['class' => 'btn btn-outline-success', 'escape' => false]
                 ) ?>
             </div>
         </div>
@@ -70,6 +66,7 @@
                 <th>Qty Δ(ml)</th>
                 <th>Action</th>
                 <th>Total Cost($)</th>
+                <th>Cost Excl. GST($)</th>
                 <th>Date/Time</th>
             </tr>
             </thead>
@@ -78,6 +75,7 @@
                 <?php
                 $unitCost  = $row->cost_after ?? $row->cost_before ?? 0;
                 $totalCost = abs($row->qty_change) * $unitCost;
+                $exclGST    = $totalCost / 1.1;
                 ?>
                 <tr>
                     <td><?= h($row->stock->name) ?></td>
@@ -85,7 +83,8 @@
                     <td class="text-end"><?= number_format($row->qty_change, 1) ?></td>
                     <td><?= h($row->action) ?></td>
                     <td class="text-end">$<?= number_format($totalCost, 2) ?></td>
-                    <td><?= $row->created->format('d M Y H:i') ?></td>
+                    <td class="text-end">$<?= number_format($exclGST, 2) ?></td>
+                    <td><?= $row->created->format('d M Y H:i') ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
