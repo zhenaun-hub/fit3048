@@ -21,8 +21,12 @@ use Cake\Routing\Router;
                     </h2>
                     <h3 class="h2 mb-2">Oops! Something went wrong.</h3>
                     <p class="mb-5">An internal server error occurred.</p>
-                    <a class="btn bsb-btn-5xl btn-dark rounded-pill px-5 fs-6 m-0" href="<?= Router::url('/') ?>"
-                       role="button">Back to Home</a>
+                    <?php
+                    $identity = $this->request->getAttribute('identity');
+                    $redirectUrl = $identity ? Router::url('/') : Router::url('/request-quote/step1');
+                    ?>
+                    <a class="btn bsb-btn-5xl btn-dark rounded-pill px-5 fs-6 m-0"
+                       href="<?= $redirectUrl ?>" role="button">Back to Home</a>
                 </div>
             </div>
         </div>
