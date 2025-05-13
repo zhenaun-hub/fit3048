@@ -75,7 +75,7 @@
                     <!-- Password (Do Not Prefill) -->
                     <div class="mb-3">
                         <?= $this->Form->label('password', 'Password', ['class' => 'fw-bold']) ?>
-                        <div class="p-2 rounded mb-1" style="background-color: #fff3cd;">
+                        <div class="p-2 rounded mb-1" style="background-color: #dbeafe;">
                             <small class="text-dark">
                                 Password must be at least 8 characters long and include both uppercase and lowercase letters.
                             </small>
