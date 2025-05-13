@@ -379,10 +379,14 @@ class QuotesController extends AppController
                 'phone' => $customerData['customer_contact_number']
             ],
             [
-                'dealname' => $eventPackage->package->package_name . ' - ' . $event->event_type,
+                'dealname' => $event->event_type . ' - ' . $eventPackage->package->package_name,
                 'amount' => $totalPrice,
                 'closedate' => (new \DateTime($eventData['date_of_event']))->format('Y-m-d'),
-                'description' => "Suburb: {$eventData['event_suburb']}, Duration: {$eventData['duration']}h, Guests: {$eventData['number_of_guest']}, Package: {$eventPackage->package->package_name}"
+                'description' =>
+                    "Suburb: {$eventData['event_suburb']}\n" .
+                    "Duration: {$eventData['duration']} hours\n" .
+                    "Guests: {$eventData['number_of_guest']}\n" .
+                    "Package: {$eventPackage->package->package_name}"
             ]
         );
     }
