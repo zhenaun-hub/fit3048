@@ -32,8 +32,7 @@ $this->assign('title', 'Stock Reports');
                     $<?= number_format($row->cost_after, 2) ?>
                 <?php endif; ?>
             </td>
-            <td><?= $row->created->nice('d M Y H:i') ?></td>
-        </tr>
+            <td><?= $row->created->format('d M Y H:i') ?></td>        </tr>
     <?php endforeach; ?>
     </tbody>
 </table>
