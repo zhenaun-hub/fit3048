@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\Core\Configure;
 
 /**
  * Quotes Controller
@@ -10,6 +11,10 @@ namespace App\Controller;
  */
 class QuotesController extends AppController
 {
+    // Tells CakePHP to load HubspotComponent.php from src/Controller/Component/
+    public $components = ['Hubspot'];
+
+
     /**
      * Index method
      *
@@ -334,6 +339,52 @@ class QuotesController extends AppController
     public function step6()
     {
         $this->viewBuilder()->setLayout('public');
+        $session = $this->getRequest()->getSession();
+
+        // Ensure session data exists
+        if (!$session->check('Quote.customer') || !$session->check('Quote.event_id') || !$session->check('Quote.eventDetails') || !$session->check('Quote.package_id')) {
+            $this->Flash->error('Session expired or incomplete data. Please start again.');
+            return $this->redirect(['action' => 'step1']);
+        }
+
+        // Load data
+        $customerData = $session->read('Quote.customer');
+        $eventData = $session->read('Quote.eventDetails');
+        $eventId = $session->read('Quote.event_id');
+        $packageId = $session->read('Quote.package_id');
+
+        $event = $this->fetchTable('Events')->get($eventId);
+        $eventPackage = $this->fetchTable('Eventpackages')->find()
+            ->where(['event_id' => $eventId, 'package_id' => $packageId])
+            ->contain(['Packages'])
+            ->firstOrFail();
+
+        // Price calculations
+        $pricePerHour = floatval($eventPackage->price);
+        $extraPricePerHour = floatval($eventPackage->extra_price ?? 0);
+        $duration = floatval($eventData['duration']);
+        $guests = intval($eventData['number_of_guest']);
+        $includedDuration = 4;
+        $extraHours = max($duration - $includedDuration, 0);
+        $perPersonCost = ($pricePerHour * $duration) + ($extraPricePerHour * $extraHours);
+        $totalPrice = $perPersonCost * $guests;
+
+        // Send to HubSpot
+        $this->loadComponent('Hubspot');
+        $this->Hubspot->sendQuoteToHubspot(
+            [
+                'firstname' => $customerData['customer_first_name'],
+                'lastname' => $customerData['customer_last_name'],
+                'email' => $customerData['customer_email'],
+                'phone' => $customerData['customer_contact_number']
+            ],
+            [
+                'dealname' => $eventPackage->package->package_name . ' - ' . $event->event_type,
+                'amount' => $totalPrice,
+                'closedate' => (new \DateTime($eventData['date_of_event']))->format('Y-m-d'),
+                'description' => "Suburb: {$eventData['event_suburb']}, Duration: {$eventData['duration']}h, Guests: {$eventData['number_of_guest']}, Package: {$eventPackage->package->package_name}"
+            ]
+        );
     }
 
 
