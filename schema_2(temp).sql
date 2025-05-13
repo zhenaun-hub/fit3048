@@ -73,7 +73,7 @@ ALTER TABLE eventpackages ADD COLUMN extra_price DECIMAL(10,2) DEFAULT 0;
 CREATE TABLE stock_reports (
                                id                INT AUTO_INCREMENT PRIMARY KEY,
                                stock_id          INT NOT NULL,
-                               action            ENUM('add','deplete','edit') NOT NULL,
+                               action            VARCHAR(32) NOT NULL,
                                qty_before        DECIMAL(12,3) NULL,
                                qty_after         DECIMAL(12,3) NULL,
                                qty_change        DECIMAL(12,3) NULL,
