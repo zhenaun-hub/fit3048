@@ -14,7 +14,17 @@
                 <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Add New User</h2>
 
-                    <!-- ✅ Create Form -->
+                    <!-- Centered Flash Message -->
+                    <div class="container">
+                        <?php $flashMessage = $this->Flash->render(); ?>
+                        <?php if (!empty($flashMessage)): ?>
+                            <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                                <?= $flashMessage ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Create Form -->
                     <?= $this->Form->create($user) ?>
 
                     <!-- First Name -->
@@ -73,6 +83,20 @@
                         ]) ?>
                     </div>
 
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('confirm_password', [
+                            'type' => 'password',
+                            'class' => 'form-control',
+                            'label' => [
+                                'text' => 'Confirm Password',
+                                'class' => 'fw-bold'
+                            ],
+                            'placeholder' => 'Confirm password...',
+                            'required' => true
+                        ]) ?>
+                    </div>
+
                     <!-- Role -->
                     <div class="mb-3">
                         <?= $this->Form->control('role', [
@@ -92,7 +116,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <!-- Confirm and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Confirm', [
                             'class' => 'btn btn-primary px-4',

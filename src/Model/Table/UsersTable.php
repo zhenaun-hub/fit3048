@@ -63,6 +63,21 @@ class UsersTable extends Table
             ->notEmptyString('password');
 
         $validator
+            ->add('confirm_password', 'custom', [
+                'rule' => function ($value, $context) {
+                    $password = $context['data']['password'] ?? null;
+
+                    // ✅ Only check if password is being changed (non-empty)
+                    if (!empty($password)) {
+                        return $value === $password;
+                    }
+
+                    return true; // allow confirm_password to be blank when no password entered
+                },
+                'message' => 'Passwords do not match.'
+            ]);
+
+        $validator
             ->scalar('first_name')
             ->maxLength('first_name', 65)
             ->requirePresence('first_name', 'create')

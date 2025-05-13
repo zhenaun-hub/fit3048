@@ -109,10 +109,12 @@ class UsersController extends AppController
 
             // ✅ Only update the password if a new one is provided
             if (empty($data['password'])) {
-                unset($data['password']);
+                unset($data['password'], $data['confirm_password']);
             }
 
-            $user = $this->Users->patchEntity($user, $data);
+            $user = $this->Users->patchEntity($user, $data, [
+                'validate' => 'default'
+            ]);
 
             if ($this->Users->save($user)) {
                 $this->Flash->success(__('The user has been updated.'));
