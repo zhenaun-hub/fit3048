@@ -71,15 +71,18 @@
 
                     <!-- Password -->
                     <div class="mb-3">
+                        <?= $this->Form->label('password', 'Password', ['class' => 'fw-bold']) ?>
+                        <div class="p-2 rounded mb-1" style="background-color: #fff3cd;">
+                            <small class="text-dark">
+                                Password must be at least 8 characters long and include both uppercase and lowercase letters.
+                            </small>
+                        </div>
                         <?= $this->Form->control('password', [
                             'type' => 'password',
                             'class' => 'form-control',
-                            'label' => [
-                                'text' => 'Password',
-                                'class' => 'fw-bold'
-                            ],
                             'placeholder' => 'Enter password...',
-                            'required' => true
+                            'required' => true,
+                            'label' => false
                         ]) ?>
                     </div>
 
