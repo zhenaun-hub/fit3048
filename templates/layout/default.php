@@ -127,6 +127,9 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         <li>
                             <?= $this->Html->link('Event Reports', ['controller' => 'EventReports', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
                         </li>
+                        <li>
+                            <?= $this->Html->link('Stock Reports', ['controller' => 'StockReports', 'action' => 'index'], ['class' => 'dropdown-item']) ?>
+                        </li>
                     </ul>
                 </li>
 
@@ -299,6 +302,12 @@ $cakeDescription = 'Cockatoo Cocktail System';
                         <li>
                             <?= $this->Html->link('Event Reports',
                                 ['controller' => 'EventReports', 'action' => 'index'],
+                                ['class' => 'nav-link sidebar-subitem', 'style' => 'background-color: #A0A0A0; color: #fff;
+                                margin-top: 5px; margin-bottom: 5px;']
+                            ) ?>
+                        </li><li>
+                            <?= $this->Html->link('Stock Reports',
+                                ['controller' => 'StockReports', 'action' => 'index'],
                                 ['class' => 'nav-link sidebar-subitem', 'style' => 'background-color: #A0A0A0; color: #fff;
                                 margin-top: 5px; margin-bottom: 5px;']
                             ) ?>
