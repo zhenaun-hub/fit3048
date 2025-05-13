@@ -314,13 +314,9 @@ class QuotesController extends AppController
         $extraPricePerHour = floatval($eventPackage->extra_price ?? 0);
         $duration = floatval($eventData['duration']);
         $guests = intval($eventData['number_of_guest']);
-        $includedDuration = 4;
-        $extraHours = max($duration - $includedDuration, 0);
 
-        // Total cost per person
-        $perPersonCost = ($pricePerHour * $duration) + ($extraPricePerHour * $extraHours);
-
-        // Final total cost
+        // Final total cost (excluding extra hour pricing)
+        $perPersonCost = $pricePerHour * $duration;
         $totalPrice = $perPersonCost * $guests;
 
         $this->set(compact(
@@ -329,7 +325,6 @@ class QuotesController extends AppController
             'eventPackage',
             'pricePerHour',
             'extraPricePerHour',
-            'extraHours',
             'guests',
             'duration',
             'totalPrice'
