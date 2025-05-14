@@ -315,9 +315,14 @@ class QuotesController extends AppController
         $duration = floatval($eventData['duration']);
         $guests = intval($eventData['number_of_guest']);
 
-        // Final total cost (excluding extra hour pricing)
-        $perPersonCost = $pricePerHour * $duration;
-        $totalPrice = $perPersonCost * $guests;
+        // Use event's minimum duration
+        $includedDuration = floatval($this->fetchTable('Events')->get($eventId)->time_duration);
+        $extraHours = max($duration - $includedDuration, 0);
+
+        // New calculation logic
+        $baseCost = $guests * $pricePerHour * $includedDuration;
+        $extraCost = $guests * $extraPricePerHour * $extraHours;
+        $totalPrice = $baseCost + $extraCost;
 
         $minPrice = floatval($eventPackage->package->min_price);
         $showMinPriceWarning = $totalPrice < $minPrice;
@@ -328,6 +333,10 @@ class QuotesController extends AppController
             'eventPackage',
             'pricePerHour',
             'extraPricePerHour',
+            'includedDuration',
+            'extraHours',
+            'baseCost',
+            'extraCost',
             'guests',
             'duration',
             'totalPrice',
@@ -364,10 +373,15 @@ class QuotesController extends AppController
         $extraPricePerHour = floatval($eventPackage->extra_price ?? 0);
         $duration = floatval($eventData['duration']);
         $guests = intval($eventData['number_of_guest']);
-        $includedDuration = 4;
+
+        // Use event's minimum duration
+        $includedDuration = floatval($event->time_duration);
         $extraHours = max($duration - $includedDuration, 0);
-        $perPersonCost = ($pricePerHour * $duration) + ($extraPricePerHour * $extraHours);
-        $totalPrice = $perPersonCost * $guests;
+
+        // New calculation logic
+        $baseCost = $guests * $pricePerHour * $includedDuration;
+        $extraCost = $guests * $extraPricePerHour * $extraHours;
+        $totalPrice = $baseCost + $extraCost;
 
         // Send to HubSpot
         $this->loadComponent('Hubspot');
