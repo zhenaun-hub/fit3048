@@ -19,7 +19,8 @@ class CocktailsController extends AppController
     public function index()
     {
         $query = $this->Cocktails->find()
-            ->contain(['Recipes']);
+            ->contain(['Recipes'])
+            ->where(['archived' => 0]);
 
         $cocktails = $this->paginate($query);
 
@@ -110,22 +111,24 @@ class CocktailsController extends AppController
         $this->request->allowMethod(['post', 'delete']);
 
         try {
-            $cocktail = $this->Cocktails->get($id, ['contain' => ['Recipes']]);
+            $cocktail = $this->Cocktails->get($id);   // no need to contain recipes
 
-            if ($this->Cocktails->delete($cocktail)) {
-                $this->Flash->success(__('The cocktail and its ingredients have been deleted.'));
+            // soft‑delete
+            $cocktail->archived = 1;
+
+            if ($this->Cocktails->save($cocktail)) {
+                $this->Flash->success(__('The cocktail has been archived. '
+                    . 'It will disappear from lists but remain in history.'));
             } else {
-                $this->Flash->error(__('The cocktail could not be deleted. Please, try again.'));
+                $this->Flash->error(__('The cocktail could not be archived. Please, try again.'));
             }
 
         } catch (\Exception $e) {
-            $this->Flash->error(__('Error occurred: ' . $e->getMessage()));
+            $this->Flash->error(__('Error occurred: {0}', $e->getMessage()));
         }
 
         return $this->redirect(['action' => 'index']);
     }
-
-
 
     public function prebatch(int $id = null)
     {
