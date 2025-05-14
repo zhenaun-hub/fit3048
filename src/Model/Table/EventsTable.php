@@ -72,6 +72,7 @@ class EventsTable extends Table
 
         $validator
             ->decimal('time_duration')
+            ->greaterThanOrEqual('time_duration', 0, 'Duration must be zero or positive.')
             ->allowEmptyString('time_duration');
 
         $validator
