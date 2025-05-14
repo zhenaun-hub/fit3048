@@ -58,8 +58,15 @@
                                 <div class="col-md-6 mb-3">
                                     <?= $this->Form->control('event_suburb', [
                                         'label' => ['text' => 'Suburb', 'class' => 'form-label fw-bold'],
-                                        'class' => 'form-control'
+                                        'class' => 'form-control',
+                                        'list' => 'suburbList',
+                                        'autocomplete' => 'off'
                                     ]) ?>
+                                    <datalist id="suburbList">
+                                        <?php foreach ($suburbs as $suburb): ?>
+                                            <option value="<?= h($suburb) ?>"></option>
+                                        <?php endforeach; ?>
+                                    </datalist>
                                 </div>
                             </div>
                             <!-- Number of Guests Range Slider -->

@@ -191,7 +191,14 @@ class QuotesController extends AppController
         $eventId = $session->read('Quote.event_id');
         $event = $this->fetchTable('Events')->get($eventId);
         $minDuration = floatval($event->time_duration);
-        $this->set(compact('minDuration')); // Pass to view
+        $suburbs = [
+            'Melbourne', 'Geelong', 'Ballarat', 'Bendigo', 'Shepparton', 'Warrnambool',
+            'Traralgon', 'Wodonga', 'Sunbury', 'Frankston', 'Dandenong', 'Melton',
+            'Mildura', 'Pakenham', 'Cranbourne', 'Rowville', 'Berwick', 'Hoppers Crossing',
+            'Reservoir', 'Epping'
+        ];
+
+        $this->set(compact('minDuration', 'suburbs'));
 
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
