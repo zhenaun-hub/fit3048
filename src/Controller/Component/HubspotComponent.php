@@ -19,17 +19,26 @@ class HubspotComponent extends Component
         ];
 
         // 1. Create or update contact (using email as unique identifier)
+        $contactEmail = urlencode($contactData['email']);
+        $transformedContactData = array_map(
+            fn($k, $v) => ['property' => $k, 'value' => $v],
+            array_keys($contactData),
+            $contactData
+        );
+
         $contactResponse = $http->post(
-            'https://api.hubapi.com/crm/v3/objects/contacts',
-            json_encode(['properties' => $contactData]),
+            "https://api.hubapi.com/contacts/v1/contact/createOrUpdate/email/{$contactEmail}",
+            json_encode(['properties' => $transformedContactData]),
             ['headers' => $headers]
         );
 
         if ($contactResponse->getStatusCode() >= 400) {
+            $errorBody = (string)$contactResponse->getBody();
+            \Cake\Log\Log::write('error', 'HubSpot Contact Creation Failed: ' . $errorBody);
             throw new \Exception('Failed to create contact in HubSpot.');
         }
 
-        $contactId = json_decode((string)$contactResponse->getBody(), true)['id'];
+        $contactId = json_decode((string)$contactResponse->getBody(), true)['vid'] ?? null;
 
         // 2. Create deal
         $dealResponse = $http->post(
@@ -39,6 +48,8 @@ class HubspotComponent extends Component
         );
 
         if ($dealResponse->getStatusCode() >= 400) {
+            $errorBody = (string)$dealResponse->getBody();
+            \Cake\Log\Log::write('error', 'HubSpot Deal Creation Failed: ' . $errorBody);
             throw new \Exception('Failed to create deal in HubSpot.');
         }
 
