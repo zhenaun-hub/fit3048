@@ -6,7 +6,7 @@
         <hr class="w-25 mx-auto mb-4">
 
         <!-- Text message -->
-        <p class="fs-5 text-black">We have received your request and we will be in contact very soon.</p>
+        <p class="fs-5 text-black">We have received your request and will contact you very soon.</p>
 
         <!-- Back to Quote Button -->
         <?= $this->Html->link('Back to Top', '/request-quote', [
