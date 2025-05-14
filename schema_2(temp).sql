@@ -123,7 +123,7 @@ CREATE TABLE cocktail_reports (
 );
 
 ALTER TABLE categories ADD sort_order INT NOT NULL DEFAULT 0;
--- Seed existing rows:
-UPDATE categories SET sort_order = id;      -- simple ascending
+
+UPDATE categories SET sort_order = id;
 
 
