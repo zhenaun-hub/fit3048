@@ -7,6 +7,16 @@
                 <hr class="w-100 mx-auto mb-4" />
             </div>
 
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-primary" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+
             <ul class="list-group">
                 <?php foreach ($categories as $cat): ?>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
