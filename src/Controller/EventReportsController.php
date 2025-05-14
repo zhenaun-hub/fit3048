@@ -114,6 +114,11 @@ class EventReportsController extends AppController
         ]);
 
         if ($this->request->is(['patch', 'post', 'put'])) {
+
+            // Step 1: Remove all existing items
+            $this->EventReports->EventReportItems->deleteAll(['event_report_id' => $id]);
+
+            // Step 2: Patch new data
             $eventReport = $this->EventReports->patchEntity(
                 $eventReport,
                 $this->request->getData(),

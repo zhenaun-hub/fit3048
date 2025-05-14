@@ -82,7 +82,7 @@
                                     <?= $this->Form->control("event_report_items.$i.cost", [
                                         'label' => false,
                                         'type' => 'number',
-                                        'step' => '1', // ✅ 整数步长
+                                        'step' => '0.01',
                                         'class' => 'form-control cost-input',
                                         'data-index' => $i,
                                     ]) ?>
@@ -143,7 +143,7 @@
         costInputs.forEach(input => {
             input.addEventListener('input', function() {
                 const index = this.getAttribute('data-index');
-                const cost = parseFloat(this.value) || 0;
+                const cost = parseFloat(this.value.replace(/[^0-9.]/g, '')) || 0;
                 const costBeforeTax = cost / 1.1;
 
                 const taxInput = document.getElementById('cost-before-tax-' + index);
