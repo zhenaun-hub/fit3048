@@ -57,6 +57,7 @@
 
 <?php
 $totalCost = 0;
+$totalCostBeforeTax = 0;
 $cocktailSummary = [];
 
 // Aggregate data
@@ -65,13 +66,18 @@ foreach ($eventReports as $report) {
         $cocktailName = $item->cocktail->name ?? 'Unknown';
         $cocktailSummary[$cocktailName]['qty'] = ($cocktailSummary[$cocktailName]['qty'] ?? 0) + $item->quantity;
         $cocktailSummary[$cocktailName]['cost'] = ($cocktailSummary[$cocktailName]['cost'] ?? 0) + $item->cost;
+        $cocktailSummary[$cocktailName]['costBeforeTax'] = ($cocktailSummary[$cocktailName]['costBeforeTax'] ?? 0) + ($item->cost / 1.1);
         $totalCost += $item->cost;
+        $totalCostBeforeTax += ($item->cost / 1.1);
     }
 }
 ?>
 
 <!-- Total and Cocktail Summary -->
-<div class="summary-title">Total Cost for All Events: $<?= number_format($totalCost, 2) ?></div>
+<div class="summary-title">
+    Total Cost for All Events: $<?= number_format($totalCost, 2) ?><br>
+    Total Cost Before Tax: $<?= number_format($totalCostBeforeTax, 2) ?>
+</div>
 
 <?php if (!empty($cocktailSummary)): ?>
     <table>
@@ -80,6 +86,7 @@ foreach ($eventReports as $report) {
             <th>Cocktail</th>
             <th>Total Quantity</th>
             <th>Total Cost ($)</th>
+            <th>Total Cost excl.GST($)</th>
         </tr>
         </thead>
         <tbody>
@@ -88,6 +95,7 @@ foreach ($eventReports as $report) {
                 <td><?= h($cocktail) ?></td>
                 <td><?= $data['qty'] ?></td>
                 <td><?= number_format($data['cost'], 2) ?></td>
+                <td><?= number_format($data['costBeforeTax'], 2) ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
@@ -98,9 +106,17 @@ foreach ($eventReports as $report) {
 
 <!-- Detailed Event Reports -->
 <?php foreach ($eventReports as $report): ?>
+    <?php
+    $reportTotalCost = 0;
+    foreach ($report->event_report_items as $item) {
+        $reportTotalCost += $item->cost;
+    }
+    $reportTotalCostBeforeTax = $reportTotalCost / 1.1;
+    ?>
     <div class="report-block">
         <p><strong>Event:</strong> <?= h($report->customer_event) ?> (<?= h($report->event_date->format('d M Y')) ?>)</p>
         <p><strong>Type:</strong> <?= h($report->event->event_type ?? 'N/A') ?></p>
+        <p><strong>Total Cost:</strong> $<?= number_format($reportTotalCost, 2) ?> | <strong>Cost excl.GST($)</strong> $<?= number_format($reportTotalCostBeforeTax, 2) ?></p>
         <?php if (!empty($report->notes)): ?>
             <p><strong>Notes:</strong> <?= h($report->notes) ?></p>
         <?php endif; ?>
@@ -112,6 +128,7 @@ foreach ($eventReports as $report) {
                     <th>Cocktail</th>
                     <th>Qty</th>
                     <th>Cost ($)</th>
+                    <th>Cost excl.GST($)</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -120,10 +137,12 @@ foreach ($eventReports as $report) {
                         <td><?= h($item->cocktail->name ?? 'Unknown') ?></td>
                         <td><?= h($item->quantity) ?></td>
                         <td><?= number_format($item->cost, 2) ?></td>
+                        <td><?= number_format($item->cost / 1.1, 2) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
             </table>
         <?php endif; ?>
     </div>
+
 <?php endforeach; ?>
