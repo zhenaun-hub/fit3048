@@ -109,4 +109,17 @@ CREATE TABLE event_report_items (
                                     FOREIGN KEY (cocktail_id) REFERENCES cocktails(id) ON DELETE CASCADE
 );
 
+CREATE TABLE cocktail_reports (
+                                  id            INT AUTO_INCREMENT PRIMARY KEY,
+                                  cocktail_id   INT NOT NULL,
+                                  action        ENUM('prebatch','pouch_deplete') NOT NULL,
+                                  qty_change    DECIMAL(12,2)          NOT NULL,   -- + = prebatch, – = pouch depletion
+                                  cost_each     DECIMAL(10,2)          NULL,       -- optional snapshot of COGS per cocktail
+                                  moved_by      INT                    NULL,       -- users.id
+                                  note          TEXT                   NULL,
+                                  created       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                                  FOREIGN KEY (cocktail_id) REFERENCES cocktails(id) ON UPDATE CASCADE,
+                                  FOREIGN KEY (moved_by)   REFERENCES users(id)      ON UPDATE CASCADE
+);
+
 

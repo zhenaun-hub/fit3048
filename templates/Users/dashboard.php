@@ -132,6 +132,19 @@
                                     ['class' => 'dashboard-button', 'escape' => false]) ?>
                             </div>
                         </div>
+                    </div><div class="col-md-4 mb-4">
+                        <div class="card card-thick shadow-sm border-0">
+                            <div class="card-body">
+                                <p class="dashboard-section-title">
+                                    <i class="fa-solid fa-file-invoice-dollar fa-2x mb-2 icon-above"></i><br>
+                                    Cocktail Reports
+                                </p>
+
+                                <?= $this->Html->link('<i class="bi bi-bar-chart me-1"></i> Go to Cocktail Reports >',
+                                    ['controller' => 'CocktailReports', 'action' => 'index'],
+                                    ['class' => 'dashboard-button', 'escape' => false]) ?>
+                            </div>
+                        </div>
                     </div>
 
 
