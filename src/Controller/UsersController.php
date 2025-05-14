@@ -3,8 +3,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\I18n\FrozenTime;
 use Cake\Mailer\Mailer;
 use Cake\Routing\Router;
+use Cake\Utility\Security;
 
 
 /**
@@ -207,11 +209,20 @@ class UsersController extends AppController
             $user = $this->Users->find()->where(['email' => $email])->first();
 
             if ($user) {
+
+                $token = bin2hex(Security::randomBytes(16));
+                $expiry = FrozenTime::now() -> addHours(24);
+
+                $user-> password_reset_token = $token;
+                $user -> password_reset_expiry = $expiry;
+
+                if($this->Users->save($user)){
                 $resetLink = Router::url([
                     'controller' => 'Users',
                     'action' => 'resetPassword',
-                    base64_encode((string)$user->id)
+                    $token
                 ], true);
+            }
 
                 $mailer = new Mailer('default');
                 $mailer->setTo($user->email)
@@ -240,16 +251,20 @@ class UsersController extends AppController
 
     public function resetPassword($token = null)
     {
-        $id = base64_decode($token);
-        $user = $this->Users->get($id);
+        
+        $user = $this->Users->find()
+        ->where(['password_reset_token' => $token])
+        ->first();
 
-        if (!$user) {
+        if (!$user || FrozenTime::now() > $user->password_reset_expiry) {
             $this->Flash->error(__('Invalid reset link.'));
             return $this->redirect(['action' => 'login']);
         }
 
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
+            $user->password_reset_token = null;
+            $user->password_reset_expiry = null;
 
             if ($data['password'] !== $data['confirm_password']) {
                 $this->Flash->error(__('Passwords do not match.'));

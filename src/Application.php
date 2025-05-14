@@ -37,6 +37,7 @@ use Cake\Routing\Router;
 use Psr\Http\Message\ServerRequestInterface;
 use Cake\Http\Middleware\SecurityHeadersMiddleware;
 use Cake\Http\Middleware\HttpsEnforcerMiddleware;
+use Cake\Http\Middleware\CspMiddleware;
 
 /**
  * Application setup class.
@@ -84,11 +85,22 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
             ->noSniff()
             ->noOpen();
 
-            $middlewareQueue ->add($securityHeaders)
+            $csp = new CspMiddleware([
+            'script-src' => [
+            'allow' => [
+            'https://cdn.jsdelivr.net',
+            ],
+            'self' => true,
+            'unsafe-inline' => false,
+            'unsafe-eval' => false,
+        ],
+    ]);
+
+            
 
             // Catch any exceptions in the lower layers,
             // and make an error page/response
-            ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
+            $middlewareQueue->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
 
             // Handle plugin/theme assets like CakePHP normally does.
             ->add(new AssetMiddleware([
@@ -119,6 +131,8 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
                 'httponly' => true,
             ]));
             
+            $middlewareQueue ->add($securityHeaders);
+            $middlewareQueue->add($csp);
 
         return $middlewareQueue;
     }
