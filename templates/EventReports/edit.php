@@ -51,7 +51,7 @@
             <div class="card-body">
                 <h5 class="card-title">Consumed Cocktails</h5>
 
-                <div class="table-responsive">
+                <div id="item-container" class="table-responsive">
                     <table class="table table-bordered mt-3">
                         <thead>
                         <tr>
@@ -59,11 +59,13 @@
                             <th>Quantity</th>
                             <th>Cost ($)</th>
                             <th>Cost excl.GST($)</th>
+                            <th></th>
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="item-body">
+                        <?php $index = 0; ?>
                         <?php foreach ($eventReport->event_report_items as $i => $item): ?>
-                            <tr>
+                            <tr class="item-row">
                                 <td>
                                     <?= $this->Form->control("event_report_items.$i.cocktail_id", [
                                         'label' => false,
@@ -96,12 +98,20 @@
                                         readonly
                                     >
                                 </td>
-
+                                <td>
+                                    <button type="button" class="btn btn-danger btn-sm remove-item">✖</button>
+                                </td>
                             </tr>
+                            <?php $index++; ?>
                         <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
+
+                <div class="mt-2">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addItem()">+ Add Another Row</button>
+                </div>
+
             </div>
         </div>
 
@@ -154,3 +164,71 @@
         });
     });
 </script>
+
+<script>
+    let itemIndex = <?= $index ?>; // start after the last existing index
+
+    // Recalculate GST-free cost
+    function bindCostEvents() {
+        document.querySelectorAll('.cost-input').forEach(input => {
+            input.addEventListener('input', function () {
+                const index = this.getAttribute('data-index');
+                const cost = parseFloat(this.value.replace(/[^0-9.]/g, '')) || 0;
+                const costBeforeTax = cost / 1.1;
+                const taxInput = document.getElementById('cost-before-tax-' + index);
+                if (taxInput) {
+                    taxInput.value = '$' + costBeforeTax.toFixed(2);
+                }
+            });
+        });
+    }
+
+    // Remove row
+    function bindRemoveButtons() {
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.onclick = function () {
+                this.closest('.item-row').remove();
+            };
+        });
+    }
+
+    function addItem() {
+        const tbody = document.getElementById('item-body');
+        const row = document.createElement('tr');
+        row.className = 'item-row';
+
+        row.innerHTML = `
+            <td>
+                <select name="event_report_items[${itemIndex}][cocktail_id]" class="form-select" required>
+                    <option value="">-- Select Cocktail --</option>
+                    <?php foreach ($cocktails as $id => $name): ?>
+                        <option value="<?= $id ?>"><?= h($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td>
+                <input type="number" name="event_report_items[${itemIndex}][quantity]" class="form-control" min="1" required>
+            </td>
+            <td>
+                <input type="number" name="event_report_items[${itemIndex}][cost]" class="form-control cost-input" data-index="${itemIndex}" step="0.01" required>
+            </td>
+            <td>
+                <input type="text" id="cost-before-tax-${itemIndex}" class="form-control cost-before-tax" value="$0.00" readonly>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger btn-sm remove-item">✖</button>
+            </td>
+        `;
+
+        tbody.appendChild(row);
+        bindCostEvents();
+        bindRemoveButtons();
+        itemIndex++;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        bindCostEvents();
+        bindRemoveButtons();
+    });
+</script>
+

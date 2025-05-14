@@ -86,7 +86,7 @@ foreach ($eventReports as $report) {
             <th>Cocktail</th>
             <th>Total Quantity</th>
             <th>Total Cost ($)</th>
-            <th>Cost excl.GST($)</th>
+            <th>Total Cost excl.GST($)</th>
         </tr>
         </thead>
         <tbody>

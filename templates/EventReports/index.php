@@ -72,7 +72,7 @@
                 <th>Date</th>
                 <th>Event Type</th>
                 <th>Total Cost</th>
-                <th>Cost excl.GST($)</th>
+                <th>Total Cost (excl.GST)</th>
                 <th>Actions</th>
             </tr>
             </thead>
