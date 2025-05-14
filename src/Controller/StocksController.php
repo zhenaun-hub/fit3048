@@ -182,6 +182,13 @@ class StocksController extends AppController
             // Pre-fill category_id
             $data['category_id'] = $categoryId;
 
+            $gstMode = $data['gst_mode'] ?? 'incl';
+            unset($data['gst_mode']);                // not a DB column
+
+            if ($gstMode === 'excl' && isset($data['cost'])) {
+                $data['cost'] = round((float)$data['cost'] * 1.1, 2);   // make it GST‑incl
+            }
+
             // Save Stock
             $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {
@@ -279,6 +286,12 @@ class StocksController extends AppController
                 $data['cost_per_ml'] = (float)$data['cost'] / (float)$data['size'];
             }
 
+            $gstMode = $data['gst_mode'] ?? 'incl';
+            unset($data['gst_mode']);                // not a DB column
+
+            if ($gstMode === 'excl' && isset($data['cost'])) {
+                $data['cost'] = round((float)$data['cost'] * 1.1, 2);   // make it GST‑incl
+            }
             // Patch & save
             $stock = $this->Stocks->patchEntity($stock, $data);
             if ($this->Stocks->save($stock)) {

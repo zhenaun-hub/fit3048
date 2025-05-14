@@ -111,6 +111,20 @@
                         </div>
                     </div>
 
+                    <!-- GST toggle -->
+                    <div class="mb-2">
+                        <label class="fw-bold me-2">Cost mode</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="gst_mode" id="gstIncl" value="incl" checked>
+                            <label class="form-check-label" for="gstIncl">Including GST</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio"
+                                   name="gst_mode" id="gstExcl" value="excl">
+                            <label class="form-check-label" for="gstExcl">Excluding GST</label>
+                        </div>
+                    </div>
                     <!-- Cost -->
                     <div class="mb-3">
                         <?= $this->Form->control('cost', [
