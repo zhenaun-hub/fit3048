@@ -61,6 +61,10 @@ CREATE TABLE cocktails (
                            image VARCHAR(255)
 );
 
+ALTER TABLE cocktails
+    ADD archived TINYINT(1) NOT NULL DEFAULT 0;
+CREATE INDEX idx_cocktails_archived ON cocktails(archived);
+
 -- RECIPES
 CREATE TABLE recipes (
                          stock_id INT NOT NULL,
