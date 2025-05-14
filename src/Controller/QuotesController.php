@@ -319,6 +319,9 @@ class QuotesController extends AppController
         $perPersonCost = $pricePerHour * $duration;
         $totalPrice = $perPersonCost * $guests;
 
+        $minPrice = floatval($eventPackage->package->min_price);
+        $showMinPriceWarning = $totalPrice < $minPrice;
+
         $this->set(compact(
             'customerData',
             'eventData',
@@ -327,7 +330,9 @@ class QuotesController extends AppController
             'extraPricePerHour',
             'guests',
             'duration',
-            'totalPrice'
+            'totalPrice',
+            'showMinPriceWarning',
+            'minPrice'
         ));
     }
 

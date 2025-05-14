@@ -32,6 +32,13 @@
                     </tbody>
                 </table>
                 <div class="text-end mt-3">
+                    <?php if (!empty($showMinPriceWarning)): ?>
+                        <div class="text-danger small fw-semibold mb-2">
+                            ⚠️ The current total ($<?= number_format($totalPrice, 2) ?>) is below the minimum required package spend of $<?= number_format($minPrice, 2) ?>.
+                            <br> Please adjust the number of guests or hours to meet the minimum spend.
+                        </div>
+                    <?php endif; ?>
+
                     <div class="total-price">Total Price: $<?= number_format($totalPrice, 2) ?></div>
                 </div>
             </div>
