@@ -176,7 +176,7 @@ class CocktailsController extends AppController
                 $this->Cocktails->Recipes->Stocks->save($recipe->stock, [
                     'userId' => $this->Authentication->getIdentity()?->id,
                     'action' => 'prebatch',
-                    'note'   => "Pre‑batch {$cocktail->name}"
+                    'note'   => "Prebatch {$cocktail->name}"
                 ]);
             }
 
@@ -191,7 +191,7 @@ class CocktailsController extends AppController
                 'qty_change'  =>  $numCocktails,
                 'cost_each'   =>  $costEach,
                 'moved_by'    =>  $this->Authentication->getIdentity()?->id,
-                'note'        =>  "{$pouches} × 1 L pouches",
+                'note'        =>  "{$pouches} × 1L pouches",
             ]));
 
             $conn->commit();
@@ -246,7 +246,7 @@ class CocktailsController extends AppController
                 'action'      => 'pouch_deplete',
                 'qty_change'  => -$numCocktails,
                 'moved_by'    => $this->Authentication->getIdentity()?->id,
-                'note'        => "{$pouches} × 1 L pouches removed",
+                'note'        => "{$pouches} × 1L pouches removed",
             ]));
 
             $conn->commit();

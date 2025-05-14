@@ -3,7 +3,7 @@ use Cake\ORM\TableRegistry;
 
 // ✅ Try to load categories globally
 try {
-    $categories = TableRegistry::getTableLocator()->get('Categories')->find('all')->toArray();
+    $categories = TableRegistry::getTableLocator()->get('Categories')->find()->where(['Categories.archived' => 0])->toArray();
 } catch (\Exception $e) {
     $categories = []; // ✅ If categories table is empty, set to empty array
 }
