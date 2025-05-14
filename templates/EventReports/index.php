@@ -72,6 +72,7 @@
                 <th>Date</th>
                 <th>Event Type</th>
                 <th>Total Cost</th>
+                <th>Cost excl.GST($)</th>
                 <th>Actions</th>
             </tr>
             </thead>
@@ -82,12 +83,14 @@
                 foreach ($report->event_report_items as $item) {
                     $totalCost += $item->cost;
                 }
+                $costBeforeTax = $totalCost / 1.1;
                 ?>
                 <tr>
                     <td><?= h($report->customer_event) ?></td>
                     <td><?= h($report->event_date->format('d/m/Y')) ?></td>
                     <td><?= h($report->event->event_type ?? 'N/A') ?></td>
                     <td>$<?= number_format($totalCost, 2) ?></td>
+                    <td>$<?= number_format($costBeforeTax, 2) ?></td>
                     <td class="d-flex gap-2">
                         <?= $this->Html->link('View Consumed Products', ['action' => 'view', $report->id], ['class' => 'btn btn-info btn-sm']) ?>
                         <?= $this->Html->link('Edit', ['action' => 'edit', $report->id], ['class' => 'btn btn-success btn-sm']) ?>
