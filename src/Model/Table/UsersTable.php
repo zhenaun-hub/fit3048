@@ -61,24 +61,28 @@ class UsersTable extends Table
             ->maxLength('password', 65)
             ->requirePresence('password', 'create')
             ->notEmptyString('password')
-            ->add('password','custom', [
+            ->add('password', 'custom', [
+                'rule' => function ($value) {
+                    // Enforce at least 8 chars, 1 lowercase, 1 uppercase
+                    return (bool)preg_match('/^(?=.*[a-z])(?=.*[A-Z]).{8,}$/', $value);
+                },
+                'message' => 'Password must be at least 8 characters long and include both uppercase and lowercase letters.'
+            ]);
+
+        $validator
+            ->add('confirm_password', 'custom', [
                 'rule' => function ($value, $context) {
-                if(strlen($value) < 8) {
-                    return 'Password must be atleast 8 characters long';
-                }
-                if (!preg_match('/[A-Z]/', $value)) {
-                    return 'Password must include at least one uppercase letter.';
-                }
-                if (!preg_match('/[0-9]/', $value)) {
-                    return 'Password must include at least one number.';
-                }
-                if (!preg_match('/[\W]/', $value)) {
-                    return 'Password must include at least one special character.';
-                }
-                return true;
-            },
-            'message' => 'Passwords need to be greater than 8 characters and contain one number, one uppercase letter and one special character'
-]);
+                    $password = $context['data']['password'] ?? null;
+
+                    // ✅ Only check if password is being changed (non-empty)
+                    if (!empty($password)) {
+                        return $value === $password;
+                    }
+
+                    return true; // allow confirm_password to be blank when no password entered
+                },
+                'message' => 'Passwords do not match.'
+            ]);
 
         $validator
             ->scalar('first_name')

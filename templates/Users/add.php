@@ -14,7 +14,17 @@
                 <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Add New User</h2>
 
-                    <!-- ✅ Create Form -->
+                    <!-- Centered Flash Message -->
+                    <div class="container">
+                        <?php $flashMessage = $this->Flash->render(); ?>
+                        <?php if (!empty($flashMessage)): ?>
+                            <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                                <?= $flashMessage ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Create Form -->
                     <?= $this->Form->create($user) ?>
 
                     <!-- First Name -->
@@ -61,14 +71,31 @@
 
                     <!-- Password -->
                     <div class="mb-3">
+                        <?= $this->Form->label('password', 'Password', ['class' => 'fw-bold']) ?>
+                        <div class="p-2 rounded mb-1" style="background-color: #dbeafe;">
+                            <small class="text-dark">
+                                Password must be at least 8 characters long and include both uppercase and lowercase letters.
+                            </small>
+                        </div>
                         <?= $this->Form->control('password', [
                             'type' => 'password',
                             'class' => 'form-control',
+                            'placeholder' => 'Enter password...',
+                            'required' => true,
+                            'label' => false
+                        ]) ?>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('confirm_password', [
+                            'type' => 'password',
+                            'class' => 'form-control',
                             'label' => [
-                                'text' => 'Password',
+                                'text' => 'Confirm Password',
                                 'class' => 'fw-bold'
                             ],
-                            'placeholder' => 'Enter password...',
+                            'placeholder' => 'Confirm password...',
                             'required' => true
                         ]) ?>
                         <p style="font-size: 0.9em; color: #666;">
@@ -95,7 +122,7 @@
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <!-- Confirm and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Confirm', [
                             'class' => 'btn btn-primary px-4',

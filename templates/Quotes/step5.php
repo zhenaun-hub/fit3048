@@ -21,11 +21,11 @@
                         <td><?= h($eventData['number_of_guest']) ?></td>
                     </tr>
                     <tr>
-                        <th scope="row">Hour Cost (per person)</th>
+                        <th scope="row">Hourly Price (per person)</th>
                         <td>$<?= number_format($pricePerHour, 2) ?></td>
                     </tr>
                     <tr>
-                        <th scope="row">Extra Hour Cost (per person)</th>
+                        <th scope="row">Extra Hour Price (per person)</th>
                         <td>$<?= number_format($extraPricePerHour, 2) ?></td>
                     </tr>
                     </tbody>

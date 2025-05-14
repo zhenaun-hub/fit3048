@@ -14,7 +14,17 @@
                 <div class="card p-4 shadow" style="width: 400px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Edit User</h2>
 
-                    <!-- ✅ Form with Prefilled Data -->
+                    <!-- Centered Flash Message -->
+                    <div class="container">
+                        <?php $flashMessage = $this->Flash->render(); ?>
+                        <?php if (!empty($flashMessage)): ?>
+                            <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                                <?= $flashMessage ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Form with Prefilled Data -->
                     <?= $this->Form->create($user) ?>
 
                     <!-- First Name -->
@@ -26,7 +36,7 @@
                                 'text' => 'First Name',
                                 'class' => 'fw-bold'
                             ],
-                            'value' => $user->first_name, // ✅ Pre-fill existing data
+                            'value' => $user->first_name, // Pre-fill existing data
                             'placeholder' => 'Enter first name...',
                             'required' => true
                         ]) ?>
@@ -41,7 +51,7 @@
                                 'text' => 'Last Name',
                                 'class' => 'fw-bold'
                             ],
-                            'value' => $user->last_name, // ✅ Pre-fill existing data
+                            'value' => $user->last_name, // Pre-fill existing data
                             'placeholder' => 'Enter last name...',
                             'required' => true
                         ]) ?>
@@ -56,7 +66,7 @@
                                 'text' => 'Email',
                                 'class' => 'fw-bold'
                             ],
-                            'value' => $user->email, // ✅ Pre-fill existing data
+                            'value' => $user->email, // Pre-fill existing data
                             'placeholder' => 'Enter email...',
                             'required' => true
                         ]) ?>
@@ -64,15 +74,32 @@
 
                     <!-- Password (Do Not Prefill) -->
                     <div class="mb-3">
+                        <?= $this->Form->label('password', 'Password', ['class' => 'fw-bold']) ?>
+                        <div class="p-2 rounded mb-1" style="background-color: #dbeafe;">
+                            <small class="text-dark">
+                                Password must be at least 8 characters long and include both uppercase and lowercase letters.
+                            </small>
+                        </div>
                         <?= $this->Form->control('password', [
                             'type' => 'password',
                             'class' => 'form-control',
+                            'placeholder' => 'Enter new password (leave blank to keep current password)...',
+                            'required' => false,
+                            'label' => false
+                        ]) ?>
+                    </div>
+
+                    <!-- Confirm Password (only required if password is entered) -->
+                    <div class="mb-3">
+                        <?= $this->Form->control('confirm_password', [
+                            'type' => 'password',
+                            'class' => 'form-control',
                             'label' => [
-                                'text' => 'Password',
+                                'text' => 'Confirm Password',
                                 'class' => 'fw-bold'
                             ],
-                            'placeholder' => 'Enter new password (leave blank to keep current password)...',
-                            'required' => false // ✅ Not required
+                            'placeholder' => 'Re-enter new password...',
+                            'required' => false
                         ]) ?>
                     </div>
 
@@ -90,11 +117,11 @@
                                 'staff' => 'Staff',
                                 'super' => 'Super'
                             ],
-                            'value' => $user->role // ✅ Pre-fill existing data
+                            'value' => $user->role // Pre-fill existing data
                         ]) ?>
                     </div>
 
-                    <!-- ✅ Confirm and Cancel Buttons -->
+                    <!-- Confirm and Cancel Buttons -->
                     <div class="d-flex justify-content-center gap-2">
                         <?= $this->Form->button('Save', [
                             'class' => 'btn btn-primary px-4',
@@ -109,7 +136,7 @@
 
                     <?= $this->Form->end() ?>
 
-                    <!-- ✅ Delete Button -->
+                    <!-- Delete Button -->
                     <div class="text-center mt-4">
                         <?= $this->Form->postLink('Delete',
                             ['action' => 'delete', $user->id],

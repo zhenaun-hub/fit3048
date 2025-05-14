@@ -75,10 +75,10 @@
                             <div class="card-body">
                                 <p class="dashboard-section-title">
                                     <i class="fa-solid fa-clipboard-list fa-2x mb-2 icon-above"></i><br>
-                                    Event Management
+                                    Events
                                 </p>
 
-                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Event Management >',
+                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Events >',
                                     ['controller' => 'Events', 'action' => 'index'],
                                     ['class' => 'dashboard-button', 'escape' => false]) ?>
                             </div>
@@ -90,10 +90,10 @@
                             <div class="card-body">
                                 <p class="dashboard-section-title">
                                     <i class="fa-solid fa-gift fa-2x mb-2 icon-above"></i><br>
-                                    Package Management
+                                    Packages
                                 </p>
 
-                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Package Management >',
+                                <?= $this->Html->link('<i class="bi bi-cup-straw me-1"></i> Go to Packages >',
                                     ['controller' => 'Packages', 'action' => 'index'],
                                     ['class' => 'dashboard-button', 'escape' => false]) ?>
                             </div>
