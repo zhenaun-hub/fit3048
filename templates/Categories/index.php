@@ -21,9 +21,14 @@
                 <hr class="w-100 mx-auto mb-4" />
             </div>
 
-            <!-- flash -->
+            <!-- Centered Flash Message -->
             <div class="container">
-                <?= $this->Flash->render() ?>
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-primary" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <!-- search + create -->

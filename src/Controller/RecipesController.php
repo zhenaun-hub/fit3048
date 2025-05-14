@@ -113,7 +113,7 @@ class RecipesController extends AppController
                 $recipesTable->save($recipe);
             }
 
-            $this->Flash->success('Recipe (formula) saved!');
+            $this->Flash->success('Cocktail Recipe (formula) saved!');
 
             return $this->redirect(['controller' => 'Cocktails', 'action' => 'index']);
         }
