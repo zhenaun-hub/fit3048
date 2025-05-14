@@ -55,6 +55,14 @@
                 </div>
             </div>
 
+            <!--View Archived Categories-->
+            <div class="mb-3">
+                <?= $this->Html->link('View Archived Categories', ['action' => 'archived'], [
+                    'class' => 'btn btn-secondary',
+                    'style' => 'border:2px solid black; font-weight: bold;'
+                ]) ?>
+            </div>
+
             <!-- draggable list -->
             <ul id="category-list" class="list-group">
                 <?php foreach ($categories as $cat): ?>
