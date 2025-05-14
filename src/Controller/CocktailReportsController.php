@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Box\Spout\Writer\Common\Creator\WriterEntityFactory;
+use Cake\I18n\FrozenDate;
 
 /**
  * CocktailReports Controller
@@ -47,44 +49,86 @@ class CocktailReportsController extends AppController
     /* -------- Excel export (Spout) ------------- */
     public function exportExcel()
     {
+        /* -------------------------------------------------
+         * 1.  Build the SAME filtered query as index()
+         * ------------------------------------------------- */
         $query = $this->CocktailReports
             ->find()
             ->contain(['Cocktails'])
             ->order(['CocktailReports.created' => 'DESC']);
 
-        /* repeat filters exactly as above … */
+        // text search: cocktail name OR action
+        $search = trim((string)$this->request->getQuery('search'));
+        if ($search !== '') {
+            $query->where([
+                'OR' => [
+                    'Cocktails.name LIKE'         => "%{$search}%",
+                    'CocktailReports.action LIKE' => "%{$search}%"
+                ]
+            ]);
+        }
+
+        // date‑range filter (inclusive)
+        $from = $this->request->getQuery('from');
+        $to   = $this->request->getQuery('to');
+        if ($from && $to) {
+            $fromDate = new FrozenDate($from);
+            $toDate   = (new FrozenDate($to))->addDays(1);
+            $query->where(function ($exp) use ($fromDate, $toDate) {
+                return $exp->between('CocktailReports.created', $fromDate, $toDate);
+            });
+        }
 
         $rows = $query->all();
 
-        $writer = \Box\Spout\Writer\Common\Creator\WriterEntityFactory::createXLSXWriter();
-        $tmp    = tmpfile();
+        /* -------------------------------------------------
+         * 2.  Create the XLSX in a temp file (Spout)
+         * ------------------------------------------------- */
+        $writer = WriterEntityFactory::createXLSXWriter();
+        $tmp    = tmpfile();                               // OS temp file
         $uri    = stream_get_meta_data($tmp)['uri'];
         $writer->openToFile($uri);
 
-        $writer->addRow(\Box\Spout\Writer\Common\Creator\WriterEntityFactory::createRowFromArray(
-            ['Cocktail', 'Qty Δ', 'Action', 'Cost Each', 'Total Cost', 'Date/Time']
-        ));
+        // header
+        $writer->addRow(
+            WriterEntityFactory::createRowFromArray(
+                ['Cocktail', 'Qty Δ', 'Action', 'Cost Each', 'Total Cost', 'Date / Time']
+            )
+        );
 
+        // data
         foreach ($rows as $r) {
-            $totalCost = ($r->cost_each ?? 0) * abs((float)$r->qty_change);
-            $writer->addRow(\Box\Spout\Writer\Common\Creator\WriterEntityFactory::createRowFromArray([
+            $qty        = (float)$r->qty_change;
+            $totalCost  = ($r->cost_each ?? 0) * abs($qty);
+
+            $writer->addRow(WriterEntityFactory::createRowFromArray([
                 $r->cocktail->name,
-                $r->qty_change,
+                $qty,
                 $r->action,
                 $r->cost_each,
                 number_format($totalCost, 2),
                 $r->created->format('Y-m-d H:i'),
             ]));
         }
-
         $writer->close();
 
-        $this->response = $this->response
-            ->withType('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-            ->withDownload('cocktail_reports_' . date('Ymd_His') . '.xlsx');
+        /* -------------------------------------------------
+         * 3.  Stream to browser
+         * ------------------------------------------------- */
+        $binary = file_get_contents($uri);   // grab file contents
+        fclose($tmp);                        // delete temp file
 
+        // build download response
+        $response = $this->response
+            ->withType('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->withHeader(
+                'Content-Disposition',
+                'attachment; filename="cocktail_reports_' . date('Ymd_His') . '.xlsx"'
+            )
+            ->withStringBody($binary);
+
+        ob_end_clean();      // discard any stray output (fixes “PK …” blob)
         $this->autoRender = false;
-        readfile($uri);
-        fclose($tmp);
+        return $response;
     }
 }
