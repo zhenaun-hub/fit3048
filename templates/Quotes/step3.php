@@ -52,6 +52,7 @@
                                     <?= $this->Form->control('date_of_event', [
                                         'label' => ['text' => 'Event Date', 'class' => 'form-label fw-bold'],
                                         'type' => 'date',
+                                        'min' => date('Y-m-d', strtotime('+2 day')),
                                         'class' => 'form-control'
                                     ]) ?>
                                 </div>
