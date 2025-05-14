@@ -86,6 +86,10 @@ return function (RouteBuilder $routes): void {
             ['controller' => 'Recipes', 'action' => 'add'],
             ['pass' => ['cocktailId'], 'cocktailId' => '\d+']
         );
+        $builder->connect(
+            '/categories/reorder',
+            ['controller' => 'Categories', 'action' => 'reorder']
+        );
 
         $builder->connect('/recipes/edit/{cocktailId}',
             ['controller' => 'Recipes', 'action' => 'edit'],
