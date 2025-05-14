@@ -140,4 +140,36 @@ class CategoriesController extends AppController
         }
         return $this->response->withStatus(204);   // success, no content
     }
+
+
+    public function archived()
+    {
+        $query = $this->Categories->find()
+            ->where(['archived' => 1])
+            ->orderAsc('sort_order');
+
+        $categories = $this->paginate($query);
+
+        $this->set(compact('categories'));
+    }
+
+    public function restore($id = null)
+    {
+        $this->request->allowMethod(['post', 'put']);
+
+        $category = $this->Categories->get($id);
+        $category->archived = 0;
+
+        if ($this->Categories->save($category)) {
+            $this->Flash->success(__('The category has been restored.'));
+        } else {
+            $this->Flash->error(__('The category could not be restored. Please try again.'));
+        }
+
+        return $this->redirect(['action' => 'archived']);
+    }
+
+
+
+
 }
