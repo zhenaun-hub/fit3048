@@ -28,7 +28,7 @@ class StocksController extends AppController
 
         // Fix the ambiguous 'name' by specifying table name
         $query = $this->Stocks->find()
-            ->where(['category_id' => $categoryId])
+            ->where(['category_id' => $categoryId, 'archived' => 0])
             ->contain(['Categories']);
 
         // Search by keyword in name or selection
@@ -344,11 +344,16 @@ class StocksController extends AppController
     public function delete(?string $id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
+
         $stock = $this->Stocks->get($id);
-        if ($this->Stocks->delete($stock)) {
+
+        // Soft‑delete: mark as archived
+        $stock->archived = 1;
+
+        if ($this->Stocks->save($stock)) {
             $this->Flash->success(__('The stock has been deleted.'));
         } else {
-            $this->Flash->error(__('The stock could not be deleted. Please, try again.'));
+            $this->Flash->error(__('The stock could not be deleted. Please try again.'));
         }
 
         return $this->redirect(['action' => 'index', $stock->category_id]);
