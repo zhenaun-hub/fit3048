@@ -34,6 +34,10 @@ CREATE TABLE categories (
                             sort_order INT NOT NULL DEFAULT 0
 );
 
+ALTER TABLE categories
+    ADD archived TINYINT(1) NOT NULL DEFAULT 0;
+CREATE INDEX idx_categories_archived ON categories (archived);
+
 -- STOCKS
 CREATE TABLE stocks (
                         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -222,3 +226,5 @@ INSERT INTO recipes (stock_id, cocktail_id, quantity, note, selection, price) VA
                                                                                   (5, 4, 30, NULL, NULL, NULL);
 
 COMMIT;
+
+

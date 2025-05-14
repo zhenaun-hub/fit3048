@@ -117,10 +117,10 @@ class CocktailsController extends AppController
             $cocktail->archived = 1;
 
             if ($this->Cocktails->save($cocktail)) {
-                $this->Flash->success(__('The cocktail has been archived. '
+                $this->Flash->success(__('The cocktail has been deleted. '
                     . 'It will disappear from lists but remain in history.'));
             } else {
-                $this->Flash->error(__('The cocktail could not be archived. Please, try again.'));
+                $this->Flash->error(__('The cocktail could not be deleted. Please, try again.'));
             }
 
         } catch (\Exception $e) {

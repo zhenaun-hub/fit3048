@@ -21,6 +21,7 @@ class CategoriesController extends AppController
         $search = $this->request->getQuery('search');
 
         $query = $this->Categories->find()
+            ->where(['archived' => 0])
             ->orderAsc('sort_order');
 
         // ✅ Filter categories by partial match using LIKE
@@ -105,10 +106,15 @@ class CategoriesController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
+
         $category = $this->Categories->get($id);
 
-        if ($this->Categories->delete($category)) {
-            $this->Flash->success(__('The category has been deleted.'));
+        // soft‑delete: mark as archived
+        $category->archived = 1;
+
+        if ($this->Categories->save($category)) {
+            $this->Flash->success(__('The category has been deleted. '
+                . 'It will disappear from lists but can be restored later.'));
         } else {
             $this->Flash->error(__('The category could not be deleted. Please try again.'));
         }
