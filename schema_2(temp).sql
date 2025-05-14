@@ -129,4 +129,8 @@ UPDATE categories SET sort_order = id;
 ALTER TABLE stocks ADD archived TINYINT(1) NOT NULL DEFAULT 0;
 CREATE INDEX idx_stocks_archived ON stocks(archived);
 
+ALTER TABLE cocktails
+    ADD archived TINYINT(1) NOT NULL DEFAULT 0;
+CREATE INDEX idx_cocktails_archived ON cocktails(archived);
+
 
