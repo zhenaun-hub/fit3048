@@ -38,6 +38,7 @@ class CategoriesTable extends Table
     public function initialize(array $config): void
     {
         parent::initialize($config);
+        $this->addBehavior('Timestamp');
 
         $this->setTable('categories');
         $this->setDisplayField('name');

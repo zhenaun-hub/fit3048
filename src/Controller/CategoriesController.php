@@ -20,7 +20,8 @@ class CategoriesController extends AppController
         // Get search input from query parameters
         $search = $this->request->getQuery('search');
 
-        $query = $this->Categories->find();
+        $query = $this->Categories->find()
+            ->orderAsc('sort_order');
 
         // ✅ Filter categories by partial match using LIKE
         if ($search) {
@@ -115,5 +116,22 @@ class CategoriesController extends AppController
         return $this->redirect(['action' => 'index']);
     }
 
+    public function reorder()
+    {
+        $this->request->allowMethod(['post']);     // ② only POST
 
+        $order = $this->request->getData('order'); // ['5','2','7', ...]
+
+        if (!is_array($order)) {
+            return $this->response->withStatus(400);
+        }
+
+        foreach ($order as $pos => $catId) {
+            $this->Categories->updateAll(
+                ['sort_order' => $pos + 1],
+                ['id' => (int)$catId]
+            );
+        }
+        return $this->response->withStatus(204);   // success, no content
+    }
 }

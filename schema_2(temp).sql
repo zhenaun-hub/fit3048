@@ -122,4 +122,8 @@ CREATE TABLE cocktail_reports (
                                   FOREIGN KEY (moved_by)   REFERENCES users(id)      ON UPDATE CASCADE
 );
 
+ALTER TABLE categories ADD sort_order INT NOT NULL DEFAULT 0;
+-- Seed existing rows:
+UPDATE categories SET sort_order = id;      -- simple ascending
+
 
