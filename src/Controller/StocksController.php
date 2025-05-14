@@ -28,7 +28,7 @@ class StocksController extends AppController
 
         // Fix the ambiguous 'name' by specifying table name
         $query = $this->Stocks->find()
-            ->where(['category_id' => $categoryId, 'archived' => 0])
+            ->where(['category_id' => $categoryId, 'Stocks.archived' => 0])
             ->contain(['Categories']);
 
         // Search by keyword in name or selection

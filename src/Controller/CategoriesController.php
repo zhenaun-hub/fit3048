@@ -21,7 +21,7 @@ class CategoriesController extends AppController
         $search = $this->request->getQuery('search');
 
         $query = $this->Categories->find()
-            ->where(['archived' => 0])
+            ->where(['Categories.archived' => 0])
             ->orderAsc('sort_order');
 
         // ✅ Filter categories by partial match using LIKE
