@@ -5,6 +5,18 @@
                 <h2 class="fw-bold">Manage Events for Package: <?= h($package->package_name) ?></h2>
             </div>
 
+            <!-- Centered Flash Message -->
+            <div class="container">
+                <?php $flashMessage = $this->Flash->render(); ?>
+                <?php if (!empty($flashMessage)): ?>
+                    <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                        <?= $flashMessage ?>
+                    </div>
+                <?php endif; ?>
+
+                <?= $this->fetch('content') ?>
+            </div>
+
             <?= $this->Form->create(null, ['type' => 'file']) ?>
 
             <table class="table table-bordered table-striped mt-3">
@@ -53,7 +65,8 @@
                             <?= $this->Form->control("events.$eventId.image", [
                                 'type' => 'file',
                                 'label' => false,
-                                'class' => 'form-control'
+                                'class' => 'form-control',
+                                'accept' => 'image/png, image/jpeg, image/jpg, image/gif'
                             ]) ?>
 
                             <?php if (!empty($existingLinks[$eventId]->image)): ?>

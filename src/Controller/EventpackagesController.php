@@ -141,9 +141,18 @@ class EventpackagesController extends AppController
                     $uploadedFile = $eventData['image'] ?? null;
                     if ($uploadedFile instanceof \Psr\Http\Message\UploadedFileInterface && $uploadedFile->getError() === UPLOAD_ERR_OK) {
                         $originalName = $uploadedFile->getClientFilename();
-                        $ext = pathinfo($originalName, PATHINFO_EXTENSION);
-                        $filename = uniqid('eventpkg_') . '.' . $ext;
+                        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+                        $mimeType = $uploadedFile->getClientMediaType();
 
+                        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+                        if (!in_array($ext, $allowedExtensions) || !in_array($mimeType, $allowedMimeTypes)) {
+                            $this->Flash->error("Invalid image format for event \"$eventName\". Only JPG, PNG, and GIF allowed.");
+                            continue; // skip this one and go to next event
+                        }
+
+                        $filename = uniqid('eventpkg_') . '.' . $ext;
                         $dir = WWW_ROOT . 'img' . DS . 'eventpackages';
                         if (!file_exists($dir)) {
                             mkdir($dir, 0775, true);
@@ -151,7 +160,8 @@ class EventpackagesController extends AppController
 
                         $uploadedFile->moveTo($dir . DS . $filename);
                         $entity->image = $filename;
-                    } elseif ($existing && !empty($existing->image)) {
+                    }
+                    elseif ($existing && !empty($existing->image)) {
                         $entity->image = $existing->image; // Retain old image
                     }
 
@@ -165,7 +175,7 @@ class EventpackagesController extends AppController
                 }
             }
 
-            $this->Flash->success('Event assignments updated.');
+            $this->Flash->success('Event assignments updated successfully.');
             return $this->redirect(['controller' => 'Packages', 'action' => 'index']);
         }
 
