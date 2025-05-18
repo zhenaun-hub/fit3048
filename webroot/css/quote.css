@@ -299,9 +299,9 @@ span.round-tab:hover {
 
 /* 用于 NOTICE 区块正文说明 */
 .notice-text {
-    font-size: 1.6rem;
-    color: #444;
-    line-height: 1.6;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.7;
 }
 
 .subtitle {

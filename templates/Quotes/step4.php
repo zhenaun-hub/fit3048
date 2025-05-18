@@ -72,15 +72,24 @@
                             </div>
 
                             <!-- Notice Section -->
-                            <div class="mt-5 p-3 bg-light rounded border text-center">
-                                <p class="notice-title">✨ NOTICE</p>
-                                <p class="notice-text">
-                                    Each package includes RSA-qualified bar staff, glassware hire, ice, bartending tools,
-                                    equipment, and ice tubs for chilling drinks.<br>
-                                    We can customise our packages to feature your favorite drinks, ensuring a personalised
-                                    touch that makes your birthday celebration truly your own.
-                                </p>
+                            <div class="mt-5 p-4 bg-light rounded border shadow-sm">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="d-flex align-items-center justify-content-center me-2"
+                                         style="width: 20px; height: 20px; background-color: #0d6efd; border-radius: 50%;">
+                                        <i class="fas fa-question text-white" style="font-size: 10px;"></i>
+                                    </div>
+                                    <span class="fw-semibold text-primary" style="font-size: 1.2rem;">Package Information</span>
+                                </div>
+
+                                <ul class="mb-0 ps-3" style="font-size: 1.2rem; color: #444; line-height: 1.8;">
+                                    <li>RSA-qualified bar staff are included in all packages.</li>
+                                    <li>Packages cover glassware hire, ice, bartending tools, and equipment.</li>
+                                    <li>Ice tubs are provided to keep your drinks chilled throughout the event.</li>
+                                    <li>Packages can be customised with your favorite drinks for a personal touch.</li>
+                                </ul>
                             </div>
+
+
 
                             <div class="mt-4 text-center">
                                 <?= $this->Html->link('Back', ['action' => 'step3'], ['class' => 'btn btn-secondary']) ?>
