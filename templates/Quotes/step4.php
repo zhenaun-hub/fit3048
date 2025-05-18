@@ -78,7 +78,7 @@
                                          style="width: 20px; height: 20px; background-color: #0d6efd; border-radius: 50%;">
                                         <i class="fas fa-question text-white" style="font-size: 10px;"></i>
                                     </div>
-                                    <span class="fw-semibold text-primary" style="font-size: 1.2rem;">Package Information</span>
+                                    <span class="fw-semibold text-primary" style="font-size: 1.2rem;">Your package includes:</span>
                                 </div>
 
                                 <ul class="mb-0 ps-3" style="font-size: 1.2rem; color: #444; line-height: 1.8;">
