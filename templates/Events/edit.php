@@ -2,6 +2,18 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="mb-4">Edit Event: <?= h($event->event_type) ?></h2>
 
+        <!-- Centered Flash Message -->
+        <div class="container">
+            <?php $flashMessage = $this->Flash->render(); ?>
+            <?php if (!empty($flashMessage)): ?>
+                <div id="flash-message" class="d-flex justify-content-center alert alert-danger" role="alert">
+                    <?= $flashMessage ?>
+                </div>
+            <?php endif; ?>
+
+            <?= $this->fetch('content') ?>
+        </div>
+
         <?= $this->Form->create($event, ['type' => 'file']) ?>
 
         <!-- Event Type -->
@@ -39,7 +51,8 @@
         <div class="mb-3">
             <?= $this->Form->label('image', 'Event Image', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->file('image', [
-                'class' => 'form-control'
+                'class' => 'form-control',
+                'accept' => 'image/png, image/jpeg, image/jpg, image/gif'
             ]) ?>
 
             <?php if (!empty($event->image)): ?>

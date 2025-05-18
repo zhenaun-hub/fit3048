@@ -52,7 +52,8 @@
         <div class="mb-3">
             <?= $this->Form->label('image', 'Event Image', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->file('image', [
-                'class' => 'form-control'
+                'class' => 'form-control',
+                'accept' => 'image/png, image/jpeg, image/jpg, image/gif'
             ]) ?>
         </div>
 
