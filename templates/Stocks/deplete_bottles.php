@@ -15,6 +15,17 @@
                 <div class="card p-4 shadow" style="width: 600px; border-radius: 8px;">
                     <h2 class="text-center mb-4 fw-bold">Remove Bottles from <?= h($stock->name) ?></h2>
 
+                    <!-- Centered Flash Message -->
+                    <div class="container">
+                        <?php $flashMessage = $this->Flash->render(); ?>
+                        <?php if (!empty($flashMessage)): ?>
+                            <div id="flash-message" class="d-flex justify-content-center alert alert-primary" role="alert">
+                                <?= $flashMessage ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+
                     <!-- Form -->
                     <?= $this->Form->create($stock) ?>
 

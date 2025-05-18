@@ -103,6 +103,20 @@ class StocksTable extends Table
             ->greaterThanOrEqual('parlevel', 0, 'Par level must not be negative')
             ->notEmptyString('parlevel');
 
+        $validator
+            ->add('bottles_to_add', 'positive', [
+                'rule' => ['comparison', '>', 0],
+                'message' => 'Number of bottles to add must be greater than 0',
+                'on' => fn($context) => isset($context['data']['bottles_to_add']),
+            ]);
+
+        $validator
+            ->add('bottles_to_remove', 'positive', [
+                'rule' => ['comparison', '>', 0],
+                'message' => 'Number of bottles to remove must be greater than 0',
+                'on' => fn($context) => isset($context['data']['bottles_to_remove']),
+            ]);
+
         return $validator;
     }
 
