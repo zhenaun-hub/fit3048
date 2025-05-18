@@ -109,7 +109,7 @@ CREATE TABLE customers (
                            customer_email VARCHAR(255),
                            customer_first_name VARCHAR(100) NOT NULL,
                            customer_last_name VARCHAR(100) NOT NULL,
-                           customer_contact_number VARCHAR(20)
+                           customer_contact_number VARCHAR(20) NOT NULL
 );
 
 -- EVENTPACKAGES

@@ -85,7 +85,7 @@
                                 </div>
                                 <div class="form-group">
                                     <?= $this->Form->control('customer_contact_number', [
-                                        'label' => ['text' => 'Phone (optional)', 'class' => 'card-title'],
+                                        'label' => ['text' => 'Phone', 'class' => 'card-title'],
                                         'type' => 'tel',
                                         'pattern' => '\d{10,11}',
                                         'title' => "Please enter a valid 10 or 11 digit phone number.",

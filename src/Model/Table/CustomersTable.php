@@ -77,7 +77,8 @@ class CustomersTable extends Table
         $validator
             ->scalar('customer_contact_number')
             ->maxLength('customer_contact_number', 20)
-            ->allowEmptyString('customer_contact_number')
+            ->requirePresence('customer_contact_number', 'create')
+            ->notEmptyString('customer_contact_number', 'Phone number is required.')
             ->add('customer_contact_number', 'validFormat', [
                 'rule' => ['custom', '/^\d*$/'],
                 'message' => 'Phone number must contain digits only.'
