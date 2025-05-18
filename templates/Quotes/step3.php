@@ -70,33 +70,33 @@
                                     </datalist>
                                 </div>
                             </div>
+
+                            <div class="row">
                             <!-- Number of Guests Range Slider -->
-                            <div class="mb-4">
+                            <div class="col-md-6 mb-4">
                                 <label for="guestRange" class="form-label fw-bold">Number of Guests: <span id="guestValue">50</span></label>
-                                <input type="range" min="1" max="200" value="50" class="slider" name="number_of_guest" id="guestRange">
+                                <input type="range" min="1" max="200" value="50" class="slider w-100" name="number_of_guest" id="guestRange">
                             </div>
 
                             <?php
                             $sliderMin = h($minDuration);
-                            $sliderValue = isset($this->request->getData()['duration'])
-                                ? h($this->request->getData()['duration'])
-                                : $sliderMin;
+                            $sliderValue = isset($this->request->getData()['duration']) ? h($this->request->getData()['duration']) : $sliderMin;
                             ?>
-                            <!-- Duration Range Slider -->
-                            <div class="mb-4">
+                            <div class="col-md-6 mb-4">
                                 <label for="durationRange" class="form-label fw-bold">
                                     Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
                                 </label>
                                 <input
                                     type="range"
                                     min="<?= $sliderMin ?>"
-                                    max="12"
+                                    max="6"
                                     value="<?= $sliderValue ?>"
                                     step="0.5"
-                                    class="slider"
+                                    class="slider w-100"
                                     name="duration"
                                     id="durationRange"
                                 />
+                            </div>
                             </div>
 
                             <div class="d-flex justify-content-center gap-3 mt-4">

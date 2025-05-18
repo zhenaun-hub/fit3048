@@ -358,14 +358,14 @@ span.round-tab:hover {
 .table th {
     width: 30%;
     font-weight: 600;
-    font-size: 1.8rem;
+    font-size: 1.2rem;
     color: #212529;
     vertical-align: middle;
 }
 
 .table td {
     color: #495057;
-    font-size: 1.8rem;
+    font-size: 1.2rem;
     vertical-align: middle;
 }
 
@@ -376,7 +376,13 @@ span.round-tab:hover {
 }
 
 .total-price {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.total-price span {
+    font-size: 1.4rem;
     font-weight: 700;
     color: #000;
 }
@@ -442,3 +448,4 @@ span.round-tab:hover {
     text-transform: uppercase;
     margin-bottom: 1.2rem;
 }
+
