@@ -178,8 +178,9 @@ span.round-tab:hover {
     transform: none !important;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2); /* keep consistent */
 }
+
 .card-img-top {
-    height: 150px;
+    height: 190px;
     object-fit: cover;
 }
 
