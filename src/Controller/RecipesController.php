@@ -79,6 +79,16 @@ class RecipesController extends AppController
             if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
                 $originalName = $uploadedFile->getClientFilename();
                 $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+
+                $mimeType = $uploadedFile->getClientMediaType();
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+                if (!in_array($ext, $allowedExtensions) || !in_array($mimeType, $allowedMimeTypes)) {
+                    $this->Flash->error(__('Invalid image format. Only JPG, PNG, and GIF files are allowed.'));
+                    return $this->redirect($this->request->getRequestTarget());
+                }
+
                 $filename = uniqid('cocktail_') . '.' . $ext;
 
                 $dir = WWW_ROOT . 'img' . DS . 'cocktails';
@@ -152,6 +162,17 @@ class RecipesController extends AppController
             if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
                 $originalName = $uploadedFile->getClientFilename();
                 $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+
+                $mimeType = $uploadedFile->getClientMediaType();
+
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+                if (!in_array($ext, $allowedExtensions) || !in_array($mimeType, $allowedMimeTypes)) {
+                    $this->Flash->error(__('Invalid image format. Only JPG, PNG, and GIF files are allowed.'));
+                    return $this->redirect($this->request->getRequestTarget());
+                }
+
                 $filename = uniqid('cocktail_') . '.' . $ext;
 
                 $dir = WWW_ROOT . 'img' . DS . 'cocktails';

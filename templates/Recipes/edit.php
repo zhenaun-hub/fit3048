@@ -2,6 +2,16 @@
     <main id="main-content" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
         <h2 class="mb-4">Edit Ingredients for: <?= h($cocktail->name) ?></h2>
 
+        <!-- Centered Flash Message -->
+        <div class="container">
+            <?php $flashMessage = $this->Flash->render(); ?>
+            <?php if (!empty($flashMessage)): ?>
+                <div id="flash-message" class="d-flex justify-content-center alert alert-primary" role="alert">
+                    <?= $flashMessage ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <?= $this->Form->create(null, ['type' => 'file']) ?>
 
         <!-- Cocktail Image Upload -->
@@ -9,7 +19,8 @@
             <?= $this->Form->label('cocktail_image', 'Cocktail Image', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->file('cocktail_image', [
                 'id' => 'cocktail_image',
-                'class' => 'form-control'
+                'class' => 'form-control',
+                'accept' => 'image/png, image/jpeg, image/jpg, image/gif'
             ]) ?>
         </div>
 
