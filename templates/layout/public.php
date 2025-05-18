@@ -59,6 +59,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <body style="position: relative; margin: 0; padding: 0; min-height: 100vh; background: url('<?= $this->Url->image("background-image2.jpg") ?>') no-repeat center center fixed; background-size: cover;">
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.6); z-index: 0;"></div>
 
+
 <main class="main">
     <div class="container">
         <!-- Centered Flash Message -->
@@ -103,9 +104,49 @@ $cakeDescription = 'Cockatoo Cocktail System';
     });
 ") ?>
 
+<div style="position: relative; z-index: 1;">
+    <footer style="background-color: black; color: white; padding: 40px 0; font-size: 14px;">
+        <div class="container">
+            <div class="row text-start">
+                <!-- WARNING COLUMN -->
+                <div class="col-md-4 mb-4">
+                    <p style="font-weight: bold;">WARNING:</p>
+                    <p>
+                        Under the Liquor Control Reform Act 1998 it is an offence;<br>
+                        To supply alcohol to a person under the age of 18 years<br>
+                        (Penalty exceeds $17,000). For a person under the age of 18<br>
+                        years to purchase or receive liquor (Penalty exceeds $700)
+                    </p>
+                </div>
 
-<footer>
-</footer>
+                <!-- ACKNOWLEDGEMENT COLUMN -->
+                <div class="col-md-4 mb-4">
+                    <p style="font-weight: bold;">ACKNOWLEDGEMENT OF TRADITIONAL OWNERS</p>
+                    <p>
+                        Cockatoo Cocktails acknowledges the<br>
+                        Boonwurrung/Bunurong and Wurundjeri Woi Wurrung<br>
+                        peoples of the Eastern Kulin Nation as Traditional Owners<br>
+                        and Custodians, and pays respect to their Elders past,<br>
+                        present and emerging. We acknowledge and uphold<br>
+                        Traditional Owner's continuing relationship to the land. We<br>
+                        extend our respect to all Aboriginal and Torres Strait<br>
+                        Islander peoples.
+                    </p>
+                </div>
+
+                <!-- LICENCE & CONTACT COLUMN -->
+                <div class="col-md-4 mb-4">
+                    <p style="font-weight: bold;">RENEWABLE LIMITED LICENCE:</p>
+                    <p>No. 36160727 and No. 36162305</p>
+                    <p style="font-weight: bold;">CONTACT US:</p>
+                    <p>info@cockatoococktails.com.au</p>
+                    <p>PO Box 241, Caulfield South 3162</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
 
 <!-- Bootstrap JS (Must be loaded after content) -->
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
