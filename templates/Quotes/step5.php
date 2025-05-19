@@ -1,6 +1,6 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card-modern p-4" style="min-height: 800px;">
+        <div class="bg-white w-100 py-5 px-4" style="min-height: 100vh; z-index: 1">
 
             <h2 class="text-center mb-4">Confirmation<br>
                 <small class="d-block mt-2">Review your selections before submission</small></h2>

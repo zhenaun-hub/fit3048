@@ -56,7 +56,7 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
 </head>
-<body style="position: relative; margin: 0; padding: 0; min-height: 100vh; background: url('<?= $this->Url->image("background-image2.jpg") ?>') no-repeat center center fixed; background-size: cover;">
+<body style="position: relative; margin: 0; padding: 0; min-height: 100vh;">
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.6); z-index: 0;"></div>
 
 
