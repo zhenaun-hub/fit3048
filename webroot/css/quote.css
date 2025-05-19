@@ -62,10 +62,10 @@ span.round-tab i {
 
 .wizard li.active span.round-tab {
     background: #fff;
-    border: 2px solid #5bc0de;
+    border: 2px solid #BB9486;
 }
 .wizard li.active span.round-tab i {
-    color: #5bc0de;
+    color: #BB9486;
 }
 
 span.round-tab:hover {
@@ -86,7 +86,7 @@ span.round-tab:hover {
     margin: 0 auto;
     bottom: 0px;
     border: 5px solid transparent;
-    border-bottom-color: #5bc0de;
+    border-bottom-color: #BB9486;
     transition: 0.1s ease-in-out;
 }
 
@@ -98,7 +98,7 @@ span.round-tab:hover {
     margin: 0 auto;
     bottom: 0px;
     border: 10px solid transparent;
-    border-bottom-color: #5bc0de;
+    border-bottom-color: #BB9486;
 }
 
 .wizard .nav-tabs > li a {
@@ -474,4 +474,18 @@ span.round-tab:hover {
     z-index: 1050;
     background-color: rgba(33, 37, 41, 0.95); /* slightly transparent bg-dark */
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:focus,
+input.form-control:focus {
+    border-color: #BB9486 !important;
+    box-shadow: 0 0 0 0.25rem rgba(187, 148, 134, 0.25) !important;
+    outline: none;
+}
+
+input:-webkit-autofill {
+    background-color: #fff !important; /* 或者 #fdf4f1（浅玫瑰金） */
+    -webkit-box-shadow: 0 0 0px 1000px #fff inset !important;
+    color: #333 !important;
+    transition: background-color 9999s ease-in-out 0s;
 }
