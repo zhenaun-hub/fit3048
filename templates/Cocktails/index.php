@@ -69,24 +69,33 @@
                         <?= $this->Html->link(
                             'View Recipe Info',
                             ['controller' => 'Recipes', 'action' => 'view', $cocktail->id],
-                            ['class' => 'btn btn-info btn-sm']
+                            ['class' => 'btn btn-primary btn-sm',
+                                'style' => ' border: 2px solid black;font-weight: bold;'
+
+                            ]
                         ) ?>
 
                         <?= $this->Html->link(
                             'Prebatch',
                             ['controller' => 'Cocktails', 'action' => 'prebatch', $cocktail->id],
-                            ['class' => 'btn btn-primary btn-sm']
+                            ['class' => 'btn btn-info btn-sm',
+                             'style' => 'color: white; border: 2px solid black; font-weight: bold'
+                            ]
                         ) ?>
                         <?= $this->Html->link(
                             'Deplete',
                             ['controller' => 'Cocktails', 'action' => 'depletePouches', $cocktail->id],
-                            ['class' => 'btn btn-danger btn-sm']
+                            ['class' => 'btn btn-danger btn-sm',
+                                'style' => 'color: white; border: 2px solid black;font-weight: bold'
+                                ]
                         ) ?>
 
                         <?= $this->Html->link(
                             'Edit Recipe',
                             ['controller' => 'Recipes', 'action' => 'edit', $cocktail->id],
-                            ['class' => 'btn btn-success btn-sm']
+                            ['class' => 'btn btn-success btn-sm',
+                             'style' => 'color: white; border: 2px solid black;font-weight: bold'
+                            ]
                         ) ?>
 
 
