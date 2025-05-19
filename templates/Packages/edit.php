@@ -33,7 +33,7 @@
 
         <!-- Minimum Price -->
         <div class="mb-3">
-            <?= $this->Form->label('min_price', 'Minimum Price ($)', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->label('min_price', 'Minimum Quote Price ($)', ['class' => 'form-label fw-bold']) ?>
             <?= $this->Form->control('min_price', [
                 'label' => false,
                 'type' => 'number',
