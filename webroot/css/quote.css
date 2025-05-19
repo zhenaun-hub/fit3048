@@ -454,3 +454,24 @@ span.round-tab:hover {
     margin-bottom: 1.2rem;
 }
 
+.custom-navbar {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    z-index: 1050;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    min-height: 100px;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    backdrop-filter: blur(10px);                    /* enables blur effect */
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.fixed-top-scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    background-color: rgba(33, 37, 41, 0.95); /* slightly transparent bg-dark */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
