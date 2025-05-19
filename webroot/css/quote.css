@@ -184,6 +184,10 @@ span.round-tab:hover {
     object-fit: cover;
 }
 
+.step4-img {
+    height: 260px;
+    object-fit: cover;
+}
 
 /* Slider style enhancements */
 .slider {

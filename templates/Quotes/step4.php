@@ -55,7 +55,7 @@
                                         ]) ?>
                                         <?= $this->Form->hidden('package_id', ['value' => $ep->package_id]) ?>
                                         <div class="card h-100 hoverable clickable-card" data-form-id="<?= $formId ?>">
-                                            <img class="card-img-top" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($ep->package->package_name) ?>">
+                                            <img class="card-img-top step4-img" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($ep->package->package_name) ?>">
                                             <div class="card-body d-flex flex-column">
                                                 <h4 class="card-title fs-3 fw-bold"><?= h($ep->package->package_name) ?></h4>
                                                 <p class="card-description"><?= nl2br(h($ep->package->description)) ?></p>
