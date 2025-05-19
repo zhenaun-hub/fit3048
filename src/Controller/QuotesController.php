@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 use Cake\Core\Configure;
+use Cake\Mailer\Mailer;
 
 /**
  * Quotes Controller
@@ -324,6 +325,7 @@ class QuotesController extends AppController
 
         // Use event's minimum duration
         $includedDuration = floatval($this->fetchTable('Events')->get($eventId)->time_duration);
+        $event = $this->fetchTable('Events')->get($eventId);
         $extraHours = max($duration - $includedDuration, 0);
 
         // New calculation logic
@@ -350,6 +352,30 @@ class QuotesController extends AppController
             'showMinPriceWarning',
             'minPrice'
         ));
+
+        $mailer = new Mailer('default');
+        $mailer->setFrom(['info@cockatoococktails.com.au' => 'Cockatoo Cocktails'])
+            ->setTo($customerData['customer_email'])
+            ->setEmailFormat('html')
+            ->setSubject('Cockatoo Cocktail - Quote Confirmation')
+            ->viewBuilder()
+            ->setTemplate('quote_confirmation')
+            ->setLayout('default');
+
+        $mailer->setViewVars([
+            'customer' => $customerData,
+            'event' => $event,
+            'package' => $eventPackage->package,
+            'eventData' => $eventData,
+            'pricePerHour' => $pricePerHour,
+            'extraPricePerHour' => $extraPricePerHour,
+            'includedDuration' => $includedDuration,
+            'extraHours' => $extraHours,
+            'totalPrice' => $totalPrice
+        ]);
+
+        $mailer->deliver();
+
     }
 
     public function step6()

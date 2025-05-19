@@ -11,6 +11,10 @@
                 <table class="table table-borderless mb-0">
                     <tbody>
                     <tr>
+                        <th scope="row">Event</th>
+                        <td><?= h($event->event_type) ?></td>
+                    </tr>
+                    <tr>
                         <th scope="row">Package</th>
                         <td><?= h($eventPackage->package->package_name) ?></td>
                     </tr>
