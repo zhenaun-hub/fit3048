@@ -67,7 +67,10 @@ class RecipesController extends AppController
         $cocktailsTable = TableRegistry::getTableLocator()->get('Cocktails');
 
         $cocktail = $cocktailsTable->get($cocktailId);
-        $stocks = $stocksTable->find('all')->toArray();
+        $stocks = $stocksTable->find()
+            ->where(['archived' => 0])
+            ->orderAsc('name')
+            ->toArray();
         $estimatedCost = 0;
 
         if ($this->request->is('post')) {
@@ -149,7 +152,10 @@ class RecipesController extends AppController
             ->where(['cocktail_id' => $cocktailId])
             ->contain(['Stocks'])
             ->all();
-        $stocks = $stocksTable->find()->toArray();
+        $stocks = $stocksTable->find()
+            ->where(['archived' => 0])
+            ->orderAsc('name')
+            ->toArray();
 
         $estimatedCost = 0;
         foreach ($existingRecipes as $recipe) {
