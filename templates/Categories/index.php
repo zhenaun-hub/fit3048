@@ -78,7 +78,7 @@
                         <div>
                             <?= $this->Html->link('Select',
                                 ['controller' => 'Stocks', 'action' => 'index', $cat->id],
-                                ['class' => 'btn btn-danger me-2', 'style'=>'border:2px solid black;']
+                                ['class' => 'btn btn-primary', 'style'=>'border:2px solid black;']
                             ) ?>
                             <?= $this->Html->link('Edit',
                                 ['action' => 'edit', $cat->id],

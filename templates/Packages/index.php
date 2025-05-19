@@ -52,12 +52,12 @@
                             ?>
                         </td>
                         <td class="d-flex flex-wrap gap-2">
-                            <?= $this->Html->link('View', ['action' => 'view', $package->id], ['class' => 'btn btn-danger btn-sm', 'style' => 'font-weight: bold;']) ?>
+                            <?= $this->Html->link('View', ['action' => 'view', $package->id], ['class' => 'btn btn-primary btn-sm', 'style' => 'font-weight: bold;']) ?>
                             <?= $this->Html->link('Edit', ['action' => 'edit', $package->id], ['class' => 'btn btn-success btn-sm', 'style' => 'font-weight: bold;']) ?>
                             <?= $this->Html->link(
                                 'Manage Events',
                                 ['controller' => 'Eventpackages', 'action' => 'manage', $package->id],
-                                ['class' => 'btn btn-primary btn-sm', 'style' => 'font-weight: bold;']
+                                ['class' => 'btn btn-info btn-sm', 'style' => 'font-weight: bold;']
                             ) ?>
                         </td>
                     </tr>
