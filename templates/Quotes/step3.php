@@ -50,7 +50,7 @@
                                 <label for="guestRange" class="form-label fw-bold">
                                     Number of Guests: <span id="guestValue">50</span>
                                 </label>
-                                <input type="range" min="1" max="200" value="50"
+                                <input type="range" class="slider w-100 mb-4" min="1" max="200" value="50"
                                        class="slider w-100 mb-4" name="number_of_guest" id="guestRange">
 
                                 <!-- duration slider -->
@@ -61,7 +61,7 @@
                                 <label for="durationRange" class="form-label fw-bold">
                                     Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
                                 </label>
-                                <input type="range" min="<?= $sliderMin ?>" max="6" step="0.5"
+                                <input type="range" class="slider w-100 mb-4" min="<?= $sliderMin ?>" max="6" step="0.5"
                                        value="<?= $sliderValue ?>" class="slider w-100 mb-4"
                                        name="duration" id="durationRange">
 
@@ -91,3 +91,56 @@
     g.oninput = () => gv.textContent = g.value;
     d.oninput = () => dv.textContent = d.value;
 </script>
+
+<style>
+    /* --------  universal variables  -------- */
+    :root{
+        --rg-track: #f3e4e6;   /* light rose-gold for track */
+        --rg-thumb: #BB9486;   /* darker metallic thumb     */
+    }
+
+    /* --------  Chrome, Edge, Safari  -------- */
+    input[type=range].slider {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--rg-track);
+        outline: none;
+    }
+    input[type=range].slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--rg-thumb);
+        cursor: pointer;
+        border: 2px solid #fff;          /* small white ring */
+        box-shadow: 0 0 3px rgba(0,0,0,.3);
+    }
+
+    /* --------  Firefox  -------- */
+    input[type=range].slider::-moz-range-track {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--rg-track);
+    }
+    input[type=range].slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--rg-thumb);
+        border: 2px solid #fff;
+        cursor: pointer;
+        box-shadow: 0 0 3px rgba(0,0,0,.3);
+    }
+
+    /* optional hover / active highlight */
+    input[type=range].slider:hover::-webkit-slider-thumb,
+    input[type=range].slider:active::-webkit-slider-thumb,
+    input[type=range].slider:hover::-moz-range-thumb,
+    input[type=range].slider:active::-moz-range-thumb {
+        background: #c58690;   /* slightly lighter when active */
+    }
+</style>
