@@ -50,7 +50,7 @@
                 <div class="col-md-4 col-sm-12 text-end mt-3 mt-md-0">
                     <?= $this->Html->link('Create Category', ['action' => 'add'], [
                         'class' => 'btn btn-warning',
-                        'style' => 'border:2px solid black;font-weight:bold;'
+                        'style' => 'border:2px solid black; font-weight: bold;'
                     ]) ?>
                 </div>
             </div>
@@ -78,11 +78,11 @@
                         <div>
                             <?= $this->Html->link('Select',
                                 ['controller' => 'Stocks', 'action' => 'index', $cat->id],
-                                ['class' => 'btn btn-primary', 'style'=>'border:2px solid black;']
+                                ['class' => 'btn btn-primary', 'style'=>'border:2px solid black;font-weight: bold;']
                             ) ?>
                             <?= $this->Html->link('Edit',
                                 ['action' => 'edit', $cat->id],
-                                ['class' => 'btn btn-success', 'style'=>'border:2px solid black;']
+                                ['class' => 'btn btn-success', 'style'=>'border:2px solid black;  font-weight: bold;']
                             ) ?>
                         </div>
                     </li>

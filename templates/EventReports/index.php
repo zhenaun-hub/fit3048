@@ -92,8 +92,8 @@
                     <td>$<?= number_format($totalCost, 2) ?></td>
                     <td>$<?= number_format($costBeforeTax, 2) ?></td>
                     <td class="d-flex gap-2">
-                        <?= $this->Html->link('View Consumed Products', ['action' => 'view', $report->id], ['class' => 'btn btn-info btn-sm']) ?>
-                        <?= $this->Html->link('Edit', ['action' => 'edit', $report->id], ['class' => 'btn btn-success btn-sm']) ?>
+                        <?= $this->Html->link('View Consumed Products', ['action' => 'view', $report->id], ['class' => 'btn btn-info btn-sm','style' => ' color:white;border: 2px solid black;font-weight: bold']) ?>
+                        <?= $this->Html->link('Edit', ['action' => 'edit', $report->id], ['class' => 'btn btn-success btn-sm','style' => ' border: 2px solid black;font-weight: bold']) ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
