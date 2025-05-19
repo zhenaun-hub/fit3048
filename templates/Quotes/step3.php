@@ -1,7 +1,7 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
         <!-- card size UNCHANGED: w-100 + min-height -->
-        <div class="card quote-card p-4 w-100" style="min-height: 800px;">
+        <div class="bg-white w-100 py-5 px-4" style="min-height: 100vh;">
             <section>
                 <div class="wizard">
                     <div class="wizard-inner">

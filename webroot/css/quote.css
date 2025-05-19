@@ -122,15 +122,15 @@ span.round-tab:hover {
     margin-top: 0;
 }
 
-/* Full-screen background image */
-.quote-background {
-    background: url('../img/background-image2.jpg') no-repeat center center fixed;
-    background-size: cover;
-    /* 保持最小撑满一屏，再额外给上下留空间 */
-    min-height: 100vh;
-    padding-top: 4rem;    /* 64px 上间距 */
-    padding-bottom: 4rem; /* 64px 下间距 */
-}
+/*!* Full-screen background image *!*/
+/*.quote-background {*/
+/*    background: url('../img/background-image2.jpg') no-repeat center center fixed;*/
+/*    background-size: cover;*/
+/*    !* 保持最小撑满一屏，再额外给上下留空间 *!*/
+/*    min-height: 100vh;*/
+/*    padding-top: 4rem;    !* 64px 上间距 *!*/
+/*    padding-bottom: 4rem; !* 64px 下间距 *!*/
+/*}*/
 
 
 
