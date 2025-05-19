@@ -67,7 +67,10 @@ class RecipesController extends AppController
         $cocktailsTable = TableRegistry::getTableLocator()->get('Cocktails');
 
         $cocktail = $cocktailsTable->get($cocktailId);
-        $stocks = $stocksTable->find('all')->toArray();
+        $stocks = $stocksTable->find()
+            ->where(['archived' => 0])
+            ->orderAsc('name')
+            ->toArray();
         $estimatedCost = 0;
 
         if ($this->request->is('post')) {
@@ -79,6 +82,16 @@ class RecipesController extends AppController
             if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
                 $originalName = $uploadedFile->getClientFilename();
                 $ext = pathinfo($originalName, PATHINFO_EXTENSION);
+
+                $mimeType = $uploadedFile->getClientMediaType();
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+                if (!in_array($ext, $allowedExtensions) || !in_array($mimeType, $allowedMimeTypes)) {
+                    $this->Flash->error(__('Invalid image format. Only JPG, PNG, and GIF files are allowed.'));
+                    return $this->redirect($this->request->getRequestTarget());
+                }
+
                 $filename = uniqid('cocktail_') . '.' . $ext;
 
                 $dir = WWW_ROOT . 'img' . DS . 'cocktails';
@@ -135,8 +148,14 @@ class RecipesController extends AppController
         $stocksTable = $this->fetchTable('Stocks');
 
         $cocktail = $cocktailsTable->get($cocktailId, ['contain' => ['Recipes']]);
-        $existingRecipes = $recipesTable->find()->where(['cocktail_id' => $cocktailId])->contain(['Stocks'])->all();
-        $stocks = $stocksTable->find()->toArray();
+        $existingRecipes = $recipesTable->find()
+            ->where(['cocktail_id' => $cocktailId])
+            ->contain(['Stocks'])
+            ->all();
+        $stocks = $stocksTable->find()
+            ->where(['archived' => 0])
+            ->orderAsc('name')
+            ->toArray();
 
         $estimatedCost = 0;
         foreach ($existingRecipes as $recipe) {
@@ -151,9 +170,18 @@ class RecipesController extends AppController
             $uploadedFile = $data['cocktail_image'] ?? null;
             if ($uploadedFile && $uploadedFile->getError() === UPLOAD_ERR_OK) {
                 $originalName = $uploadedFile->getClientFilename();
-                $ext = pathinfo($originalName, PATHINFO_EXTENSION);
-                $filename = uniqid('cocktail_') . '.' . $ext;
+                $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+                $mimeType = $uploadedFile->getClientMediaType();
 
+                $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+                $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+                if (!in_array($ext, $allowedExtensions) || !in_array($mimeType, $allowedMimeTypes)) {
+                    $this->Flash->error(__('Invalid image format. Only JPG, PNG, and GIF files are allowed.'));
+                    return $this->redirect($this->request->getRequestTarget());
+                }
+
+                $filename = uniqid('cocktail_') . '.' . $ext;
                 $dir = WWW_ROOT . 'img' . DS . 'cocktails';
                 if (!file_exists($dir)) {
                     mkdir($dir, 0775, true);
@@ -170,7 +198,9 @@ class RecipesController extends AppController
             $cocktail->notes = $data['cocktail_notes'] ?? '';
             $cocktailsTable->save($cocktail);
 
-            // Map existing recipes by stock_id for quick reference
+            $hasError = false;
+
+            // Map existing recipes by stock_id
             $existingMap = [];
             foreach ($existingRecipes as $r) {
                 $existingMap[$r->stock_id] = $r;
@@ -186,7 +216,7 @@ class RecipesController extends AppController
 
                 if ($isSelected) {
                     if ($qty === null) {
-                        continue; // skip if no valid quantity
+                        continue;
                     }
 
                     $recipe = $recipesTable->find()
@@ -199,22 +229,37 @@ class RecipesController extends AppController
                         $recipe->cocktail_id = $cocktailId;
                     }
 
-                    $recipe->quantity = $qty;
+                    $patched = $recipesTable->patchEntity($recipe, ['quantity' => $qty]);
 
-                    if (!$recipesTable->save($recipe)) {
-                        $this->Flash->error("Failed to save/update ingredient for stock ID $stockId.");
-                        return;
+                    if ($patched->getErrors()) {
+                        $this->Flash->error("Failed to save/update ingredient: Quantity must be 0 or greater.");
+                        $hasError = true;
+                    } elseif (!$recipesTable->save($patched)) {
+                        $this->Flash->error("Failed to save/update ingredient.");
+                        $hasError = true;
                     }
                 } else {
-                    // Remove unselected existing ingredient
                     if (isset($existingMap[$stockId])) {
                         $recipesTable->delete($existingMap[$stockId]);
                     }
                 }
             }
 
-            $this->Flash->success(__('Ingredients updated.'));
-            return $this->redirect(['controller' => 'Recipes', 'action' => 'view', $cocktail->id]);
+            if (!$hasError) {
+                $this->Flash->success(__('Ingredients updated.'));
+                return $this->redirect(['controller' => 'Recipes', 'action' => 'view', $cocktail->id]);
+            }
+
+            // 🔄 Re-fetch to show correct form after error
+            $existingRecipes = $recipesTable->find()
+                ->where(['cocktail_id' => $cocktailId])
+                ->contain(['Stocks'])
+                ->all();
+            $stocks = $stocksTable->find()->toArray();
+            $estimatedCost = 0;
+            foreach ($existingRecipes as $recipe) {
+                $estimatedCost += $recipe->quantity * $recipe->stock->cost_per_ml;
+            }
         }
 
         $this->set(compact('cocktail', 'existingRecipes', 'estimatedCost', 'stocks'));

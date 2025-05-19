@@ -365,52 +365,65 @@ class StocksController extends AppController
         $stock = $this->Stocks->get($id);
 
         if ($this->request->is(['patch', 'post', 'put'])) {
-            // 2) The user submitted the form with 'bottles_to_add'
-            $bottlesToAdd = (float)$this->request->getData('bottles_to_add');
+            // 2) Get submitted form data
+            $data = $this->request->getData();
 
-            // Convert bottles to ml, then add to the existing quantity
-            if ($bottlesToAdd > 0 && !empty($stock->size) && (float)$stock->size > 0) {
-                $mlToAdd = $bottlesToAdd * $stock->size;
-                $stock->quantity += $mlToAdd; // update total ml
+            // 3) Trigger validation for 'bottles_to_add'
+            $stock = $this->Stocks->patchEntity($stock, $data);
+
+            if (!$stock->getErrors()) {
+                // 4) If validation passed, do the conversion
+                $bottlesToAdd = (float)($data['bottles_to_add'] ?? 0);
+                if (!empty($stock->size) && $stock->size > 0) {
+                    $mlToAdd = $bottlesToAdd * $stock->size;
+                    $stock->quantity += $mlToAdd;
+                }
             }
 
+            // 5) Try saving the stock
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('Bottles have been added.'));
-
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
-            $this->Flash->error(__('Could not add bottles. Please try again.'));
+
+            $this->Flash->error(__('Could not add bottles. Please check your input.'));
         }
 
-        // 3) If GET (showing the form), or validation fails, render the template
+        // 6) Show the form (initial or after validation failure)
         $this->set(compact('stock'));
     }
 
     public function depleteBottles($id = null)
     {
+        // 1) Fetch the stock record
         $stock = $this->Stocks->get($id);
 
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $bottlesToRemove = (float)$this->request->getData('bottles_to_remove');
+            // 2) Get posted form data
+            $data = $this->request->getData();
 
-            // Convert bottles to ml, then subtract
-            if ($bottlesToRemove > 0 && !empty($stock->size) && $stock->size > 0) {
-                $mlToRemove = $bottlesToRemove * $stock->size;
-                $newQty = $stock->quantity - $mlToRemove;
-                if ($newQty < 0) {
-                    $newQty = 0; // avoid negative
+            // 3) Validate input using patchEntity()
+            $stock = $this->Stocks->patchEntity($stock, $data);
+
+            if (!$stock->getErrors()) {
+                // 4) Perform bottle-to-mL subtraction if valid
+                $bottlesToRemove = (float)($data['bottles_to_remove'] ?? 0);
+                if (!empty($stock->size) && $stock->size > 0) {
+                    $mlToRemove = $bottlesToRemove * $stock->size;
+                    $stock->quantity = max(0, $stock->quantity - $mlToRemove); // prevent negative quantity
                 }
-                $stock->quantity = $newQty;
             }
 
+            // 5) Save and show result
             if ($this->Stocks->save($stock)) {
                 $this->Flash->success(__('Bottles have been removed.'));
-
                 return $this->redirect(['action' => 'index', $stock->category_id]);
             }
-            $this->Flash->error(__('Could not remove bottles. Please try again.'));
+
+            $this->Flash->error(__('Could not remove bottles. Please check your input.'));
         }
 
+        // 6) Render form
         $this->set(compact('stock'));
     }
 

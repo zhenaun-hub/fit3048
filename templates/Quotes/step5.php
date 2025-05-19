@@ -1,12 +1,13 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card-modern p-4" style="min-height: 800px;">
+        <div class="bg-white w-100 py-5 px-4" style="min-height: 100vh; z-index: 1">
 
-            <h2 class="fw-bold mb-4 text-center notice-title">Confirmation ☑️<br><small class="text-muted">Review your selections before submission</small></h2>
+            <h2 class="text-center mb-4">Confirmation<br>
+                <small class="d-block mt-2">Review your selections before submission</small></h2>
 
             <!-- Package Section -->
             <div class="mb-5 border rounded bg-white p-4 shadow-sm">
-                <h4 class="fw-bold mb-3 text-uppercase">📦 Package Summary</h4>
+                <h4 class="fw-bold mb-3 text-uppercase">Package Summary</h4>
                 <table class="table table-borderless mb-0">
                     <tbody>
                     <tr>
@@ -46,7 +47,7 @@
 
             <!-- Customer Section -->
             <div class="mb-5 border rounded bg-white p-4 shadow-sm">
-                <h4 class="fw-bold mb-3 text-uppercase">👤 Customer Details</h4>
+                <h4 class="fw-bold mb-3 text-uppercase">Customer Details</h4>
                 <table class="table table-borderless mb-0">
 
                     <tbody>
@@ -75,18 +76,26 @@
             </div>
 
             <!-- Notice Section -->
-            <div class="mb-5 rounded bg-notice-gray p-4 shadow-sm">
-                <h5 class="fw-bold mb-4 text-center notice-title">✨ Please Note</h5>
-                <ul class="notice-list mx-auto" style="max-width: 800px;">
-                    <li>Submitting this form is a booking request only. Once received, we will confirm availability (which is limited and offered on a first-come, first-served basis).</li>
-                    <li>All staffed events require a minimum spend of <strong>$2,000 + GST</strong>.</li>
-                    <li>Travel fees may apply depending on your event location. If applicable, these will be clearly communicated and added to your final quote.</li>
-                    <li>Prices listed are estimates only. Final pricing may change based on your specific event details and requirements.</li>
-                    <li>To secure your booking, a <strong>$200 non-refundable deposit</strong> is required. This will reserve your event date.</li>
-                    <li>The remaining balance is due two weeks prior to your event.</li>
-                    <li>We’ll be in touch shortly to confirm your details and next steps!</li>
+            <div class="mb-5 p-4 rounded border border-secondary-subtle shadow-sm" style="background-color: #f8f9fa;">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="d-flex align-items-center justify-content-center me-2"
+                         style="width: 24px; height: 24px; background-color: #ffc107; border-radius: 50%;">
+                        <i class="fas fa-exclamation text-dark" style="font-size: 12px;"></i>
+                    </div>
+                    <span class="fw-semibold text-warning-emphasis" style="font-size: 1.125rem;">Important Information</span>
+                </div>
+
+                <ul class="mb-0 ps-3" style="font-size: 1.1rem; color: #444; line-height: 1.8;">
+                    <li>This form submits a booking request. We will confirm availability based on a first-come, first-served basis.</li>
+                    <li>Staffed events require a minimum spend of <strong>$2,000 + GST</strong>.</li>
+                    <li>Travel fees may apply based on your location. These will be confirmed before the final quote.</li>
+                    <li>Prices listed are estimates. Your final cost may vary depending on your requirements.</li>
+                    <li>A <strong>$200 non-refundable deposit</strong> is required to reserve your event date.</li>
+                    <li>The remaining balance is due two weeks before the event.</li>
+                    <li>Our team will contact you soon to confirm details and next steps.</li>
                 </ul>
             </div>
+
 
 
             <!-- Navigation Buttons -->

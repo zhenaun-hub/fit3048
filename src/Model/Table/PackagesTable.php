@@ -90,6 +90,7 @@ class PackagesTable extends Table
         $validator
             ->decimal('min_price')
             ->requirePresence('min_price', 'create')
+            ->greaterThanOrEqual('min_price', 0, 'Price must be zero or positive.')
             ->notEmptyString('min_price');
 
         $validator

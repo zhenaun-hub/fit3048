@@ -64,8 +64,9 @@ class RecipesTable extends Table
     {
         $validator
             ->numeric('quantity')
+            ->greaterThanOrEqual('quantity', 0, 'Quantity must be 0 or greater.')
             ->requirePresence('quantity', 'create')
-            ->notEmptyString('quantity');
+            ->notEmptyString('quantity', 'Quantity is required.');
 
         $validator
             ->scalar('note')

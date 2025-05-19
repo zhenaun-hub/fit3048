@@ -1,5 +1,5 @@
 <div class="quote-background d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-    <div class="quote-card text-center p-4">
+    <div class="text-center p-4" style="z-index: 1;">
         <!-- Centered thanks image -->
         <img src="<?= $this->Url->image('thanks.png') ?>" alt="Thanks" class="img-fluid" style="max-width: 300px;">
 

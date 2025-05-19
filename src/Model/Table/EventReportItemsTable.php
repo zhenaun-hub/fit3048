@@ -77,11 +77,13 @@ class EventReportItemsTable extends Table
         $validator
             ->integer('quantity')
             ->requirePresence('quantity', 'create')
+            ->greaterThanOrEqual('quantity', 0, 'Quantity must be zero or positive.')
             ->notEmptyString('quantity');
 
         $validator
             ->decimal('cost')
             ->requirePresence('cost', 'create')
+            ->greaterThanOrEqual('cost', 0, 'Cost must be zero or positive.')
             ->notEmptyString('cost');
 
         return $validator;

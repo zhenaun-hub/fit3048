@@ -1,6 +1,6 @@
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
-        <div class="card quote-card p-4 w-100" style="min-height: 800px;">
+        <div class="bg-white w-100 py-5 px-4" style="min-height: 100vh;">
             <section>
                 <div class="wizard">
                     <div class="wizard-inner mb-4">
@@ -55,7 +55,7 @@
                                         ]) ?>
                                         <?= $this->Form->hidden('package_id', ['value' => $ep->package_id]) ?>
                                         <div class="card h-100 hoverable clickable-card" data-form-id="<?= $formId ?>">
-                                            <img class="card-img-top" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($ep->package->package_name) ?>">
+                                            <img class="card-img-top step4-img" src="<?= $this->Url->image($imageFile) ?>" alt="<?= h($ep->package->package_name) ?>">
                                             <div class="card-body d-flex flex-column">
                                                 <h4 class="card-title fs-3 fw-bold"><?= h($ep->package->package_name) ?></h4>
                                                 <p class="card-description"><?= nl2br(h($ep->package->description)) ?></p>
@@ -72,15 +72,24 @@
                             </div>
 
                             <!-- Notice Section -->
-                            <div class="mt-5 p-3 bg-light rounded border text-center">
-                                <p class="notice-title">✨ NOTICE</p>
-                                <p class="notice-text">
-                                    Each package includes RSA-qualified bar staff, glassware hire, ice, bartending tools,
-                                    equipment, and ice tubs for chilling drinks.<br>
-                                    We can customise our packages to feature your favorite drinks, ensuring a personalised
-                                    touch that makes your birthday celebration truly your own.
-                                </p>
+                            <div class="mt-5 p-4 bg-light rounded border shadow-sm">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="d-flex align-items-center justify-content-center me-2"
+                                         style="width: 20px; height: 20px; background-color: #0d6efd; border-radius: 50%;">
+                                        <i class="fas fa-question text-white" style="font-size: 10px;"></i>
+                                    </div>
+                                    <span class="fw-semibold text-primary" style="font-size: 1.2rem;">Your package includes:</span>
+                                </div>
+
+                                <ul class="mb-0 ps-3" style="font-size: 1.2rem; color: #444; line-height: 1.8;">
+                                    <li>RSA-qualified bar staff are included in all packages.</li>
+                                    <li>Packages cover glassware hire, ice, bartending tools, and equipment.</li>
+                                    <li>Ice tubs are provided to keep your drinks chilled throughout the event.</li>
+                                    <li>Packages can be customised with your favorite drinks for a personal touch.</li>
+                                </ul>
                             </div>
+
+
 
                             <div class="mt-4 text-center">
                                 <?= $this->Html->link('Back', ['action' => 'step3'], ['class' => 'btn btn-secondary']) ?>

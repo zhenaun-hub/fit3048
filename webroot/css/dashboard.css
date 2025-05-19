@@ -271,6 +271,16 @@ button[aria-expanded="true"] .dropdown-icon {
 }
 
 
+#sidebar.minimized #quoteManagementSubmenu {
+    display: none !important;
+}
+
+#sidebar.minimized #reportsSubmenu {
+    display: none !important;
+}
+
+
+
 @media (max-width: 768px) {
     #sidebar {
         display: none !important;

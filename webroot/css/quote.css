@@ -122,15 +122,15 @@ span.round-tab:hover {
     margin-top: 0;
 }
 
-/* Full-screen background image */
-.quote-background {
-    background: url('../img/background-image2.jpg') no-repeat center center fixed;
-    background-size: cover;
-    /* 保持最小撑满一屏，再额外给上下留空间 */
-    min-height: 100vh;
-    padding-top: 4rem;    /* 64px 上间距 */
-    padding-bottom: 4rem; /* 64px 下间距 */
-}
+/*!* Full-screen background image *!*/
+/*.quote-background {*/
+/*    background: url('../img/background-image2.jpg') no-repeat center center fixed;*/
+/*    background-size: cover;*/
+/*    !* 保持最小撑满一屏，再额外给上下留空间 *!*/
+/*    min-height: 100vh;*/
+/*    padding-top: 4rem;    !* 64px 上间距 *!*/
+/*    padding-bottom: 4rem; !* 64px 下间距 *!*/
+/*}*/
 
 
 
@@ -178,11 +178,16 @@ span.round-tab:hover {
     transform: none !important;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2); /* keep consistent */
 }
+
 .card-img-top {
-    height: 150px;
+    height: 190px;
     object-fit: cover;
 }
 
+.step4-img {
+    height: 260px;
+    object-fit: cover;
+}
 
 /* Slider style enhancements */
 .slider {
@@ -299,9 +304,9 @@ span.round-tab:hover {
 
 /* 用于 NOTICE 区块正文说明 */
 .notice-text {
-    font-size: 1.6rem;
-    color: #444;
-    line-height: 1.6;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.7;
 }
 
 .subtitle {
@@ -358,14 +363,14 @@ span.round-tab:hover {
 .table th {
     width: 30%;
     font-weight: 600;
-    font-size: 1.8rem;
+    font-size: 1.2rem;
     color: #212529;
     vertical-align: middle;
 }
 
 .table td {
     color: #495057;
-    font-size: 1.8rem;
+    font-size: 1.2rem;
     vertical-align: middle;
 }
 
@@ -376,7 +381,13 @@ span.round-tab:hover {
 }
 
 .total-price {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.total-price span {
+    font-size: 1.4rem;
     font-weight: 700;
     color: #000;
 }
@@ -442,3 +453,4 @@ span.round-tab:hover {
     text-transform: uppercase;
     margin-bottom: 1.2rem;
 }
+
