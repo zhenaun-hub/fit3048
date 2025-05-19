@@ -59,16 +59,23 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <body style="position: relative; margin: 0; padding: 0; min-height: 100vh;">
 <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.6); z-index: 0;"></div>
 
+<nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark bg-dark py-3"
+     style="border-radius: 0px; height: 100px; background-color: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center me-auto"
+           href="https://www.cockatoococktails.com.au/">
+            <?= $this->Html->image('logo.png', [
+                'alt' => 'Home',
+                'style' => 'height: 80px; width: auto;'
+            ]) ?>
+        </a>
+    </div>
+</nav>
+
 
 <main class="main">
     <div class="container">
-        <!-- Centered Flash Message -->
-<!--        --><?php //$flashMessage = $this->Flash->render(); ?>
-<!--        --><?php //if (!empty($flashMessage)): ?>
-<!--            <div id="flash-message" class="d-flex justify-content-center alert alert-info" role="alert">-->
-<!--                --><?php //= $flashMessage ?>
-<!--            </div>-->
-<!--        --><?php //endif; ?>
 
         <?= $this->fetch('content') ?>
     </div>
@@ -156,3 +163,16 @@ $cakeDescription = 'Cockatoo Cocktail System';
 </body>
 </html>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const navbar = document.getElementById("mainNavbar");
+
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 50) {
+                navbar.classList.add("fixed-top-scroll");
+            } else {
+                navbar.classList.remove("fixed-top-scroll");
+            }
+        });
+    });
+</script>

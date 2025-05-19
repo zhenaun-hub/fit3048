@@ -9,7 +9,7 @@
         <p class="fs-5 text-black">We have received your request and will contact you very soon.</p>
 
         <!-- Back to Quote Button -->
-        <?= $this->Html->link('Back to Top', '/request-quote', [
+        <?= $this->Html->link('Back to Home', '/request-quote', [
             'class' => 'btn btn-black mt-4 fw-semibold'
         ]) ?>
     </div>
