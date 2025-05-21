@@ -95,8 +95,8 @@
 <style>
     /* --------  universal variables  -------- */
     :root{
-        --rg-track: #f3e4e6;   /* light rose-gold for track */
-        --rg-thumb: #BB9486;   /* darker metallic thumb     */
+        --rg-track: #E5E5E5;   /* light rose-gold for track */
+        --rg-thumb: #D8A190;   /* darker metallic thumb     */
     }
 
     /* --------  Chrome, Edge, Safari  -------- */
