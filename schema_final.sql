@@ -102,7 +102,9 @@ CREATE TABLE packages (
                           min_price DECIMAL(10,2) NOT NULL,
                           extra_hour_price DECIMAL(10,2)
 );
-
+ALTER TABLE packages
+    ADD COLUMN priority INT UNSIGNED NOT NULL DEFAULT 0
+        COMMENT 'Higher number = higher priority';
 -- CUSTOMERS
 CREATE TABLE customers (
                            id INT AUTO_INCREMENT PRIMARY KEY,

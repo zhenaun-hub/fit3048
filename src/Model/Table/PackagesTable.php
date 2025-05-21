@@ -96,6 +96,10 @@ class PackagesTable extends Table
         $validator
             ->decimal('extra_hour_price')
             ->allowEmptyString('extra_hour_price');
+        $validator
+            ->integer('priority')
+            ->requirePresence('priority', 'create')
+            ->greaterThanOrEqual('priority', 0, 'Priority must be ≥ 0');
 
         return $validator;
     }

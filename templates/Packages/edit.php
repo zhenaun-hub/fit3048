@@ -55,6 +55,17 @@
 //            ]) ?>
 <!--        </div>-->
 
+        <!-- Priority -->
+        <div class="mb-3">
+            <?= $this->Form->label('priority', 'Priority', ['class' => 'form-label fw-bold']) ?>
+            <?= $this->Form->number('priority', [
+                'class' => 'form-control',
+                'min'   => 0,
+                'step'  => 1
+            ]) ?>
+            <small class="text-muted">Higher numbers appear first when displaying packages.</small>
+        </div>
+
         <!-- Buttons -->
         <div class="d-flex flex-column flex-md-row gap-2 mt-4">
             <?= $this->Form->button('Update Package', [
