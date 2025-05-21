@@ -190,6 +190,7 @@ class QuotesController extends AppController
         // ✅ Load minimum duration for the selected event
         $eventId = $session->read('Quote.event_id');
         $event = $this->fetchTable('Events')->get($eventId);
+        $isMasterclass = stripos($event->event_type, 'masterclass') !== false;
         $minDuration = floatval($event->time_duration);
         $suburbs = [
             'Melbourne', 'Geelong', 'Ballarat', 'Bendigo', 'Shepparton', 'Warrnambool',
@@ -198,7 +199,7 @@ class QuotesController extends AppController
             'Reservoir', 'Epping'
         ];
 
-        $this->set(compact('minDuration', 'suburbs'));
+        $this->set(compact('minDuration', 'suburbs', 'isMasterclass'));
 
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
@@ -215,9 +216,9 @@ class QuotesController extends AppController
             }
 
             $duration = isset($data['duration']) ? floatval($data['duration']) : 0;
-            if ($duration < $minDuration) {
-                $errors[] = "Duration must be at least {$minDuration} hours.";
-            }
+//            if ($duration < $minDuration) {
+//                $errors[] = "Duration must be at least {$minDuration} hours.";
+//            }
 
             if ($errors) {
                 foreach ($errors as $msg) {
@@ -327,12 +328,15 @@ class QuotesController extends AppController
         $extraHours = max($duration - $includedDuration, 0);
 
         // New calculation logic
-        $baseCost = $guests * $pricePerHour * $includedDuration;
+        $baseCost = $guests * $pricePerHour;
         $extraCost = $guests * $extraPricePerHour * $extraHours;
         $totalPrice = $baseCost + $extraCost;
 
         $minPrice = floatval($eventPackage->package->min_price);
         $showMinPriceWarning = $totalPrice < $minPrice;
+
+        $event = $this->fetchTable('Events')->get($eventId);
+        $isMasterclass = stripos($event->event_type, 'masterclass') !== false;
 
         $this->set(compact(
             'customerData',
@@ -348,7 +352,9 @@ class QuotesController extends AppController
             'duration',
             'totalPrice',
             'showMinPriceWarning',
-            'minPrice'
+            'minPrice',
+            'event',
+            'isMasterclass'
         ));
     }
 
