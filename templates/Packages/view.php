@@ -48,6 +48,16 @@
                 <th>Minimum Price</th>
                 <td>$<?= number_format($package->min_price, 2) ?></td>
             </tr>
+            <tr>
+                <th>Priority</th>
+                <td>
+                    <?php if ($package->priority !== null): ?>
+                        <?= h($package->priority) ?>
+                    <?php else: ?>
+                        <span class="text-muted">Not set</span>
+                    <?php endif; ?>
+                </td>
+            </tr>
 <!--            <tr>-->
 <!--                <th>Extra Hour Price</th>-->
 <!--                <td>-->
