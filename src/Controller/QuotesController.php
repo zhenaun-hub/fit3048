@@ -262,6 +262,7 @@ class QuotesController extends AppController
         $packageList = $eventPackagesTable->find()
             ->where(['event_id' => $eventId])
             ->contain(['Packages'])
+            ->orderDesc('Packages.priority')
             ->all();
 
         $this->set(compact('packageList'));
