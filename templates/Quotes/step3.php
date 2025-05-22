@@ -55,15 +55,17 @@
 
                                 <!-- duration slider -->
                                 <?php
-                                $sliderMin   = h($minDuration);
+                                $sliderMin   = 1;
                                 $sliderValue = $this->request->getData('duration') ?? $sliderMin;
                                 ?>
-                                <label for="durationRange" class="form-label fw-bold">
-                                    Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
-                                </label>
-                                <input type="range" class="slider w-100 mb-4" min="<?= $sliderMin ?>" max="6" step="0.5"
-                                       value="<?= $sliderValue ?>" class="slider w-100 mb-4"
-                                       name="duration" id="durationRange">
+                                <?php if (empty($isMasterclass)): ?>
+                                    <label for="durationRange" class="form-label fw-bold">
+                                        Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
+                                    </label>
+                                    <input type="range" class="slider w-100 mb-4" min="<?= $sliderMin ?>" max="6" step="0.5"
+                                           value="<?= $sliderValue ?>" class="slider w-100 mb-4"
+                                           name="duration" id="durationRange">
+                                <?php endif; ?>
 
                                 <!-- buttons -->
                                 <div class="d-flex justify-content-center gap-3">
@@ -95,8 +97,8 @@
 <style>
     /* --------  universal variables  -------- */
     :root{
-        --rg-track: #f3e4e6;   /* light rose-gold for track */
-        --rg-thumb: #BB9486;   /* darker metallic thumb     */
+        --rg-track: #E5E5E5;   /* light rose-gold for track */
+        --rg-thumb: #D8A190;   /* darker metallic thumb     */
     }
 
     /* --------  Chrome, Edge, Safari  -------- */

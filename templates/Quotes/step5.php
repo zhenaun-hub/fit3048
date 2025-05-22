@@ -1,3 +1,5 @@
+<?php $isMasterclass = isset($isMasterclass) && $isMasterclass; ?>
+
 <div class="quote-background">
     <div class="container d-flex justify-content-center align-items-center">
         <div class="bg-white w-100 py-5 px-4" style="min-height: 100vh; z-index: 1">
@@ -11,25 +13,37 @@
                 <table class="table table-borderless mb-0">
                     <tbody>
                     <tr>
+                        <th scope="row">Event Type</th>
+                        <td><?= h($event->event_type) ?></td>
+                    </tr>
+                    <tr>
                         <th scope="row">Package</th>
                         <td><?= h($eventPackage->package->package_name) ?></td>
                     </tr>
+
+                    <?php if (!$isMasterclass): ?>
                     <tr>
                         <th scope="row">Duration</th>
                         <td><?= $duration ?> hours</td>
                     </tr>
+                    <?php endif; ?>
+
                     <tr>
                         <th scope="row">Guests</th>
                         <td><?= h($eventData['number_of_guest']) ?></td>
                     </tr>
                     <tr>
-                        <th scope="row">Hourly Price (per person)</th>
+                        <th scope="row">Price per person</th>
                         <td>$<?= number_format($pricePerHour, 2) ?></td>
                     </tr>
-                    <tr>
-                        <th scope="row">Extra Hour Price (per person)</th>
-                        <td>$<?= number_format($extraPricePerHour, 2) ?></td>
-                    </tr>
+                    <?php if ($extraHours > 0): ?>
+                        <?php if (!$isMasterclass): ?>
+                            <tr>
+                                <th scope="row">Extra Hour Price (per person)</th>
+                                <td>$<?= number_format($extraPricePerHour, 2) ?></td>
+                            </tr>
+                        <?php endif; ?>
+                    <?php endif; ?>
                     </tbody>
                 </table>
                 <div class="text-end mt-3">
