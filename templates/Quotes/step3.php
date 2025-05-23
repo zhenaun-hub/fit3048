@@ -36,9 +36,10 @@
 
                                 <?= $this->Form->control('event_suburb', [
                                     'label'       => ['text' => 'Suburb', 'class' => 'form-label fw-bold'],
-                                    'class'       => 'form-control mb-3',
-                                    'list'        => 'suburbList',
-                                    'autocomplete'=> 'off'
+                                    'type'        => 'select',
+                                    'options'     => array_combine($suburbs, $suburbs),
+                                    'empty'       => 'Search or select',
+                                    'class'       => 'form-control suburb-select mb-3'
                                 ]) ?>
                                 <datalist id="suburbList">
                                     <?php foreach ($suburbs as $suburb): ?>
@@ -46,6 +47,7 @@
                                     <?php endforeach; ?>
                                 </datalist>
 
+                                <br>
                                 <!-- guests slider -->
                                 <label for="guestRange" class="form-label fw-bold">
                                     Number of Guests: <span id="guestValue">50</span>
@@ -102,6 +104,13 @@
             dv.textContent = d.value;
             d.addEventListener('input', () => dv.textContent = d.value);
         }
+
+
+        // Enable Select2 on suburb field
+        $('.suburb-select').select2({
+            placeholder: 'Select a suburb...',
+            allowClear: true
+        });
 
     });
 </script>
