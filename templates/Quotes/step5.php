@@ -114,8 +114,13 @@
 
             <!-- Navigation Buttons -->
             <div class="text-center mt-4">
+
+                <?= $this->Form->create(null, ['url' => ['action' => 'step6'], 'type' => 'post']) ?>
+                    <?= $this->Form->button('Confirm & Submit', ['class' => 'btn btn-black fw-semibold ms-2']) ?>
+                <?= $this->Form->end() ?>
+                <br>
                 <?= $this->Html->link('Back', ['action' => 'step4'], ['class' => 'btn btn-secondary']) ?>
-                <?= $this->Html->link('Confirm & Submit', ['action' => 'step6'], ['class' => 'btn btn-black fw-semibold ms-2']) ?>
+
             </div>
         </div>
     </div>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Cake\Core\Configure;
+use Cake\Mailer\Mailer;
+use Cake\Mailer\Email;
 
 /**
  * Quotes Controller
@@ -15,6 +17,12 @@ class QuotesController extends AppController
     // Tells CakePHP to load HubspotComponent.php from src/Controller/Component/
     public $components = ['Hubspot'];
 
+
+    public function initialize(): void
+    {
+        parent::initialize();
+        $this->loadComponent('Hubspot');
+    }
 
     /**
      * Index method
@@ -470,16 +478,27 @@ class QuotesController extends AppController
         $extraCost = $guests * $extraPricePerHour * $extraHours;
         $totalPrice = $baseCost + $extraCost;
 
-        // Send to HubSpot
-        $this->loadComponent('Hubspot');
-        $this->Hubspot->sendQuoteToHubspot(
-            [
+        if ($this->request->is('post')) {
+            // Save customer
+            $customer = $this->fetchTable('Customers')->newEntity($customerData);
+            $this->fetchTable('Customers')->save($customer);
+
+            // Save quote
+            $quote = $this->Quotes->newEmptyEntity();
+            $quote->customer_id = $customer->id;
+            $quote->event_id = $eventId;
+            $quote->package_id = $packageId;
+            $quote->quote_date = new \DateTime();
+            $quote->total_price = $totalPrice;
+            $this->Quotes->save($quote);
+
+            // HubSpot
+            $this->Hubspot->sendQuoteToHubspot([
                 'firstname' => $customerData['customer_first_name'],
                 'lastname' => $customerData['customer_last_name'],
                 'email' => $customerData['customer_email'],
                 'phone' => $customerData['customer_contact_number']
-            ],
-            [
+            ], [
                 'dealname' => $event->event_type . ' - ' . $eventPackage->package->package_name,
                 'amount' => $totalPrice,
                 'closedate' => (new \DateTime($eventData['date_of_event']))->format('Y-m-d'),
@@ -488,8 +507,42 @@ class QuotesController extends AppController
                     "Duration: {$eventData['duration']} hours\n" .
                     "Guests: {$eventData['number_of_guest']}\n" .
                     "Package: {$eventPackage->package->package_name}"
-            ]
-        );
+            ]);
+
+            // Email
+            $mailer = new Mailer('default');
+            $mailer->setTo($customerData['customer_email'])
+                ->setSubject('Your Cocktail Quote Request')
+                ->setEmailFormat('html')
+                ->setViewVars([
+                    'customerName' => $customerData['customer_first_name'] . ' ' . $customerData['customer_last_name'],
+                    'customerEmail' => $customerData['customer_email'],
+                    'customerPhone' => $customerData['customer_contact_number'],
+                    'eventName' => $event->event_type,
+                    'eventDate' => $eventData['date_of_event'],
+                    'packageName' => $eventPackage->package->package_name,
+                    'quoteAmount' => number_format($totalPrice, 2)
+                ]);
+            $mailer->viewBuilder()
+                ->setTemplate('quote_submission')
+                ->setLayout('default'); // optional, or use 'quote' if you made a custom layout
+
+            $mailer->deliver();
+
+            // Clear session
+            $session->delete('Quote');
+
+            // Show thanks page
+            return $this->redirect(['action' => 'thanks']);
+        }
+
+        // For GET – show confirmation
+        $this->set(compact(
+            'customerData', 'eventData', 'eventPackage',
+            'pricePerHour', 'extraPricePerHour',
+            'includedDuration', 'extraHours',
+            'baseCost', 'extraCost', 'totalPrice', 'event'
+        ));
     }
 
 
