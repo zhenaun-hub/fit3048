@@ -37,5 +37,6 @@ class Package extends Entity
         'extra_hour_price' => true,
         'eventpackages' => true,
         'quotes' => true,
+        'priority'          => true,
     ];
 }

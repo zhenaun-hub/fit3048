@@ -36,9 +36,10 @@
 
                                 <?= $this->Form->control('event_suburb', [
                                     'label'       => ['text' => 'Suburb', 'class' => 'form-label fw-bold'],
-                                    'class'       => 'form-control mb-3',
-                                    'list'        => 'suburbList',
-                                    'autocomplete'=> 'off'
+                                    'type'        => 'select',
+                                    'options'     => array_combine($suburbs, $suburbs),
+                                    'empty'       => 'Search or select',
+                                    'class'       => 'form-control suburb-select mb-3'
                                 ]) ?>
                                 <datalist id="suburbList">
                                     <?php foreach ($suburbs as $suburb): ?>
@@ -46,6 +47,7 @@
                                     <?php endforeach; ?>
                                 </datalist>
 
+                                <br>
                                 <!-- guests slider -->
                                 <label for="guestRange" class="form-label fw-bold">
                                     Number of Guests: <span id="guestValue">50</span>
@@ -55,15 +57,17 @@
 
                                 <!-- duration slider -->
                                 <?php
-                                $sliderMin   = h($minDuration);
+                                $sliderMin   = 1;
                                 $sliderValue = $this->request->getData('duration') ?? $sliderMin;
                                 ?>
-                                <label for="durationRange" class="form-label fw-bold">
-                                    Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
-                                </label>
-                                <input type="range" class="slider w-100 mb-4" min="<?= $sliderMin ?>" max="6" step="0.5"
-                                       value="<?= $sliderValue ?>" class="slider w-100 mb-4"
-                                       name="duration" id="durationRange">
+                                <?php if (empty($isMasterclass)): ?>
+                                    <label for="durationRange" class="form-label fw-bold">
+                                        Duration (Hours): <span id="durationValue"><?= $sliderValue ?></span>
+                                    </label>
+                                    <input type="range" class="slider w-100 mb-4" min="<?= $sliderMin ?>" max="6" step="0.5"
+                                           value="<?= $sliderValue ?>" class="slider w-100 mb-4"
+                                           name="duration" id="durationRange">
+                                <?php endif; ?>
 
                                 <!-- buttons -->
                                 <div class="d-flex justify-content-center gap-3">
@@ -83,20 +87,39 @@
 </div>
 
 <script>
-    const g = document.getElementById('guestRange'),
-        gv = document.getElementById('guestValue'),
-        d  = document.getElementById('durationRange'),
-        dv = document.getElementById('durationValue');
-    gv.textContent = g.value; dv.textContent = d.value;
-    g.oninput = () => gv.textContent = g.value;
-    d.oninput = () => dv.textContent = d.value;
+    document.addEventListener('DOMContentLoaded', () => {
+
+        /* ----- guests slider (always present) ------------------------------ */
+        const g  = document.getElementById('guestRange');
+        const gv = document.getElementById('guestValue');
+
+        gv.textContent = g.value;
+        g.addEventListener('input', () => gv.textContent = g.value);
+
+        /* ----- duration slider (only if NOT a master-class) ---------------- */
+        const d  = document.getElementById('durationRange');   // may be null
+        const dv = document.getElementById('durationValue');   // may be null
+
+        if (d && dv) {                 // run this block only when the slider exists
+            dv.textContent = d.value;
+            d.addEventListener('input', () => dv.textContent = d.value);
+        }
+
+
+        // Enable Select2 on suburb field
+        $('.suburb-select').select2({
+            placeholder: 'Select a suburb...',
+            allowClear: true
+        });
+
+    });
 </script>
 
 <style>
     /* --------  universal variables  -------- */
     :root{
-        --rg-track: #f3e4e6;   /* light rose-gold for track */
-        --rg-thumb: #BB9486;   /* darker metallic thumb     */
+        --rg-track: #E5E5E5;   /* light rose-gold for track */
+        --rg-thumb: #D8A190;   /* darker metallic thumb     */
     }
 
     /* --------  Chrome, Edge, Safari  -------- */

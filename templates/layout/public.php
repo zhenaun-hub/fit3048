@@ -49,6 +49,8 @@ $cakeDescription = 'Cockatoo Cocktail System';
     <?= $this->Html->script('https://code.jquery.com/jquery-1.11.1.min.js') ?>
     <?= $this->Html->script('https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js') ?>
 
+    <?= $this->Html->css('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css') ?>
+
 
     <?= $this->Html->css('quote') ?>
 
@@ -157,6 +159,8 @@ $cakeDescription = 'Cockatoo Cocktail System';
 
 <!-- Bootstrap JS (Must be loaded after content) -->
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js') ?>
+<?= $this->Html->script('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js') ?>
+
 
 <?= $this->Html->script('timeoutMsg') ?>
 

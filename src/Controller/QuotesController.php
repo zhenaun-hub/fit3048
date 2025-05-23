@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+
 use Cake\Core\Configure;
 
 /**
@@ -125,8 +126,7 @@ class QuotesController extends AppController
 
             if ($customer->getErrors()) {
                 $this->Flash->error('Please correct the errors before continuing.');
-            }
-            else {
+            } else {
                 $this->getRequest()->getSession()->write('Quote.customer', $data);
                 return $this->redirect(['action' => 'step2']);
             }
@@ -190,15 +190,90 @@ class QuotesController extends AppController
         // ✅ Load minimum duration for the selected event
         $eventId = $session->read('Quote.event_id');
         $event = $this->fetchTable('Events')->get($eventId);
+        $isMasterclass = stripos($event->event_type, 'masterclass') !== false;
         $minDuration = floatval($event->time_duration);
         $suburbs = [
-            'Melbourne', 'Geelong', 'Ballarat', 'Bendigo', 'Shepparton', 'Warrnambool',
-            'Traralgon', 'Wodonga', 'Sunbury', 'Frankston', 'Dandenong', 'Melton',
-            'Mildura', 'Pakenham', 'Cranbourne', 'Rowville', 'Berwick', 'Hoppers Crossing',
-            'Reservoir', 'Epping'
+            'Abbotsford', 'Aberfeldie', 'Aintree', 'Airport West', 'Albanvale',
+            'Albert Park', 'Albion', 'Alphington', 'Altona', 'Altona Meadows',
+            'Altona North', 'Ardeer', 'Armadale', 'Ascot Vale', 'Ashburton',
+            'Ashwood', 'Aspendale', 'Aspendale Gardens', 'Attwood', 'Avondale Heights',
+            'Balaclava', 'Balwyn', 'Balwyn North', 'Bayswater', 'Bayswater North',
+            'Beaconsfield', 'Beaumaris', 'Belgrave', 'Belgrave Heights', 'Belgrave South',
+            'Bellfield', 'Bentleigh', 'Bentleigh East', 'Berwick', 'Bittern',
+            'Black Rock', 'Blackburn', 'Blackburn North', 'Blackburn South',
+            'Blairgowrie', 'Bonbeach', 'Bonnie Brook', 'Boronia', 'Botanic Ridge',
+            'Box Hill', 'Box Hill North', 'Box Hill South', 'Braeside', 'Braybrook',
+            'Briar Hill', 'Brighton', 'Brighton East', 'Broadmeadows', 'Brookfield',
+            'Brooklyn', 'Brunswick', 'Brunswick East', 'Brunswick West', 'Bulleen',
+            'Bundoora', 'Burnley', 'Burnside', 'Burnside Heights', 'Burwood',
+            'Burwood East', 'Cairnlea', 'Calder Park', 'Camberwell', 'Campbellfield',
+            'Canterbury', 'Capel Sound', 'Carlton', 'Carlton North', 'Carnegie',
+            'Caroline Springs', 'Carrum', 'Carrum Downs', 'Caulfield', 'Caulfield East',
+            'Caulfield North', 'Caulfield South', 'Chadstone', 'Chelsea', 'Chelsea Heights',
+            'Cheltenham', 'Chirnside Park', 'Clarinda', 'Clayton', 'Clayton South', 'Clifton Hill',
+            'Clyde', 'Clyde North', 'Cobblebank', 'Coburg', 'Coburg North', 'Collingwood',
+            'Coolaroo', 'Craigieburn', 'Cranbourne', 'Cranbourne East', 'Cranbourne North',
+            'Cranbourne South', 'Cranbourne West', 'Cremorne', 'Crib Point', 'Croydon',
+            'Croydon Hills', 'Croydon North', 'Croydon South', 'Dallas', 'Dandenong',
+            'Dandenong North', 'Dandenong South', 'Deanside', 'Deepdene', 'Deer Park',
+            'Delahey', 'Derrimut', 'Diamond Creek', 'Dingley Village', 'Docklands',
+            'Doncaster', 'Doncaster East', 'Donvale', 'Doreen', 'Doveton', 'Dromana',
+            'Eaglemont', 'East Melbourne', 'Edithvale', 'Elsternwick', 'Eltham',
+            'Eltham North', 'Elwood', 'Emerald', 'Endeavour Hills', 'Epping',
+            'Essendon', 'Essendon Fields', 'Essendon North', 'Essendon West',
+            'Eumemmerring', 'Exford', 'Eynesbury', 'Fairfield', 'Fawkner',
+            'Ferntree Gully', 'Fieldstone', 'Fitzroy', 'Fitzroy North',
+            'Flemington', 'Footscray', 'Forest Hill', 'Frankston',
+            'Frankston North', 'Frankston South', 'Fraser Rise', 'Gardenvale',
+            'Gladstone Park', 'Glen Huntly', 'Glen Iris', 'Glen Waverley', 'Glenroy',
+            'Gowanbrae', 'Grangefields', 'Greensborough', 'Greenvale', 'Hadfield',
+            'Hallam', 'Hampton', 'Hampton East', 'Hampton Park', 'Harkness', 'Hastings',
+            'Hawthorn', 'Hawthorn East', 'Heatherton', 'Heathmont', 'Heidelberg',
+            'Heidelberg Heights', 'Heidelberg West', 'Highett', 'Hillside', 'Hoppers Crossing',
+            'Hughesdale', 'Huntingdale', 'Hurstbridge', 'Ivanhoe', 'Ivanhoe East',
+            'Jacana', 'Junction Village', 'Kealba', 'Keilor', 'Keilor Downs',
+            'Keilor East', 'Keilor Lodge', 'Keilor North', 'Keilor Park',
+            'Kensington', 'Kew', 'Kew East', 'Keysborough', 'Kilsyth', 'Kilsyth South',
+            'Kings Park', 'Kingsbury', 'Kingsville', 'Knoxfield', 'Kooyong', 'Kurunjang',
+            'Lalor', 'Langwarrin', 'Laverton', 'Laverton North', 'Lilydale', 'Lower Plenty',
+            'Lynbrook', 'Lyndhurst', 'Lysterfield', 'Macleod', 'Mambourin', 'Maidstone',
+            'Malvern', 'Malvern East', 'Manor Lakes', 'Maribyrnong', 'McCrae', 'McKinnon',
+            'Meadow Heights', 'Melbourne', 'Melbourne Airport', 'Melton', 'Melton South',
+            'Melton West', 'Mentone', 'Mernda', 'Middle Park', 'Mill Park', 'Mitcham',
+            'Mont Albert', 'Montmorency', 'Montrose', 'Moonee Ponds', 'Moorabbin',
+            'Moorabbin Airport', 'Mooroolbark', 'Mordialloc', 'Mornington', 'Mount Cottrell',
+            'Mount Eliza', 'Mount Evelyn', 'Mount Martha', 'Mount Waverley', 'Mulgrave',
+            'Murrumbeena', 'Narre Warren', 'Narre Warren North', 'Narre Warren South',
+            'Newport', 'Niddrie', 'Noble Park', 'Noble Park North', 'North Melbourne',
+            'North Warrandyte', 'Northcote', 'Notting Hill', 'Nunawading', 'Oak Park',
+            'Oakleigh', 'Oakleigh East', 'Oakleigh South', 'Officer', 'Ormond', 'Pakenham',
+            'Park Orchards', 'Parkdale', 'Parkville', 'Parwan', 'Pascoe Vale',
+            'Pascoe Vale South', 'Patterson Lakes', 'Plenty', 'Plumpton', 'Point Cook',
+            'Port Melbourne', 'Portsea', 'Prahran', 'Preston', 'Princes Hill',
+            'Ravenhall', 'Research', 'Reservoir', 'Richmond', 'Ringwood', 'Ringwood East',
+            'Ringwood North', 'Ripponlea', 'Rockbank', 'Rosanna', 'Rosebud',
+            'Rowville', 'Roxburgh Park', 'Rye', 'Safety Beach', 'Sandringham',
+            'Sassafras', 'Scoresby', 'Seabrook', 'Seaford', 'Seaholme', 'Seddon',
+            'Selby', 'Somerton', 'Somerville', 'Sorrento', 'South Kingsville',
+            'South Melbourne', 'South Morang', 'South Wharf', 'South Yarra', 'Southbank',
+            'Spotswood', 'Springvale', 'Springvale South', 'St Albans', 'St Andrews Beach',
+            'St Helena', 'St Kilda', 'St Kilda East', 'St Kilda West', 'Strathmore',
+            'Strathmore Heights', 'Strathtulloh', 'Sunbury', 'Sunshine',
+            'Sunshine North', 'Sunshine West', 'Surrey Hills', 'Sydenham',
+            'Tarneit', 'Taylors Hill', 'Taylors Lakes', 'Tecoma', 'Templestowe',
+            'Templestowe Lower', 'The Basin', 'Thomastown', 'Thornbury', 'Thornhill Park',
+            'Toolern Vale', 'Toorak', 'Tootgarook', 'Tottenham', 'Travancore',
+            'Truganina', 'Tullamarine', 'Tyabb', 'Upper Ferntree Gully', 'Upwey',
+            'Vermont', 'Vermont South', 'Viewbank', 'Wantirna', 'Wantirna South',
+            'Warrandyte', 'Warrandyte South', 'Warranwood', 'Waterways', 'Watsonia',
+            'Watsonia North', 'Wattle Glen', 'Weir Views', 'Werribee', 'Werribee South',
+        'West Footscray', 'West Melbourne', 'Westmeadows', 'Wheelers Hill',
+            'Williams Landing', 'Williamstown', 'Williamstown North', 'Windsor',
+            'Wollert', 'Wonga Park', 'Wyndham Vale', 'Yallambie', 'Yarraville',
         ];
 
-        $this->set(compact('minDuration', 'suburbs'));
+
+        $this->set(compact('minDuration', 'suburbs', 'isMasterclass'));
 
         if ($this->request->is(['post', 'put'])) {
             $data = $this->request->getData();
@@ -215,9 +290,9 @@ class QuotesController extends AppController
             }
 
             $duration = isset($data['duration']) ? floatval($data['duration']) : 0;
-            if ($duration < $minDuration) {
-                $errors[] = "Duration must be at least {$minDuration} hours.";
-            }
+//            if ($duration < $minDuration) {
+//                $errors[] = "Duration must be at least {$minDuration} hours.";
+//            }
 
             if ($errors) {
                 foreach ($errors as $msg) {
@@ -229,7 +304,6 @@ class QuotesController extends AppController
             }
         }
     }
-
 
 
     public function step4()
@@ -261,12 +335,13 @@ class QuotesController extends AppController
         $packageList = $eventPackagesTable->find()
             ->where(['event_id' => $eventId])
             ->contain(['Packages'])
+            ->orderDesc('Packages.priority')
             ->all();
 
         $this->set(compact('packageList'));
 
         if ($this->request->is(['post', 'put'])) {
-            $selectedPackageId = $this->request->getData('package_id');
+            $selectedPackageId = (int)$this->request->getData('package_id');
             if (!$selectedPackageId) {
                 $this->Flash->error('Please select a package.');
                 return;
@@ -311,10 +386,10 @@ class QuotesController extends AppController
         $packageId = $session->read('Quote.package_id');
 
         // Fetch EventPackage details including price and extra_price
-        $eventPackage = $this->fetchTable('Eventpackages')->find()
-            ->where(['event_id' => $eventId, 'package_id' => $packageId])
-            ->contain(['Packages'])
-            ->firstOrFail();
+        $eventPackage = $this->fetchTable('Eventpackages')->get(
+            [$eventId, $packageId],                    // composite PK
+            ['contain' => ['Packages']]
+        );
 
         // Price calculations
         $pricePerHour = floatval($eventPackage->price);
@@ -327,12 +402,15 @@ class QuotesController extends AppController
         $extraHours = max($duration - $includedDuration, 0);
 
         // New calculation logic
-        $baseCost = $guests * $pricePerHour * $includedDuration;
+        $baseCost = $guests * $pricePerHour;
         $extraCost = $guests * $extraPricePerHour * $extraHours;
         $totalPrice = $baseCost + $extraCost;
 
         $minPrice = floatval($eventPackage->package->min_price);
         $showMinPriceWarning = $totalPrice < $minPrice;
+
+        $event = $this->fetchTable('Events')->get($eventId);
+        $isMasterclass = stripos($event->event_type, 'masterclass') !== false;
 
         $this->set(compact(
             'customerData',
@@ -348,7 +426,9 @@ class QuotesController extends AppController
             'duration',
             'totalPrice',
             'showMinPriceWarning',
-            'minPrice'
+            'minPrice',
+            'event',
+            'isMasterclass'
         ));
     }
 
@@ -370,10 +450,10 @@ class QuotesController extends AppController
         $packageId = $session->read('Quote.package_id');
 
         $event = $this->fetchTable('Events')->get($eventId);
-        $eventPackage = $this->fetchTable('Eventpackages')->find()
-            ->where(['event_id' => $eventId, 'package_id' => $packageId])
-            ->contain(['Packages'])
-            ->firstOrFail();
+        $eventPackage = $this->fetchTable('Eventpackages')->get(
+            [$eventId, $packageId],                    // composite PK
+            ['contain' => ['Packages']]
+        );
 
         // Price calculations
         $pricePerHour = floatval($eventPackage->price);
@@ -411,8 +491,6 @@ class QuotesController extends AppController
             ]
         );
     }
-
-
 
 
     public function beforeFilter(\Cake\Event\EventInterface $event)
