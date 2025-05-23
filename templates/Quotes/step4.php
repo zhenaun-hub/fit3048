@@ -44,7 +44,7 @@
                             <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
                                 <?php foreach ($packageList as $ep): ?>
                                     <?php
-                                    $formId = 'form_' . h($ep->id);
+                                    $formId = 'form_' . $ep->event_id . '_' . $ep->package_id;
                                     $imageFile = $ep->image ? 'eventpackages/' . h($ep->image) : 'no-image.png';
                                     ?>
                                     <div class="col d-flex align-items-stretch">

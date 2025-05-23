@@ -268,7 +268,7 @@ class QuotesController extends AppController
         $this->set(compact('packageList'));
 
         if ($this->request->is(['post', 'put'])) {
-            $selectedPackageId = $this->request->getData('package_id');
+            $selectedPackageId = (int)$this->request->getData('package_id');
             if (!$selectedPackageId) {
                 $this->Flash->error('Please select a package.');
                 return;
@@ -313,10 +313,10 @@ class QuotesController extends AppController
         $packageId = $session->read('Quote.package_id');
 
         // Fetch EventPackage details including price and extra_price
-        $eventPackage = $this->fetchTable('Eventpackages')->find()
-            ->where(['event_id' => $eventId, 'package_id' => $packageId])
-            ->contain(['Packages'])
-            ->firstOrFail();
+        $eventPackage = $this->fetchTable('Eventpackages')->get(
+            [$eventId, $packageId],                    // composite PK
+            ['contain' => ['Packages']]
+        );
 
         // Price calculations
         $pricePerHour = floatval($eventPackage->price);
@@ -377,10 +377,10 @@ class QuotesController extends AppController
         $packageId = $session->read('Quote.package_id');
 
         $event = $this->fetchTable('Events')->get($eventId);
-        $eventPackage = $this->fetchTable('Eventpackages')->find()
-            ->where(['event_id' => $eventId, 'package_id' => $packageId])
-            ->contain(['Packages'])
-            ->firstOrFail();
+        $eventPackage = $this->fetchTable('Eventpackages')->get(
+            [$eventId, $packageId],                    // composite PK
+            ['contain' => ['Packages']]
+        );
 
         // Price calculations
         $pricePerHour = floatval($eventPackage->price);

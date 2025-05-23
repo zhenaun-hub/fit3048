@@ -85,13 +85,25 @@
 </div>
 
 <script>
-    const g = document.getElementById('guestRange'),
-        gv = document.getElementById('guestValue'),
-        d  = document.getElementById('durationRange'),
-        dv = document.getElementById('durationValue');
-    gv.textContent = g.value; dv.textContent = d.value;
-    g.oninput = () => gv.textContent = g.value;
-    d.oninput = () => dv.textContent = d.value;
+    document.addEventListener('DOMContentLoaded', () => {
+
+        /* ----- guests slider (always present) ------------------------------ */
+        const g  = document.getElementById('guestRange');
+        const gv = document.getElementById('guestValue');
+
+        gv.textContent = g.value;
+        g.addEventListener('input', () => gv.textContent = g.value);
+
+        /* ----- duration slider (only if NOT a master-class) ---------------- */
+        const d  = document.getElementById('durationRange');   // may be null
+        const dv = document.getElementById('durationValue');   // may be null
+
+        if (d && dv) {                 // run this block only when the slider exists
+            dv.textContent = d.value;
+            d.addEventListener('input', () => dv.textContent = d.value);
+        }
+
+    });
 </script>
 
 <style>
