@@ -46,6 +46,8 @@ class PackagesTable extends Table
 
         $this->hasMany('Eventpackages', [
             'foreignKey' => 'package_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
         ]);
         $this->hasMany('Quotes', [
             'foreignKey' => 'package_id',
@@ -57,11 +59,6 @@ class PackagesTable extends Table
             'targetForeignKey' => 'event_id'
         ]);
 
-        $this->hasMany('EventPackages', [
-            'foreignKey' => 'package_id',
-            'dependent' => true,
-            'cascadeCallbacks' => true
-        ]);
     }
 
     /**
