@@ -116,35 +116,35 @@ $cakeDescription = 'Cockatoo Cocktail System';
 <div style="position: relative; z-index: 1;">
     <footer style="background-color: black; color: white; padding: 40px 0; font-size: 14px;">
         <div class="container">
-            <div class="row text-start">
+            <div class="footer-flex">
                 <!-- WARNING COLUMN -->
-                <div class="col-md-4 mb-4">
+                <div class="footer-box">
                     <p style="font-weight: bold;">WARNING:</p>
                     <p>
-                        Under the Liquor Control Reform Act 1998 it is an offence;<br>
-                        To supply alcohol to a person under the age of 18 years<br>
-                        (Penalty exceeds $17,000). For a person under the age of 18<br>
+                        Under the Liquor Control Reform Act 1998 it is an offence;
+                        To supply alcohol to a person under the age of 18 years
+                        (Penalty exceeds $17,000). For a person under the age of 18
                         years to purchase or receive liquor (Penalty exceeds $700)
                     </p>
                 </div>
 
                 <!-- ACKNOWLEDGEMENT COLUMN -->
-                <div class="col-md-4 mb-4">
+                <div class="footer-box">
                     <p style="font-weight: bold;">ACKNOWLEDGEMENT OF TRADITIONAL OWNERS</p>
                     <p>
                         Cockatoo Cocktails acknowledges the<br>
-                        Boonwurrung/Bunurong and Wurundjeri Woi Wurrung<br>
-                        peoples of the Eastern Kulin Nation as Traditional Owners<br>
-                        and Custodians, and pays respect to their Elders past,<br>
-                        present and emerging. We acknowledge and uphold<br>
-                        Traditional Owner's continuing relationship to the land. We<br>
-                        extend our respect to all Aboriginal and Torres Strait<br>
+                        Boonwurrung/Bunurong and Wurundjeri Woi Wurrung
+                        peoples of the Eastern Kulin Nation as Traditional Owners
+                        and Custodians, and pays respect to their Elders past,
+                        present and emerging. We acknowledge and uphold
+                        Traditional Owner's continuing relationship to the land. We
+                        extend our respect to all Aboriginal and Torres Strait
                         Islander peoples.
                     </p>
                 </div>
 
                 <!-- LICENCE & CONTACT COLUMN -->
-                <div class="col-md-4 mb-4">
+                <div class="footer-box">
                     <p style="font-weight: bold;">RENEWABLE LIMITED LICENCE:</p>
                     <p>No. 36160727 and No. 36162305</p>
                     <p style="font-weight: bold;">CONTACT US:</p>
