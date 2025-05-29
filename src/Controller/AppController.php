@@ -51,4 +51,20 @@ class AppController extends Controller
          */
         //$this->loadComponent('FormProtection');
     }
+    public function beforeFilter(EventInterface $event)
+    {
+        parent::beforeFilter($event);
+
+        $session = $this->getRequest()->getSession();
+        // list of UTM query-params we care about
+        $utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+
+        foreach ($utmKeys as $key) {
+            $val = $this->getRequest()->getQuery($key);
+            // if the param is present and not already captured, write it
+            if ($val && !$session->check("utm.{$key}")) {
+                $session->write("utm.{$key}", $val);
+            }
+        }
+    }
 }
