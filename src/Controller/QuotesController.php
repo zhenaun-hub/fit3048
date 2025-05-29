@@ -470,6 +470,13 @@ class QuotesController extends AppController
         $extraCost = $guests * $extraPricePerHour * $extraHours;
         $totalPrice = $baseCost + $extraCost;
 
+        $utmFields = [];
+        foreach (['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as $utmKey) {
+            if ($val = $session->read("utm.$utmKey")) {
+                $utmFields[$utmKey] = $val;
+            }
+        }
+
         // Send to HubSpot
         $this->loadComponent('Hubspot');
         $this->Hubspot->sendQuoteToHubspot(
@@ -487,7 +494,8 @@ class QuotesController extends AppController
                     "Suburb: {$eventData['event_suburb']}\n" .
                     "Duration: {$eventData['duration']} hours\n" .
                     "Guests: {$eventData['number_of_guest']}\n" .
-                    "Package: {$eventPackage->package->package_name}"
+                    "Package: {$eventPackage->package->package_name}\n" .
+                    "UTM: {$utmFields['utm_source']}\n"
             ]
         );
     }
