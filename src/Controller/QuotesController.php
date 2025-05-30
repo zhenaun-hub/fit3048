@@ -495,7 +495,11 @@ class QuotesController extends AppController
                     "Duration: {$eventData['duration']} hours\n" .
                     "Guests: {$eventData['number_of_guest']}\n" .
                     "Package: {$eventPackage->package->package_name}\n" .
-                    "UTM: {$utmFields['utm_source']}\n"
+                    "UTM: {$utmFields['utm_source']}\n".
+                    "UTM: {$utmFields['utm_medium']}\n".
+                    "UTM: {$utmFields['utm_campaign']}\n".
+                    "UTM: {$utmFields['utm_term']}\n".
+                    "UTM: {$utmFields['utm_content']}\n"
             ]
         );
     }
