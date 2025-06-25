@@ -388,7 +388,7 @@ class QuotesController extends AppController
         // Fetch EventPackage details including price and extra_price
         $eventPackage = $this->fetchTable('Eventpackages')->get(
             [$eventId, $packageId],                    // composite PK
-            ['contain' => ['Packages']]
+            contain: ['Packages']
         );
 
         // Price calculations
