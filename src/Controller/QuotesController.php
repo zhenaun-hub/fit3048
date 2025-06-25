@@ -470,11 +470,28 @@ class QuotesController extends AppController
         $extraCost = $guests * $extraPricePerHour * $extraHours;
         $totalPrice = $baseCost + $extraCost;
 
+        $utmKeys   = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
         $utmFields = [];
-        foreach (['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as $utmKey) {
-            if ($val = $session->read("utm.$utmKey")) {
-                $utmFields[$utmKey] = $val;
+
+        foreach ($utmKeys as $k) {
+            $val = $session->read("utm.$k");   // returns null if not set
+            if ($val !== null && $val !== '') {
+                $utmFields[$k] = $val;         // only keep non-empty values
             }
+        }
+
+        /**
+         * ---- HubSpot payload --------------------------------------------------
+         * Build a description string: only include the UTM lines that exist.
+         */
+        $description =
+            "Suburb: {$eventData['event_suburb']}\n".
+            "Duration: {$eventData['duration']} hours\n".
+            "Guests: {$eventData['number_of_guest']}\n".
+            "Package: {$eventPackage->package->package_name}\n";
+
+        foreach ($utmFields as $k => $v) {
+            $description .= strtoupper($k).": $v\n";
         }
 
         // Send to HubSpot
@@ -491,15 +508,7 @@ class QuotesController extends AppController
                 'amount' => $totalPrice,
                 'closedate' => (new \DateTime($eventData['date_of_event']))->format('Y-m-d'),
                 'description' =>
-                    "Suburb: {$eventData['event_suburb']}\n" .
-                    "Duration: {$eventData['duration']} hours\n" .
-                    "Guests: {$eventData['number_of_guest']}\n" .
-                    "Package: {$eventPackage->package->package_name}\n" .
-                    "UTM: {$utmFields['utm_source']}\n".
-                    "UTM: {$utmFields['utm_medium']}\n".
-                    "UTM: {$utmFields['utm_campaign']}\n".
-                    "UTM: {$utmFields['utm_term']}\n".
-                    "UTM: {$utmFields['utm_content']}\n"
+                    $description,
             ]
         );
     }
