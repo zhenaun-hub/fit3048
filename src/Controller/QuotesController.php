@@ -452,7 +452,7 @@ class QuotesController extends AppController
         $event = $this->fetchTable('Events')->get($eventId);
         $eventPackage = $this->fetchTable('Eventpackages')->get(
             [$eventId, $packageId],                    // composite PK
-            ['contain' => ['Packages']]
+            contain:['Packages']
         );
 
         // Price calculations
