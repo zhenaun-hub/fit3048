@@ -88,6 +88,47 @@
                             <button type="button" class="btn btn-secondary btn-sm" onclick="addItem()">+ Add Another Item</button>
                         </div>
 
+                        <h5 class="mt-4">Consumed Stocks</h5>
+
+                        <div id="stock-container">
+                            <?php for ($i = 0; $i < 1; $i++): ?>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-5">
+                                        <?= $this->Form->control("event_report_stocks.$i.stock_id", [
+                                            'label' => 'Stock Item',
+                                            'options' => $stocks,
+                                            'empty' => 'Select Stock',
+                                            'class' => 'form-select',
+                                            'required' => true
+                                        ]) ?>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <?= $this->Form->control("event_report_stocks.$i.quantity", [
+                                            'label' => 'Quantity (ml/unit)',
+                                            'type' => 'number',
+                                            'step' => '0.01',
+                                            'class' => 'form-control',
+                                            'required' => true
+                                        ]) ?>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <?= $this->Form->control("event_report_stocks.$i.cost", [
+                                            'label' => 'Cost ($)',
+                                            'type' => 'number',
+                                            'step' => '0.01',
+                                            'class' => 'form-control',
+                                            'required' => true
+                                        ]) ?>
+                                    </div>
+                                </div>
+                            <?php endfor; ?>
+                        </div>
+
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="addStock()">+ Add Another Stock</button>
+                        </div>
+
+
                         <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mt-3">
                             <?= $this->Form->button('Save Report', [
                                 'class' => 'btn btn-primary',
@@ -139,3 +180,35 @@
         itemIndex++;
     }
 </script>
+
+<script>
+    let stockIndex = 1;
+
+    function addStock() {
+        const container = document.getElementById('stock-container');
+        const row = document.createElement('div');
+        row.classList.add('row', 'g-2', 'mb-3');
+        row.innerHTML = `
+        <div class="col-md-5">
+            <label>Stock Item</label>
+            <select name="event_report_stocks[${stockIndex}][stock_id]" class="form-select" required>
+                <option value="">-- Select Stock --</option>
+                <?php foreach ($stocks as $id => $name): ?>
+                    <option value="<?= $id ?>"><?= h($name) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label>Quantity</label>
+            <input type="number" name="event_report_stocks[${stockIndex}][quantity]" class="form-control" step="0.01" required>
+        </div>
+        <div class="col-md-3">
+            <label>Cost ($)</label>
+            <input type="number" name="event_report_stocks[${stockIndex}][cost]" class="form-control" step="0.01" required>
+        </div>
+    `;
+        container.appendChild(row);
+        stockIndex++;
+    }
+</script>
+

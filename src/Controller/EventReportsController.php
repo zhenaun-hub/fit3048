@@ -64,7 +64,7 @@ class EventReportsController extends AppController
     public function view($id = null)
     {
         $eventReport = $this->EventReports->get($id, [
-            'contain' => ['Events', 'EventReportItems' => ['Cocktails']],
+            'contain' => ['Events', 'EventReportItems' => ['Cocktails'], 'EventReportStocks' => ['Stocks']],
         ]);
         $this->set(compact('eventReport'));
     }
@@ -79,6 +79,7 @@ class EventReportsController extends AppController
         $eventReport = $this->EventReports->newEmptyEntity();
         $events = $this->EventReports->Events->find('list')->toArray();
         $cocktails = $this->EventReports->EventReportItems->Cocktails->find('list')->toArray();
+        $stocks = $this->EventReports->EventReportStocks->Stocks->find('list')->toArray();
 
         if ($this->request->is('post')) {
             $data = $this->request->getData();
@@ -86,7 +87,7 @@ class EventReportsController extends AppController
             $eventReport = $this->EventReports->patchEntity(
                 $eventReport,
                 $data,
-                ['associated' => ['EventReportItems']]
+                ['associated' => ['EventReportItems', 'EventReportStocks']]
             );
 
             if ($this->EventReports->save($eventReport)) {
@@ -97,7 +98,7 @@ class EventReportsController extends AppController
             $this->Flash->error(__('The event report could not be saved. Please, try again.'));
         }
 
-        $this->set(compact('eventReport', 'events', 'cocktails'));
+        $this->set(compact('eventReport', 'events', 'cocktails', 'stocks'));
     }
 
     /**
@@ -117,12 +118,13 @@ class EventReportsController extends AppController
 
             // Step 1: Remove all existing items
             $this->EventReports->EventReportItems->deleteAll(['event_report_id' => $id]);
+            $this->EventReports->EventReportStocks->deleteAll(['event_report_id' => $id]);
 
             // Step 2: Patch new data
             $eventReport = $this->EventReports->patchEntity(
                 $eventReport,
                 $this->request->getData(),
-                ['associated' => ['EventReportItems']]
+                ['associated' => ['EventReportItems', 'EventReportStocks']]
             );
 
             if ($this->EventReports->save($eventReport)) {
@@ -135,7 +137,8 @@ class EventReportsController extends AppController
 
         $events = $this->EventReports->Events->find('list')->toArray();
         $cocktails = $this->EventReports->EventReportItems->Cocktails->find('list')->toArray();
-        $this->set(compact('eventReport', 'events', 'cocktails'));
+        $stocks = $this->EventReports->EventReportStocks->Stocks->find('list')->toArray();
+        $this->set(compact('eventReport', 'events', 'cocktails', 'stocks'));
     }
 
     /**

@@ -70,6 +70,53 @@
             </div>
         </div>
 
+
+        <!-- Consumed Stocks Table -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Consumed Stocks</h5>
+
+                <?php if (!empty($eventReport->event_report_stocks)): ?>
+                    <div class="table-responsive">
+                        <?php
+                        $totalStockCost = 0;
+                        foreach ($eventReport->event_report_stocks as $item) {
+                            $totalStockCost += $item->cost;
+                        }
+                        ?>
+                        <table class="table table-bordered mt-3">
+                            <thead>
+                            <tr>
+                                <th>Stock Item</th>
+                                <th>Quantity (ml/unit)</th>
+                                <th>Cost ($)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach ($eventReport->event_report_stocks as $item): ?>
+                                <tr>
+                                    <td><?= h($item->stock->name ?? 'Unknown') ?></td>
+                                    <td><?= h($item->quantity) ?></td>
+                                    <td>$<?= number_format($item->cost, 2) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <th colspan="2" class="text-end">Total Cost:</th>
+                                <th>$<?= number_format($totalStockCost, 2) ?></th>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                <?php else: ?>
+                    <p class="text-muted">No stock items recorded in this report.</p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+
+
         <!-- Back Button -->
         <div class="mt-4">
             <?= $this->Html->link('Back to Reports', ['action' => 'index'], [

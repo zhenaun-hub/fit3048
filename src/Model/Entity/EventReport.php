@@ -37,5 +37,6 @@ class EventReport extends Entity
         'created' => true,
         'event' => true,
         'event_report_items' => true,
+        'event_report_stocks' => true,
     ];
 }

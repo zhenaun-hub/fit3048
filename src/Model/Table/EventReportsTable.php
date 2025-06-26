@@ -57,6 +57,11 @@ class EventReportsTable extends Table
             'dependent' => true,
             'cascadeCallbacks' => true
         ]);
+        $this->hasMany('EventReportStocks', [
+            'foreignKey' => 'event_report_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
     }
 
     /**
