@@ -198,6 +198,18 @@ CREATE TABLE cocktail_reports (
                                   FOREIGN KEY (moved_by) REFERENCES users(id) ON UPDATE CASCADE
 );
 
+-- EVENT REPORT STOCK ITEMS
+CREATE TABLE event_report_stocks (
+                                     id INT AUTO_INCREMENT PRIMARY KEY,
+                                     event_report_id INT NOT NULL,
+                                     stock_id INT NOT NULL,
+                                     quantity DECIMAL(10,2) NOT NULL,
+                                     cost DECIMAL(10,2) NOT NULL,
+                                     created DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                     FOREIGN KEY (event_report_id) REFERENCES event_reports(id) ON DELETE CASCADE,
+                                     FOREIGN KEY (stock_id) REFERENCES stocks(id) ON DELETE CASCADE
+);
+
 -- SAMPLE DATA
 INSERT INTO users (id, email, password, first_name, last_name, role) VALUES
     (1, 'test@gmail.com', '$2y$10$.j3KUaSD9zq3KezyElNL3OMAYUjm09sfTz8gSBkSzukTt3xy7DEjS', 'test', 'test', 'super');
