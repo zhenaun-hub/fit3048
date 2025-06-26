@@ -115,6 +115,71 @@
             </div>
         </div>
 
+        <!-- Consumed Stocks Table -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Consumed Stocks</h5>
+
+                <div id="stock-container" class="table-responsive">
+                    <table class="table table-bordered mt-3">
+                        <thead>
+                        <tr>
+                            <th>Stock Item</th>
+                            <th>Quantity (ml/unit)</th>
+                            <th>Cost ($)</th>
+                            <th>Cost excl.GST ($)</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="stock-body">
+                        <?php $stockIndex = 0; ?>
+                        <?php foreach ($eventReport->event_report_stocks as $i => $item): ?>
+                            <tr class="stock-row">
+                                <td>
+                                    <?= $this->Form->control("event_report_stocks.$i.stock_id", [
+                                        'label' => false,
+                                        'options' => $stocks,
+                                        'class' => 'form-select'
+                                    ]) ?>
+                                </td>
+                                <td>
+                                    <?= $this->Form->control("event_report_stocks.$i.quantity", [
+                                        'label' => false,
+                                        'type' => 'number',
+                                        'class' => 'form-control'
+                                    ]) ?>
+                                </td>
+                                <td>
+                                    <?= $this->Form->control("event_report_stocks.$i.cost", [
+                                        'label' => false,
+                                        'type' => 'number',
+                                        'step' => '0.01',
+                                        'class' => 'form-control stock-cost-input',
+                                        'data-stock-index' => $i,
+                                    ]) ?>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control stock-cost-before-tax"
+                                           id="stock-cost-before-tax-<?= $i ?>"
+                                           value="$<?= number_format($item->cost / 1.1, 2) ?>" readonly>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-danger btn-sm remove-stock">✖</button>
+                                </td>
+                            </tr>
+                            <?php $stockIndex++; ?>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-2">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addStock()">+ Add Another Stock</button>
+                </div>
+            </div>
+        </div>
+
+
         <!-- Save & Delete Buttons -->
         <div class="d-flex justify-content-between align-items-center mt-4">
             <div>
@@ -229,6 +294,71 @@
     document.addEventListener('DOMContentLoaded', function () {
         bindCostEvents();
         bindRemoveButtons();
+    });
+</script>
+
+<script>
+    let stockIndex = <?= $stockIndex ?>;
+
+    function addStock() {
+        const tbody = document.getElementById('stock-body');
+        const row = document.createElement('tr');
+        row.className = 'stock-row';
+
+        row.innerHTML = `
+            <td>
+                <select name="event_report_stocks[${stockIndex}][stock_id]" class="form-select" required>
+                    <option value="">-- Select Stock --</option>
+                    <?php foreach ($stocks as $id => $name): ?>
+                        <option value="<?= $id ?>"><?= h($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+            <td>
+                <input type="number" name="event_report_stocks[${stockIndex}][quantity]" class="form-control" step="0.01" min="0" required>
+            </td>
+            <td>
+                <input type="number" name="event_report_stocks[${stockIndex}][cost]" class="form-control stock-cost-input" data-stock-index="${stockIndex}" step="0.01" required>
+            </td>
+            <td>
+                <input type="text" id="stock-cost-before-tax-${stockIndex}" class="form-control stock-cost-before-tax" value="$0.00" readonly>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger btn-sm remove-stock">✖</button>
+            </td>
+        `;
+
+        tbody.appendChild(row);
+        bindStockEvents();
+        bindRemoveStock();
+        stockIndex++;
+    }
+
+    function bindStockEvents() {
+        document.querySelectorAll('.stock-cost-input').forEach(input => {
+            input.addEventListener('input', function () {
+                const index = this.getAttribute('data-stock-index');
+                const cost = parseFloat(this.value.replace(/[^0-9.]/g, '')) || 0;
+                const costBeforeTax = cost / 1.1;
+                const taxInput = document.getElementById('stock-cost-before-tax-' + index);
+                if (taxInput) {
+                    taxInput.value = '$' + costBeforeTax.toFixed(2);
+                }
+            });
+        });
+    }
+
+    function bindRemoveStock() {
+        document.querySelectorAll('.remove-stock').forEach(btn => {
+            btn.onclick = function () {
+                this.closest('.stock-row').remove();
+            };
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        bindStockEvents();
+        bindRemoveStock();
     });
 </script>
 

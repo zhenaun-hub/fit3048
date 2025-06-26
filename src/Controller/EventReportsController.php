@@ -111,7 +111,7 @@ class EventReportsController extends AppController
     public function edit($id = null)
     {
         $eventReport = $this->EventReports->get($id, [
-            'contain' => ['EventReportItems']
+            'contain' => ['EventReportItems', 'EventReportStocks']
         ]);
 
         if ($this->request->is(['patch', 'post', 'put'])) {
