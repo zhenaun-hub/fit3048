@@ -80,11 +80,19 @@
             <?php foreach ($eventReports as $report): ?>
                 <?php
                 $totalCost = 0.0;
+                // Add cocktail costs
                 foreach ($report->event_report_items as $item) {
                     $totalCost += $item->cost;
                 }
+                // Add stock costs
+                if (!empty($report->event_report_stocks)) {
+                    foreach ($report->event_report_stocks as $stock) {
+                        $totalCost += $stock->cost;
+                    }
+                }
                 $costBeforeTax = $totalCost / 1.1;
                 ?>
+
                 <tr>
                     <td><?= h($report->customer_event) ?></td>
                     <td><?= h($report->event_date->format('d/m/Y')) ?></td>

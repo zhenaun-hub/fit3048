@@ -125,7 +125,7 @@
                         <thead>
                         <tr>
                             <th>Stock Item</th>
-                            <th>Quantity (ml/unit)</th>
+                            <th>Quantity (Serve)</th>
                             <th>Cost ($)</th>
                             <th>Cost excl.GST ($)</th>
                             <th></th>

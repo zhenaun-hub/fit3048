@@ -25,7 +25,7 @@ class EventReportsController extends AppController
         $to = $this->request->getQuery('to');
 
         $query = $this->EventReports->find('all', [
-            'contain' => ['Events', 'EventReportItems']
+            'contain' => ['Events', 'EventReportItems', 'EventReportStocks']
         ]);
 
         if ($search) {

@@ -104,7 +104,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <?= $this->Form->control("event_report_stocks.$i.quantity", [
-                                            'label' => 'Quantity (ml/unit)',
+                                            'label' => 'Quantity (Serve)',
                                             'type' => 'number',
                                             'step' => '0.01',
                                             'class' => 'form-control',

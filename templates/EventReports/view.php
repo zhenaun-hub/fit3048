@@ -22,6 +22,27 @@
 
                     <dt class="col-sm-4">Created</dt>
                     <dd class="col-sm-8"><?= h($eventReport->created->format('d/m/Y H:i')) ?></dd>
+
+                    <?php
+                    $totalCost = 0.0;
+
+                    foreach ($eventReport->event_report_items as $item) {
+                        $totalCost += $item->cost;
+                    }
+
+                    foreach ($eventReport->event_report_stocks as $stock) {
+                        $totalCost += $stock->cost;
+                    }
+
+                    $costBeforeTax = $totalCost / 1.1;
+                    ?>
+
+                    <dt class="col-sm-4">Report Total Cost</dt>
+                    <dd class="col-sm-8">$<?= number_format($totalCost, 2) ?> (incl. GST)</dd>
+
+                    <dt class="col-sm-4">Report Total Cost (excl. GST)</dt>
+                    <dd class="col-sm-8">$<?= number_format($costBeforeTax, 2) ?></dd>
+
                 </dl>
             </div>
         </div>
@@ -88,7 +109,7 @@
                             <thead>
                             <tr>
                                 <th>Stock Item</th>
-                                <th>Quantity (ml/unit)</th>
+                                <th>Quantity (Serve)</th>
                                 <th>Cost ($)</th>
                             </tr>
                             </thead>
