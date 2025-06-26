@@ -177,7 +177,10 @@ class EventReportsController extends AppController
         }
 
         $eventReports = $this->EventReports->find('all', [
-            'contain' => ['Events', 'EventReportItems' => ['Cocktails']],
+            'contain' => [
+                'Events', 'EventReportItems' => ['Cocktails'],
+                'EventReportStocks' => ['Stocks']
+            ],
             'conditions' => [
                 'EventReports.event_date >=' => $from,
                 'EventReports.event_date <=' => $to

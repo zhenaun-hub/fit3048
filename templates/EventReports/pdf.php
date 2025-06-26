@@ -59,6 +59,7 @@
 $totalCost = 0;
 $totalCostBeforeTax = 0;
 $cocktailSummary = [];
+$stockSummary = [];
 
 // Aggregate data
 foreach ($eventReports as $report) {
@@ -69,6 +70,17 @@ foreach ($eventReports as $report) {
         $cocktailSummary[$cocktailName]['costBeforeTax'] = ($cocktailSummary[$cocktailName]['costBeforeTax'] ?? 0) + ($item->cost / 1.1);
         $totalCost += $item->cost;
         $totalCostBeforeTax += ($item->cost / 1.1);
+    }
+}
+
+foreach ($eventReports as $report) {
+    foreach ($report->event_report_stocks as $stockItem) {
+        $stockName = $stockItem->stock->name ?? 'Unknown';
+        $stockSummary[$stockName]['qty'] = ($stockSummary[$stockName]['qty'] ?? 0) + $stockItem->quantity;
+        $stockSummary[$stockName]['cost'] = ($stockSummary[$stockName]['cost'] ?? 0) + $stockItem->cost;
+        $stockSummary[$stockName]['costBeforeTax'] = ($stockSummary[$stockName]['costBeforeTax'] ?? 0) + ($stockItem->cost / 1.1);
+        $totalCost += $stockItem->cost;
+        $totalCostBeforeTax += ($stockItem->cost / 1.1);
     }
 }
 ?>
@@ -102,6 +114,31 @@ foreach ($eventReports as $report) {
     </table>
 <?php endif; ?>
 
+<?php if (!empty($stockSummary)): ?>
+    <div class="summary-title">Consumed Stocks Summary</div>
+    <table>
+        <thead>
+        <tr>
+            <th>Stock</th>
+            <th>Total Quantity</th>
+            <th>Total Cost ($)</th>
+            <th>Total Cost excl.GST($)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($stockSummary as $stock => $data): ?>
+            <tr>
+                <td><?= h($stock) ?></td>
+                <td><?= $data['qty'] ?></td>
+                <td><?= number_format($data['cost'], 2) ?></td>
+                <td><?= number_format($data['costBeforeTax'], 2) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+
 <hr>
 
 <!-- Detailed Event Reports -->
@@ -110,6 +147,9 @@ foreach ($eventReports as $report) {
     $reportTotalCost = 0;
     foreach ($report->event_report_items as $item) {
         $reportTotalCost += $item->cost;
+    }
+    foreach ($report->event_report_stocks as $stockItem) {
+        $reportTotalCost += $stockItem->cost;
     }
     $reportTotalCostBeforeTax = $reportTotalCost / 1.1;
     ?>
@@ -143,6 +183,30 @@ foreach ($eventReports as $report) {
                 </tbody>
             </table>
         <?php endif; ?>
+
+        <?php if (!empty($report->event_report_stocks)): ?>
+            <table>
+                <thead>
+                <tr>
+                    <th>Stock</th>
+                    <th>Qty</th>
+                    <th>Cost ($)</th>
+                    <th>Cost excl.GST($)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($report->event_report_stocks as $stockItem): ?>
+                    <tr>
+                        <td><?= h($stockItem->stock->name ?? 'Unknown') ?></td>
+                        <td><?= h($stockItem->quantity) ?></td>
+                        <td><?= number_format($stockItem->cost, 2) ?></td>
+                        <td><?= number_format($stockItem->cost / 1.1, 2) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+
     </div>
 
 <?php endforeach; ?>
