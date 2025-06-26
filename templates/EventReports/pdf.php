@@ -5,7 +5,8 @@
     }
 
     h3 {
-        font-size: 18px; /* Increased from 14px to 18px */
+        font-size: 22px; /* Increased from 14px to 18px */
+        font-decoration: underline;
         margin-bottom: 12px;
     }
 
@@ -86,12 +87,13 @@ foreach ($eventReports as $report) {
 ?>
 
 <!-- Total and Cocktail Summary -->
-<div class="summary-title">
+<div class="summary-title" style="font-size: 16px; color: #0d6efd;">
     Total Cost for All Events: $<?= number_format($totalCost, 2) ?><br>
     Total Cost Before Tax: $<?= number_format($totalCostBeforeTax, 2) ?>
 </div>
 
 <?php if (!empty($cocktailSummary)): ?>
+    <div class="summary-title">Total Consumed Cocktails</div>
     <table>
         <thead>
         <tr>
@@ -115,7 +117,7 @@ foreach ($eventReports as $report) {
 <?php endif; ?>
 
 <?php if (!empty($stockSummary)): ?>
-    <div class="summary-title">Consumed Stocks Summary</div>
+    <div class="summary-title">Total Consumed Stocks</div>
     <table>
         <thead>
         <tr>
