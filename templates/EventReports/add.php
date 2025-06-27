@@ -51,37 +51,7 @@
                         <h5 class="mt-4">Consumed Cocktails</h5>
 
                         <div id="item-container">
-                            <?php for ($i = 0; $i < 1; $i++): ?>
-                                <div class="row g-2 mb-3">
-                                    <div class="col-md-5">
-                                        <?= $this->Form->control("event_report_items.$i.cocktail_id", [
-                                            'label' => 'Cocktail',
-                                            'options' => $cocktails,
-                                            'empty' => 'Select Cocktail',
-                                            'class' => 'form-select',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <?= $this->Form->control("event_report_items.$i.quantity", [
-                                            'label' => 'Quantity  (Serve)',
-                                            'type' => 'number',
-                                            'min' => 1,
-                                            'class' => 'form-control',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <?= $this->Form->control("event_report_items.$i.cost", [
-                                            'label' => 'Cost ($)',
-                                            'type' => 'number',
-                                            'step' => '0.01',
-                                            'class' => 'form-control',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                </div>
-                            <?php endfor; ?>
+                            <!-- Empty by default. Rows added via JS -->
                         </div>
 
                         <div class="mb-3">
@@ -91,37 +61,7 @@
                         <h5 class="mt-4">Consumed Stocks</h5>
 
                         <div id="stock-container">
-                            <?php for ($i = 0; $i < 1; $i++): ?>
-                                <div class="row g-2 mb-3">
-                                    <div class="col-md-5">
-                                        <?= $this->Form->control("event_report_stocks.$i.stock_id", [
-                                            'label' => 'Stock Item',
-                                            'options' => $stocks,
-                                            'empty' => 'Select Stock',
-                                            'class' => 'form-select',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <?= $this->Form->control("event_report_stocks.$i.quantity", [
-                                            'label' => 'Quantity (Serve)',
-                                            'type' => 'number',
-                                            'step' => '0.01',
-                                            'class' => 'form-control',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <?= $this->Form->control("event_report_stocks.$i.cost", [
-                                            'label' => 'Cost ($)',
-                                            'type' => 'number',
-                                            'step' => '0.01',
-                                            'class' => 'form-control',
-                                            'required' => true
-                                        ]) ?>
-                                    </div>
-                                </div>
-                            <?php endfor; ?>
+                            <!-- Empty by default. Rows added via JS -->
                         </div>
 
                         <div class="mb-3">
